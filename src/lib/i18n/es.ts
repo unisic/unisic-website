@@ -34,7 +34,9 @@ export default {
 			releases: 'Versiones',
 			bug: 'Informar de un error',
 			docs: 'Documentación',
-			kofi: 'Apóyanos en Ko-fi'
+			kofi: 'Apóyanos en Ko-fi',
+			signing: 'Política de firma de código',
+			privacy: 'Política de privacidad'
 		}
 	},
 
@@ -175,7 +177,7 @@ export default {
 		none: 'Sin peticiones automáticas. Ajustes sigue teniendo Comprobar ahora.',
 		updates: 'Actualizaciones automáticas',
 		demo: 'Demo del interruptor de Ajustes',
-		uploads: 'Solo se sube algo cuando tú lo pides, y solo al servidor que elegiste.',
+		uploads: 'Solo se sube algo cuando tú lo pides, al servidor que elegiste o, si falla, al siguiente de tu lista.',
 		sent: 'Qué se envía exactamente'
 	},
 

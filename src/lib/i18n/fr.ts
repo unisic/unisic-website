@@ -34,7 +34,9 @@ export default {
 			releases: 'Versions',
 			bug: 'Signaler un bug',
 			docs: 'Documentation',
-			kofi: 'Soutenir sur Ko-fi'
+			kofi: 'Soutenir sur Ko-fi',
+			signing: 'Politique de signature du code',
+			privacy: 'Politique de confidentialité'
 		}
 	},
 
@@ -175,7 +177,7 @@ export default {
 		none: 'Aucune requête automatique. Les Réglages gardent Vérifier maintenant.',
 		updates: 'Mises à jour automatiques',
 		demo: "Démo de l'interrupteur des Réglages",
-		uploads: "Les envois n'ont lieu qu'à votre demande, et seulement vers l'hébergeur que vous avez choisi.",
+		uploads: "Les envois n'ont lieu qu'à votre demande, vers l'hébergeur que vous avez choisi, ou vers le suivant de votre liste s'il échoue.",
 		sent: 'Ce qui est envoyé exactement'
 	},
 

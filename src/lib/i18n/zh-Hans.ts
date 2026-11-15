@@ -34,7 +34,9 @@ export default {
 			releases: '版本发布',
 			bug: '报告问题',
 			docs: '文档',
-			kofi: '在 Ko-fi 上赞助'
+			kofi: '在 Ko-fi 上赞助',
+			signing: '代码签名政策',
+			privacy: '隐私政策'
 		}
 	},
 
@@ -175,7 +177,7 @@ export default {
 		none: '没有自动请求。设置中仍有“立即检查”。',
 		updates: '自动更新',
 		demo: '设置中开关的演示',
-		uploads: '只在你要求时才会上传，而且只会传到你选定的服务。',
+		uploads: '只在你要求时才会上传，传到你选定的服务；它失败时，改传到你列表中的下一个。',
 		sent: '具体会发送什么'
 	},
 

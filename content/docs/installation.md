@@ -192,6 +192,19 @@ Neither needs administrator rights. Both update themselves. Unisic downloads the
 
 What works: screenshots (full screen, region, active window), the overlay, the editor, saving, the clipboard, OCR, the tray, global hotkeys and scrolling capture. Recording a GIF or video of the full screen or a region works too, with system sound, a microphone and the sound of single applications. Recording a single window does not work yet. The default hotkeys differ from Linux: see [Keyboard shortcuts](/docs/hotkeys#windows-experimental).
 
+To uninstall, remove the setup wizard's copy in Windows Settings > Apps > Installed apps > Unisic > Uninstall. For the zip, quit Unisic from the tray, turn off "Start at login" if you turned it on, then delete the unpacked folder. Your settings and capture history stay in `%APPDATA%\Unisic` and `%LOCALAPPDATA%\Unisic`; delete those folders to remove them too.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [Members of the unisic organization](https://github.com/orgs/unisic/people)
+- Approvers: [Owners](https://github.com/orgs/unisic/people?query=role%3Aowner)
+
+The Windows binaries are built by GitHub Actions from the [Unisic repository](https://github.com/unisic/unisic) ([windows.yml](https://github.com/unisic/unisic/blob/HEAD/.github/workflows/windows.yml)).
+
+Privacy policy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it, apart from the automatic update check described in the [privacy policy](https://github.com/unisic/unisic/blob/HEAD/PRIVACY.md), which can be turned off.
+
 ## Build from source
 
 Building needs **Qt 6.5+**, CMake and Ninja.

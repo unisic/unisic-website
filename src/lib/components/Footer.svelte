@@ -21,7 +21,9 @@
 				{ href: 'https://github.com/unisic/unisic', text: words.source },
 				{ href: 'https://github.com/unisic/unisic/releases/latest', text: words.releases },
 				{ href: 'https://github.com/unisic/unisic/issues', text: words.bug },
-				{ href: '/docs/', text: words.docs }
+				{ href: '/docs/', text: words.docs },
+				{ href: '/docs/installation/#code-signing-policy', text: words.signing },
+				{ href: 'https://github.com/unisic/unisic/blob/HEAD/PRIVACY.md', text: words.privacy }
 			]
 		},
 		{

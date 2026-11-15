@@ -34,7 +34,9 @@ export default {
 			releases: 'Releases',
 			bug: 'Bug melden',
 			docs: 'Documentatie',
-			kofi: 'Steun op Ko-fi'
+			kofi: 'Steun op Ko-fi',
+			signing: 'Beleid voor codeondertekening',
+			privacy: 'Privacybeleid'
 		}
 	},
 
@@ -175,7 +177,7 @@ export default {
 		none: 'Geen automatische verzoeken. In Instellingen staat nog steeds Nu controleren.',
 		updates: 'Automatische updates',
 		demo: 'Demo van de schakelaar in Instellingen',
-		uploads: 'Uploaden gebeurt alleen als jij erom vraagt, en alleen naar de host die je hebt gekozen.',
+		uploads: 'Uploaden gebeurt alleen als jij erom vraagt, naar de host die je hebt gekozen, of naar de volgende op je lijst als die faalt.',
 		sent: 'Wat er precies wordt verzonden'
 	},
 

@@ -60,7 +60,7 @@ See [Installation](/docs/installation) for distro repositories and build instruc
 
 ## Privacy
 
-Unisic collects nothing: no telemetry, no crash reporting, no analytics, no account. On its own, it only contacts `api.github.com` and `github.com` to check for a newer release. It fetches only the latest version tag and sends nothing about you. Uploads happen only when you trigger them, to destinations you configured.
+Unisic collects nothing: no telemetry, no crash reporting, no analytics, no account. On its own, it only contacts `api.github.com` to check for a newer release, after start and once a day, and where it updates itself it downloads that release from `github.com`. It sends nothing about you. Turn it off in Settings > General > Updates > Automatic updates. Uploads happen only when you trigger them, to the server you picked or, if it fails and the Failure Chain switch on the Servers page is on, to the next one on your list. The [privacy policy](https://github.com/unisic/unisic/blob/HEAD/PRIVACY.md) lists every connection, with the privacy policies of the services involved.
 
 ## License
 

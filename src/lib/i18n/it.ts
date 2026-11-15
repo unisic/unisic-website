@@ -34,7 +34,9 @@ export default {
 			releases: 'Release',
 			bug: 'Segnala un bug',
 			docs: 'Documentazione',
-			kofi: 'Sostienici su Ko-fi'
+			kofi: 'Sostienici su Ko-fi',
+			signing: 'Politica di firma del codice',
+			privacy: 'Informativa sulla privacy'
 		}
 	},
 
@@ -175,7 +177,7 @@ export default {
 		none: 'Nessuna richiesta automatica. Le Impostazioni hanno ancora Controlla ora.',
 		updates: 'Aggiornamenti automatici',
 		demo: "Demo dell'interruttore nelle Impostazioni",
-		uploads: "I caricamenti avvengono solo quando lo chiedi, e solo verso l'host che hai scelto.",
+		uploads: "I caricamenti avvengono solo quando lo chiedi, verso l'host che hai scelto o, se non risponde, verso il successivo della tua lista.",
 		sent: 'Cosa viene inviato esattamente'
 	},
 

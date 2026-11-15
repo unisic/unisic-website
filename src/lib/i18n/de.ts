@@ -34,7 +34,9 @@ export default {
 			releases: 'Releases',
 			bug: 'Fehler melden',
 			docs: 'Dokumentation',
-			kofi: 'Auf Ko-fi unterstützen'
+			kofi: 'Auf Ko-fi unterstützen',
+			signing: 'Richtlinie zur Codesignierung',
+			privacy: 'Datenschutzerklärung'
 		}
 	},
 
@@ -175,7 +177,7 @@ export default {
 		none: 'Keine automatischen Anfragen. In den Einstellungen gibt es weiterhin „Jetzt prüfen“.',
 		updates: 'Automatische Aktualisierungen',
 		demo: 'Demo des Schalters in den Einstellungen',
-		uploads: 'Hochgeladen wird nur auf Ihren Wunsch, und nur zu dem Host, den Sie gewählt haben.',
+		uploads: 'Hochgeladen wird nur auf Ihren Wunsch, zu dem Host, den Sie gewählt haben, oder zum nächsten auf Ihrer Liste, falls er ausfällt.',
 		sent: 'Was genau gesendet wird'
 	},
 

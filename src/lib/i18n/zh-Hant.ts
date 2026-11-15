@@ -34,7 +34,9 @@ export default {
 			releases: '版本發布',
 			bug: '回報錯誤',
 			docs: '說明文件',
-			kofi: '在 Ko-fi 上贊助'
+			kofi: '在 Ko-fi 上贊助',
+			signing: '程式碼簽署政策',
+			privacy: '隱私權政策'
 		}
 	},
 
@@ -175,7 +177,7 @@ export default {
 		none: '沒有自動請求。「設定」中仍有「立即檢查」。',
 		updates: '自動更新',
 		demo: '「設定」中開關的示範',
-		uploads: '只在你要求時才會上傳，而且只會傳到你選擇的服務。',
+		uploads: '只在你要求時才會上傳，傳到你選擇的服務；它失敗時，改傳到你清單中的下一個。',
 		sent: '到底會傳送哪些內容'
 	},
 

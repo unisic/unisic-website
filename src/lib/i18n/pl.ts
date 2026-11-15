@@ -34,7 +34,9 @@ export default {
 			releases: 'Wydania',
 			bug: 'Zgłoś błąd',
 			docs: 'Dokumentacja',
-			kofi: 'Wesprzyj na Ko-fi'
+			kofi: 'Wesprzyj na Ko-fi',
+			signing: 'Zasady podpisywania kodu',
+			privacy: 'Polityka prywatności'
 		}
 	},
 
@@ -174,7 +176,7 @@ export default {
 		none: 'Brak automatycznych zapytań. W Ustawieniach zostaje Sprawdź teraz.',
 		updates: 'Automatyczne aktualizacje',
 		demo: 'Demo przełącznika z Ustawień',
-		uploads: 'Pliki idą tylko na twoje żądanie i tylko na wybrany serwer.',
+		uploads: 'Pliki idą tylko na twoje żądanie, na wybrany serwer, a gdy zawiedzie, na następny z twojej listy.',
 		sent: 'Co dokładnie jest wysyłane'
 	},
 

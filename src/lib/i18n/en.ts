@@ -39,7 +39,9 @@ export const en = {
 			releases: 'Releases',
 			bug: 'Report a bug',
 			docs: 'Documentation',
-			kofi: 'Support on Ko-fi'
+			kofi: 'Support on Ko-fi',
+			signing: 'Code signing policy',
+			privacy: 'Privacy policy'
 		}
 	},
 
@@ -183,7 +185,7 @@ export const en = {
 		none: 'No automatic requests. Settings still has Check now.',
 		updates: 'Automatic updates',
 		demo: 'Demo of the switch in Settings',
-		uploads: 'Uploads happen only when you ask, and only to the host you picked.',
+		uploads: 'Uploads happen only when you ask, to the host you picked, or to the next one on your list if it fails.',
 		sent: 'What exactly is sent'
 	},
 
