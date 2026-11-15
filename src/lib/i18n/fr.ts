@@ -170,8 +170,8 @@ export default {
 	},
 
 	privacy: {
-		title: 'Une seule requête, et vous pouvez la couper.',
-		lede: "Pas de télémétrie, pas d'analyse, pas de compte. La seule requête automatique vérifie les mises à jour sur GitHub et n'envoie rien sur vous.",
+		title: 'Seulement la vérification des mises à jour, et vous pouvez la couper.',
+		lede: "Pas de télémétrie, pas d'analyse, pas de compte. De lui-même, Unisic ne fait que vérifier les mises à jour sur GitHub et, là où il se met à jour seul, télécharger la nouvelle version. Aucune des deux n'envoie rien sur vous.",
 		log: "Requêtes qu'Unisic envoie de lui-même",
 		when: ['Après le démarrage', 'Toutes les 24 h'],
 		none: 'Aucune requête automatique. Les Réglages gardent Vérifier maintenant.',

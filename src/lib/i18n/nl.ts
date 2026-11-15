@@ -170,8 +170,8 @@ export default {
 	},
 
 	privacy: {
-		title: 'Eén verzoek, en dat kun je uitzetten.',
-		lede: 'Geen telemetrie, geen analytics, geen account. Het ene automatische verzoek zoekt op GitHub naar updates en verstuurt niets over jou.',
+		title: 'Alleen updatecontroles, en die kun je uitzetten.',
+		lede: 'Geen telemetrie, geen analytics, geen account. Uit zichzelf controleert Unisic alleen op GitHub of er updates zijn en downloadt, waar het zichzelf bijwerkt, de nieuwe versie. Geen van beide verstuurt iets over jou.',
 		log: 'Verzoeken die Unisic uit zichzelf doet',
 		when: ['Na het starten', 'Elke 24 u'],
 		none: 'Geen automatische verzoeken. In Instellingen staat nog steeds Nu controleren.',

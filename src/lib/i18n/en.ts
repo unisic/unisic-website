@@ -178,8 +178,8 @@ export const en = {
 	},
 
 	privacy: {
-		title: 'One request, and you can turn it off.',
-		lede: 'No telemetry, no analytics, no account. The one automatic request checks GitHub for updates and sends nothing about you.',
+		title: 'Update checks only, and you can turn them off.',
+		lede: 'No telemetry, no analytics, no account. On its own, Unisic only checks GitHub for updates and, where it updates itself, downloads the new release. Neither sends anything about you.',
 		log: 'Requests Unisic makes on its own',
 		when: ['After start', 'Every 24 h'],
 		none: 'No automatic requests. Settings still has Check now.',

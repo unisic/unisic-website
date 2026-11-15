@@ -170,8 +170,8 @@ export default {
 	},
 
 	privacy: {
-		title: 'Una sola petición, y puedes desactivarla.',
-		lede: 'Sin telemetría, sin analíticas, sin cuenta. La única petición automática comprueba en GitHub si hay actualizaciones y no envía nada sobre ti.',
+		title: 'Solo comprobaciones de actualización, y puedes desactivarlas.',
+		lede: 'Sin telemetría, sin analíticas, sin cuenta. Por su cuenta, Unisic solo comprueba en GitHub si hay actualizaciones y, donde se actualiza solo, descarga la nueva versión. Ninguna de las dos envía nada sobre ti.',
 		log: 'Peticiones que Unisic hace por su cuenta',
 		when: ['Al iniciar', 'Cada 24 h'],
 		none: 'Sin peticiones automáticas. Ajustes sigue teniendo Comprobar ahora.',

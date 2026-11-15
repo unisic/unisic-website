@@ -170,8 +170,8 @@ export default {
 	},
 
 	privacy: {
-		title: 'Eine Anfrage, und die lässt sich abschalten.',
-		lede: 'Keine Telemetrie, keine Analyse, kein Konto. Die einzige automatische Anfrage prüft bei GitHub auf Updates und sendet nichts über Sie.',
+		title: 'Nur Update-Prüfungen, und die lassen sich abschalten.',
+		lede: 'Keine Telemetrie, keine Analyse, kein Konto. Von sich aus prüft Unisic nur bei GitHub auf Updates und lädt, wo es sich selbst aktualisiert, die neue Version herunter. Beides sendet nichts über Sie.',
 		log: 'Anfragen, die Unisic von sich aus stellt',
 		when: ['Nach dem Start', 'Alle 24 h'],
 		none: 'Keine automatischen Anfragen. In den Einstellungen gibt es weiterhin „Jetzt prüfen“.',

@@ -169,8 +169,8 @@ export default {
 	},
 
 	privacy: {
-		title: 'Jedno zapytanie. I to opcjonalne.',
-		lede: 'Bez telemetrii, analityki i konta. Jedyne automatyczne zapytanie sprawdza na GitHubie aktualizacje i nie wysyła nic o tobie.',
+		title: 'Tylko sprawdzanie aktualizacji, które można wyłączyć.',
+		lede: 'Bez telemetrii, analityki i konta. Samodzielnie Unisic tylko sprawdza na GitHubie aktualizacje i, tam gdzie aktualizuje się sam, pobiera nowe wydanie. Żadna z tych operacji nie wysyła nic o tobie.',
 		log: 'Zapytania, które Unisic wysyła sam',
 		when: ['Po starcie', 'Co 24 h'],
 		none: 'Brak automatycznych zapytań. W Ustawieniach zostaje Sprawdź teraz.',

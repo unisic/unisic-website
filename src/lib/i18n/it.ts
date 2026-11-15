@@ -170,8 +170,8 @@ export default {
 	},
 
 	privacy: {
-		title: 'Una sola richiesta, e puoi disattivarla.',
-		lede: "Nessuna telemetria, nessuna analisi, nessun account. L'unica richiesta automatica controlla su GitHub gli aggiornamenti e non invia nulla su di te.",
+		title: 'Solo controlli degli aggiornamenti, e puoi disattivarli.',
+		lede: 'Nessuna telemetria, nessuna analisi, nessun account. Da solo, Unisic si limita a controllare su GitHub gli aggiornamenti e, dove si aggiorna da sé, a scaricare la nuova versione. Nessuna delle due operazioni invia nulla su di te.',
 		log: 'Richieste che Unisic fa da solo',
 		when: ["Dopo l'avvio", 'Ogni 24 h'],
 		none: 'Nessuna richiesta automatica. Le Impostazioni hanno ancora Controlla ora.',
