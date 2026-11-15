@@ -22,6 +22,23 @@ group: "Reference"
 
 See [Capture](/docs/capture) for what each capture action does and [Recording](/docs/recording) for the recording shortcuts.
 
+### Actions with no default key
+
+These actions have no key until you record one in **Settings -> Hotkeys**, under **Show advanced shortcuts**, or through the "set one" link on the page tile that runs them:
+
+- Video of the full screen (start/stop)
+- GIF of the full screen (start/stop)
+- Video of a window (start/stop; Wayland only, it needs the desktop's window picker)
+- Pause or resume recording
+- Measure
+- Edit an image
+- Trim a video
+- Upload a file
+- Upload clipboard
+- QR code of copied text
+
+Like the GIF and video keys above, a recording key pressed while a recording runs stops that recording.
+
 ### Windows (experimental)
 
 Windows reserves `Win+Shift` with digits and most letters, so the [experimental Windows build](/docs/installation#windows-experimental) puts its defaults on Print Screen:
