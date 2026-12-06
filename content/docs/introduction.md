@@ -22,7 +22,7 @@ Draw on the frozen capture overlay with nearly the whole editor tool set: pen, a
 
 ### Edit afterwards
 
-An optional editor opens automatically after capture. Its tools include highlight, pixelate, smart eraser, magnifier, spotlight, stickers, callout, measure, numbered steps, crop and cutting out a strip. It rotates, flips and resizes the picture, removes the background on your own computer, and Auto-redact finds sensitive text such as IP addresses and covers it. It supports zoom (`Ctrl+scroll`), undo and redo, and composites everything in image-pixel space.
+An optional editor opens automatically after capture. Its tools include highlight, pixelate, smart eraser, magnifier, spotlight, stickers, callout, measure, numbered steps, crop and cutting out a strip. It rotates, flips, resizes and prints the picture, removes the background on your own computer, and Auto-redact finds sensitive text such as IP addresses and covers it. It supports zoom (`Ctrl+scroll`), undo and redo, and composites everything in image-pixel space.
 
 ### Extract text and codes
 
@@ -65,6 +65,8 @@ Unisic collects nothing: no telemetry, no crash reporting, no analytics, no acco
 ## License
 
 Unisic is free software under the **GNU GPL v3**. You may use, study, modify and redistribute it, including commercially. Any distributed derivative must also be released under GPL v3 with full source.
+
+The editor's sticker art is [Twemoji](https://github.com/jdecked/twemoji) by Twitter and the Twemoji contributors, under the CC BY 4.0 license, and the stickers' names and groups come from Unicode's emoji data and CLDR, under the Unicode License v3; both licenses ship with Unisic.
 
 ## Development
 
