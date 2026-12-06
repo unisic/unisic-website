@@ -1,6 +1,6 @@
 // The release every download link on the site points at. .github/workflows/follow-release.yml bumps both.
-export const VERSION = '0.8.9';
-export const RELEASED = '2026-11-05';
+export const VERSION = '0.8.10';
+export const RELEASED = '2026-12-06';
 
 const DOWNLOAD = `https://github.com/unisic/unisic/releases/download/v${VERSION}`;
 
