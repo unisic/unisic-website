@@ -41,13 +41,13 @@ export default {
 	},
 
 	hero: {
-		kicker: '適用於 Linux 的免費開源截圖工具',
+		kicker: '適用於 Linux 的免費開源截圖、錄影與剪輯工具',
 		title: '你只管截圖。之後的一切，',
 		titleMark: '交給 Unisic。',
 		lede: '擷取長頁面，加上標註，連同聲音錄影，取出文字，分享連結。',
 		runsOn: '可執行於',
 		more: '以及更多',
-		alt: 'Unisic 的擷取頁面：全螢幕、區域與視窗三張卡片及其快速鍵，下方是擷取選項。',
+		alt: 'Unisic 的擷取頁面：全螢幕、區域、視窗與捲動擷取四個磚塊及其快速鍵，最近的擷取，旁邊是擷取後的步驟。',
 		windows: 'Windows 11，實驗性',
 		download: '下載安裝程式',
 		linuxPackages: 'Linux 套件',
@@ -119,8 +119,8 @@ export default {
 
 	record: {
 		title: '錄製螢幕，連同聲音。',
-		lede: 'GIF、MP4 或 WebM。系統、麥克風與應用程式的聲音各自錄在獨立音軌。即時重播會儲存剛剛發生的畫面。',
-		alt: 'Unisic 的螢幕錄影頁面：螢幕、區域或視窗，WebM 格式，影格率，CRF 品質，系統音訊，麥克風，應用程式音訊，以及 30 秒的重播長度。',
+		lede: 'GIF、MP4 或 WebM。系統、麥克風與應用程式的聲音各自錄在獨立音軌。即時重播最多保留一小時，一鍵就能存下片段。',
+		alt: 'Unisic 的螢幕錄影頁面：螢幕、區域與視窗磚塊，暫停、停止與開始重播，以及影片選項：MP4 格式，影格率，品質，系統音訊，麥克風，以及 30 秒的重播長度。',
 		format: '格式',
 		fps: '預設每秒 {fps} 格',
 		drawn: '直接繪製在錄影中',
@@ -133,7 +133,7 @@ export default {
 
 	read: {
 		title: '從像素中複製文字。',
-		lede: '選取螢幕上的文字，就能貼到任何地方。Tesseract 辨識英文與波蘭文，zxing-cpp 解碼 QR 碼與條碼。',
+		lede: '選取螢幕上的文字，就能貼到任何地方。PaddleOCR 辨識拉丁字母語言與中文，Tesseract 辨識其他文字，zxing-cpp 解碼 QR 碼與條碼。',
 		region: 'OCR 區域',
 		lines: '{n} 行',
 		out: '辨識出的文字會直接複製到剪貼簿。',
@@ -160,13 +160,13 @@ export default {
 	},
 
 	themes: {
-		title: '六種主題，七種語言。',
+		title: '六種主題，八種語言。',
 		lede: '「系統」主題會跟隨淺色或深色模式與強調色。選擇一種主題，這個頁面也會跟著切換。',
 		label: '頁面主題',
 		system: '系統',
 		languages: '介面語言',
 		languagesText:
-			'英文、波蘭文、西班牙文、義大利文、法文、俄文與德文。Unisic 跟隨桌面語言，除非你另外選擇。'
+			'英文、波蘭文、西班牙文、義大利文、法文、俄文、德文與簡體中文。Unisic 跟隨桌面語言，除非你另外選擇。'
 	},
 
 	privacy: {
@@ -197,7 +197,7 @@ export default {
 			{ feature: 'GIF 錄製', notes: ['', '', '', '', '', ''] },
 			{ feature: '影片錄製', notes: ['MP4 與 WebM', '', '僅限 Wayland', '', '', ''] },
 			{ feature: '錄製聲音', notes: ['系統、麥克風與個別應用程式', '', '自 Plasma 6.8 起', '', '', ''] },
-			{ feature: 'OCR', notes: ['Tesseract', '', '自 Plasma 6.6 起', '需另外安裝外掛', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', '自 Plasma 6.6 起', '需另外安裝外掛', '', ''] },
 			{ feature: 'QR 碼讀取', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: '自訂上傳目標',

@@ -41,13 +41,13 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Kostenloses Open-Source-Screenshot-Tool für Linux',
+		kicker: 'Kostenlose Open-Source-Screenshots, Aufnahmen und Clips für Linux',
 		title: 'Aufnehmen. Unisic erledigt den',
 		titleMark: 'Rest.',
 		lede: 'Lange Seiten aufnehmen, beschriften, mit Ton aufzeichnen, Text herausholen und per Link teilen.',
 		runsOn: 'Läuft auf',
 		more: 'und mehr',
-		alt: 'Die Seite Aufnahme in Unisic: Karten für Vollbild, Bereich und Fenster mit ihren Tastenkürzeln, darunter die Aufnahmeoptionen.',
+		alt: 'Die Seite Aufnahme in Unisic: Kacheln für Vollbild, Bereich, Fenster und Scrollen mit ihren Tastenkürzeln, die letzten Aufnahmen und daneben die Schritte nach der Aufnahme.',
 		windows: 'Windows 11, experimentell',
 		download: 'Installationsprogramm herunterladen',
 		linuxPackages: 'Linux-Pakete',
@@ -119,8 +119,8 @@ export default {
 
 	record: {
 		title: 'Den Bildschirm aufzeichnen, mit Ton.',
-		lede: 'GIF, MP4 oder WebM. System-, Mikrofon- und App-Ton auf getrennten Spuren. Die Sofortwiedergabe speichert, was gerade passiert ist.',
-		alt: 'Die Seite Bildschirmaufnahme in Unisic: Bildschirm, Bereich oder Fenster, Format WebM, Bildrate, CRF-Qualität, Systemton, Mikrofon, Anwendungston und eine Wiedergabelänge von 30 Sekunden.',
+		lede: 'GIF, MP4 oder WebM. System-, Mikrofon- und App-Ton auf getrennten Spuren. Die Sofortwiedergabe hält bis zu einer Stunde, ein Clip ist eine Taste entfernt.',
+		alt: 'Die Seite Bildschirmaufnahme in Unisic: Kacheln für Bildschirm, Bereich und Fenster, Pause, Stopp und Wiedergabe starten, dazu die Videooptionen: Format MP4, Bildrate, Qualität, Systemton, Mikrofon und eine Wiedergabelänge von 30 Sekunden.',
 		format: 'Format',
 		fps: 'Standardmäßig {fps} Bilder pro Sekunde',
 		drawn: 'In die Aufzeichnung gezeichnet',
@@ -133,7 +133,7 @@ export default {
 
 	read: {
 		title: 'Text aus Pixeln kopieren.',
-		lede: 'Wählen Sie Text auf dem Bildschirm aus und fügen Sie ihn überall ein. Tesseract liest Englisch und Polnisch, zxing-cpp dekodiert QR-Codes und Barcodes.',
+		lede: 'Wählen Sie Text auf dem Bildschirm aus und fügen Sie ihn überall ein. PaddleOCR liest Sprachen in lateinischer Schrift und Chinesisch, Tesseract die übrigen Schriften, zxing-cpp dekodiert QR-Codes und Barcodes.',
 		region: 'OCR-Bereich',
 		lines: '{n} Zeilen',
 		out: 'Erkannter Text landet direkt in der Zwischenablage.',
@@ -160,13 +160,13 @@ export default {
 	},
 
 	themes: {
-		title: 'Sechs Farbschemata, sieben Sprachen.',
+		title: 'Sechs Farbschemata, acht Sprachen.',
 		lede: 'System folgt Ihrem hellen oder dunklen Modus und der Akzentfarbe. Wählen Sie ein Schema, und diese Seite wechselt mit.',
 		label: 'Farbschema der Seite',
 		system: 'System',
 		languages: 'Sprachen der Oberfläche',
 		languagesText:
-			'Englisch, Polnisch, Spanisch, Italienisch, Französisch, Russisch und Deutsch. Unisic folgt der Sprache Ihres Desktops, sofern Sie keine andere wählen.'
+			'Englisch, Polnisch, Spanisch, Italienisch, Französisch, Russisch, Deutsch und vereinfachtes Chinesisch. Unisic folgt der Sprache Ihres Desktops, sofern Sie keine andere wählen.'
 	},
 
 	privacy: {
@@ -197,7 +197,7 @@ export default {
 			{ feature: 'GIF-Aufzeichnung', notes: ['', '', '', '', '', ''] },
 			{ feature: 'Videoaufzeichnung', notes: ['MP4 und WebM', '', 'Nur Wayland', '', '', ''] },
 			{ feature: 'Ton in Aufzeichnungen', notes: ['System, Mikrofon und je App', '', 'Seit Plasma 6.8', '', '', ''] },
-			{ feature: 'OCR', notes: ['Tesseract', '', 'Seit Plasma 6.6', 'Eigenes Plugin', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Seit Plasma 6.6', 'Eigenes Plugin', '', ''] },
 			{ feature: 'QR-Codes lesen', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: 'Eigene Upload-Ziele',

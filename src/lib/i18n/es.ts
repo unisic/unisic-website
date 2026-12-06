@@ -41,13 +41,13 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Capturador de pantalla libre y gratuito para Linux',
+		kicker: 'Capturas, grabación y clips para Linux, libre y gratuito',
 		title: 'Haz la captura. Unisic se encarga del',
 		titleMark: 'resto.',
 		lede: 'Captura páginas largas, anótalas, graba con sonido, saca el texto y comparte un enlace.',
 		runsOn: 'Funciona en',
 		more: 'y más',
-		alt: 'La página Capturar de Unisic: las tarjetas Pantalla completa, Región y Ventana con sus atajos, y debajo las opciones de captura.',
+		alt: 'La página Capturar de Unisic: los mosaicos Pantalla completa, Región, Ventana y Desplazamiento con sus atajos, las últimas capturas y, al lado, los pasos Después de capturar.',
 		windows: 'Windows 11, experimental',
 		download: 'Descargar el instalador',
 		linuxPackages: 'Paquetes para Linux',
@@ -119,8 +119,8 @@ export default {
 
 	record: {
 		title: 'Graba la pantalla, con sonido.',
-		lede: 'GIF, MP4 o WebM. Sonido del sistema, micrófono y apps en pistas separadas. La repetición instantánea guarda lo que acaba de pasar.',
-		alt: 'La página Grabación de pantalla de Unisic: Pantalla, Región o Ventana, formato WebM, velocidad de fotogramas, calidad CRF, audio del sistema, micrófono, audio de aplicaciones y una repetición de 30 segundos.',
+		lede: 'GIF, MP4 o WebM. Sonido del sistema, micrófono y apps en pistas separadas. La repetición instantánea guarda hasta una hora y un clip está a una tecla.',
+		alt: 'La página Grabación de pantalla de Unisic: los mosaicos Pantalla, Región y Ventana, Pausa, Detener e Iniciar repetición, y las opciones de vídeo: formato MP4, velocidad de fotogramas, calidad, audio del sistema, micrófono y una repetición de 30 segundos.',
 		format: 'Formato',
 		fps: '{fps} fotogramas por segundo por defecto',
 		drawn: 'Dibujado en la grabación',
@@ -133,7 +133,7 @@ export default {
 
 	read: {
 		title: 'Copia el texto de los píxeles.',
-		lede: 'Selecciona texto en pantalla y pégalo donde quieras. Tesseract lee inglés y polaco, zxing-cpp decodifica códigos QR y de barras.',
+		lede: 'Selecciona texto en pantalla y pégalo donde quieras. PaddleOCR lee idiomas de escritura latina y chino, Tesseract las demás escrituras, zxing-cpp decodifica códigos QR y de barras.',
 		region: 'Región OCR',
 		lines: '{n} líneas',
 		out: 'El texto reconocido va directo al portapapeles.',
@@ -160,13 +160,13 @@ export default {
 	},
 
 	themes: {
-		title: 'Seis temas, siete idiomas.',
+		title: 'Seis temas, ocho idiomas.',
 		lede: 'Sistema sigue tu modo claro u oscuro y tu color de acento. Elige un tema y esta página también cambia.',
 		label: 'Tema de la página',
 		system: 'Sistema',
 		languages: 'Idiomas de la interfaz',
 		languagesText:
-			'Inglés, polaco, español, italiano, francés, ruso y alemán. Unisic usa el idioma de tu escritorio salvo que elijas otro.'
+			'Inglés, polaco, español, italiano, francés, ruso, alemán y chino simplificado. Unisic usa el idioma de tu escritorio salvo que elijas otro.'
 	},
 
 	privacy: {
@@ -197,7 +197,7 @@ export default {
 			{ feature: 'Grabación de GIF', notes: ['', '', '', '', '', ''] },
 			{ feature: 'Grabación de vídeo', notes: ['MP4 y WebM', '', 'Solo Wayland', '', '', ''] },
 			{ feature: 'Sonido en las grabaciones', notes: ['Sistema, micrófono y por app', '', 'Desde Plasma 6.8', '', '', ''] },
-			{ feature: 'OCR', notes: ['Tesseract', '', 'Desde Plasma 6.6', 'Plugin aparte', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Desde Plasma 6.6', 'Plugin aparte', '', ''] },
 			{ feature: 'Lectura de códigos QR', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: 'Destinos de subida propios',

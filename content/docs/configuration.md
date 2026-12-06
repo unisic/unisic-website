@@ -56,7 +56,7 @@ unisic --import-settings <file>
 The capture flags trigger a capture directly. The settings flags read or write your configuration as JSON.
 
 ```sh
-unisic --fullscreen | --region | --window | --gif | --measure
+unisic --fullscreen | --region | --scroll | --window | --monitor | --screen NAME | --recapture | --gif | --measure
 unisic --export-settings <file> | --import-settings <file>
 ```
 
@@ -80,7 +80,7 @@ Unisic ships with these themes:
 
 System follows the desktop's light/dark scheme and accent color. Icons are themable per tool.
 
-The interface is available in English, Polish, Spanish, Italian, French, Russian and German. It follows the system locale, or you can pick a language in Settings.
+The interface is available in English, Polish, Spanish, Italian, French, Russian, German and Simplified Chinese. It follows the system locale, or you can pick a language in Settings.
 
 ## Sound cues
 
@@ -97,7 +97,7 @@ Configure the card shown after a capture in **Settings -> Notifications**:
 
 ## Updates
 
-The AppImage updates itself in the background from GitHub releases. Repo installs update through your package manager. The **update channel** setting picks stable releases or beta builds. Click the version label in the sidebar to read per-version release notes.
+The AppImage updates itself in the background from GitHub releases. Repo installs update through your package manager. The **update channel** setting picks stable releases or beta builds. Click the version label in the header to read per-version release notes.
 
 ## First-run desktop file
 

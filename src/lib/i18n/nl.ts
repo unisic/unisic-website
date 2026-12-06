@@ -41,13 +41,13 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Gratis en open source screenshottool voor Linux',
+		kicker: 'Gratis en open source screenshots, opnames en clips voor Linux',
 		title: 'Maak de screenshot. Unisic doet de',
 		titleMark: 'rest.',
 		lede: "Leg lange pagina's vast, annoteer ze, neem op met geluid, haal de tekst eruit en deel een link.",
 		runsOn: 'Draait op',
 		more: 'en meer',
-		alt: 'De pagina Vastleggen van Unisic: kaarten voor Volledig scherm, Gebied en Venster met hun sneltoetsen, en daaronder de opties voor vastleggen.',
+		alt: 'De pagina Vastleggen van Unisic: tegels voor Volledig scherm, Gebied, Venster en Scrollen met hun sneltoetsen, de laatste opnames en daarnaast de stappen Na vastleggen.',
 		windows: 'Windows 11, experimenteel',
 		download: 'Download het installatieprogramma',
 		linuxPackages: 'Linux-pakketten',
@@ -119,8 +119,8 @@ export default {
 
 	record: {
 		title: 'Neem het scherm op, met geluid.',
-		lede: 'GIF, MP4 of WebM. Systeem-, microfoon- en appgeluid op aparte sporen. Instant replay bewaart wat net gebeurde.',
-		alt: 'De pagina Schermopname van Unisic: Scherm, Gebied of Venster, WebM-formaat, framerate, CRF-kwaliteit, systeemgeluid, microfoon, app-geluid en een replay-lengte van 30 seconden.',
+		lede: 'GIF, MP4 of WebM. Systeem-, microfoon- en appgeluid op aparte sporen. Instant replay bewaart tot een uur, en een clip is één toets.',
+		alt: 'De pagina Schermopname van Unisic: tegels voor Scherm, Gebied en Venster, Pauze, Stop en Replay starten, en de video-opties: MP4-formaat, framerate, kwaliteit, systeemgeluid, microfoon en een replay-lengte van 30 seconden.',
 		format: 'Formaat',
 		fps: 'Standaard {fps} beelden per seconde',
 		drawn: 'In de opname getekend',
@@ -133,7 +133,7 @@ export default {
 
 	read: {
 		title: 'Kopieer tekst uit pixels.',
-		lede: 'Selecteer tekst op het scherm en plak die overal. Tesseract leest Engels en Pools, zxing-cpp decodeert QR-codes en streepjescodes.',
+		lede: 'Selecteer tekst op het scherm en plak die overal. PaddleOCR leest talen in Latijns schrift en Chinees, Tesseract de andere schriften, zxing-cpp decodeert QR-codes en streepjescodes.',
 		region: 'OCR-gebied',
 		lines: '{n} regels',
 		out: 'Herkende tekst gaat direct naar het klembord.',
@@ -160,13 +160,13 @@ export default {
 	},
 
 	themes: {
-		title: "Zes thema's, zeven talen.",
+		title: "Zes thema's, acht talen.",
 		lede: 'Systeem volgt je lichte of donkere modus en accentkleur. Kies een thema en deze pagina wisselt mee.',
 		label: 'Paginathema',
 		system: 'Systeem',
 		languages: 'Talen van de interface',
 		languagesText:
-			'Engels, Pools, Spaans, Italiaans, Frans, Russisch en Duits. Unisic volgt de taal van je bureaublad, tenzij je er een kiest.'
+			'Engels, Pools, Spaans, Italiaans, Frans, Russisch, Duits en vereenvoudigd Chinees. Unisic volgt de taal van je bureaublad, tenzij je er een kiest.'
 	},
 
 	privacy: {
@@ -197,7 +197,7 @@ export default {
 			{ feature: 'GIF-opname', notes: ['', '', '', '', '', ''] },
 			{ feature: 'Video-opname', notes: ['MP4 en WebM', '', 'Alleen Wayland', '', '', ''] },
 			{ feature: 'Geluid in opnames', notes: ['Systeem, microfoon en per app', '', 'Sinds Plasma 6.8', '', '', ''] },
-			{ feature: 'OCR', notes: ['Tesseract', '', 'Sinds Plasma 6.6', 'Aparte plug-in', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Sinds Plasma 6.6', 'Aparte plug-in', '', ''] },
 			{ feature: 'QR-codes lezen', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: 'Eigen uploadbestemmingen',

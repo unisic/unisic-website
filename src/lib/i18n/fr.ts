@@ -41,13 +41,13 @@ export default {
 	},
 
 	hero: {
-		kicker: "Capture d'écran libre et gratuite pour Linux",
+		kicker: "Captures, enregistrement et clips pour Linux, libres et gratuits",
 		title: "Capturez. Unisic s'occupe",
 		titleMark: 'du reste.',
 		lede: 'Capturez de longues pages, annotez, filmez avec le son, extrayez le texte et partagez un lien.',
 		runsOn: 'Fonctionne sur',
 		more: 'et plus encore',
-		alt: "La page Capture d'Unisic : les cartes Plein écran, Région et Fenêtre avec leurs raccourcis, et les options de capture en dessous.",
+		alt: "La page Capture d'Unisic : les tuiles Plein écran, Région, Fenêtre et Défilement avec leurs raccourcis, les dernières captures et, à côté, les étapes Après la capture.",
 		windows: 'Windows 11, expérimental',
 		download: "Télécharger l'installateur",
 		linuxPackages: 'Paquets Linux',
@@ -119,8 +119,8 @@ export default {
 
 	record: {
 		title: "Enregistrez l'écran, avec le son.",
-		lede: 'GIF, MP4 ou WebM. Son du système, du micro et des applications sur des pistes séparées. La relecture instantanée garde ce qui vient de se passer.',
-		alt: "La page Enregistrement d'écran d'Unisic : Écran, Région ou Fenêtre, format WebM, fréquence d'images, qualité CRF, audio système, microphone, audio de l'application et une durée de relecture de 30 secondes.",
+		lede: "GIF, MP4 ou WebM. Son du système, du micro et des applications sur des pistes séparées. La relecture instantanée garde jusqu'à une heure, et un clip tient en une touche.",
+		alt: "La page Enregistrement d'écran d'Unisic : les tuiles Écran, Région et Fenêtre, Pause, Arrêt et Lancer la relecture, et les options vidéo : format MP4, fréquence d'images, qualité, audio système, microphone et une durée de relecture de 30 secondes.",
 		format: 'Format',
 		fps: '{fps} images par seconde par défaut',
 		drawn: "Incrustés dans l'enregistrement",
@@ -133,7 +133,7 @@ export default {
 
 	read: {
 		title: 'Extrayez le texte des pixels.',
-		lede: "Sélectionnez du texte à l'écran et collez-le où vous voulez. Tesseract lit l'anglais et le polonais, zxing-cpp décode les codes QR et les codes-barres.",
+		lede: "Sélectionnez du texte à l'écran et collez-le où vous voulez. PaddleOCR lit les langues en alphabet latin et le chinois, Tesseract les autres écritures, zxing-cpp décode les codes QR et les codes-barres.",
 		region: 'Région OCR',
 		lines: '{n} lignes',
 		out: 'Le texte reconnu va directement dans le presse-papiers.',
@@ -160,13 +160,13 @@ export default {
 	},
 
 	themes: {
-		title: 'Six thèmes, sept langues.',
+		title: 'Six thèmes, huit langues.',
 		lede: "Système suit votre mode clair ou sombre et votre couleur d'accentuation. Choisissez un thème et cette page change aussi.",
 		label: 'Thème de la page',
 		system: 'Système',
 		languages: "Langues de l'interface",
 		languagesText:
-			'Anglais, polonais, espagnol, italien, français, russe et allemand. Unisic suit la langue de votre bureau, sauf si vous en choisissez une.'
+			'Anglais, polonais, espagnol, italien, français, russe, allemand et chinois simplifié. Unisic suit la langue de votre bureau, sauf si vous en choisissez une.'
 	},
 
 	privacy: {
@@ -207,7 +207,7 @@ export default {
 				feature: 'Son dans les enregistrements',
 				notes: ['Système, micro et par application', '', 'Depuis Plasma 6.8', '', '', '']
 			},
-			{ feature: 'OCR', notes: ['Tesseract', '', 'Depuis Plasma 6.6', 'Extension séparée', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Depuis Plasma 6.6', 'Extension séparée', '', ''] },
 			{ feature: 'Lecture des codes QR', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: "Destinations d'envoi personnalisées",

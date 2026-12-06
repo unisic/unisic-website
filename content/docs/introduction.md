@@ -22,15 +22,15 @@ Draw on the frozen capture overlay with nearly the whole editor tool set: pen, a
 
 ### Edit afterwards
 
-An optional editor opens automatically after capture. Its tools include highlight, pixelate, smart eraser, magnifier, callout, measure, numbered steps and crop. It supports zoom (`Ctrl+scroll`), undo and redo, and composites everything in image-pixel space.
+An optional editor opens automatically after capture. Its tools include highlight, pixelate, smart eraser, magnifier, spotlight, stickers, callout, measure, numbered steps, crop and cutting out a strip. It rotates, flips and resizes the picture, removes the background on your own computer, and Auto-redact finds sensitive text such as IP addresses and covers it. It supports zoom (`Ctrl+scroll`), undo and redo, and composites everything in image-pixel space.
 
 ### Extract text and codes
 
-OCR any region to copy its text (`Meta+Shift+T`). In the editor, pick individual words to copy, highlight or redact them. On a QR code or barcode, the payload is copied instead.
+OCR any region to copy its text (`Meta+Shift+T`). On Linux the text is read by PaddleOCR, which ships with Unisic, for Latin-script languages and Chinese; Tesseract covers the other scripts. In the editor, pick individual words to copy, highlight or redact them. On a QR code or barcode, the payload is copied instead.
 
 ### Record
 
-Record a region, the full screen or a window as a GIF or as MP4/WebM video. System and microphone audio are optional. Instant replay buffers the last moments, so you can save what already happened. `Ctrl+Esc` is a fixed emergency stop.
+Record a region, the full screen or a window as a GIF or as MP4/WebM video. System and microphone audio are optional. Instant replay keeps the last seconds, or up to an hour, so you can save what already happened. It can start with Unisic or only while a game runs, and the Clips page lists your clips, sessions and recently played games. `Ctrl+Esc` is a fixed emergency stop.
 
 ### Edit your own files
 
@@ -38,7 +38,7 @@ The Edit page opens images and recordings that did not come from a capture. Imag
 
 ### Upload
 
-Send the result to a custom HTTP destination, an imported `.sxcu` (ShareX) uploader, FTP/SFTP, or a built-in host (catbox.moe, or expiring hosts such as uguu.se). The link is copied to your clipboard automatically.
+Send the result to a custom HTTP destination, an imported `.sxcu` (ShareX) uploader, FTP/SFTP, Amazon S3 or S3-compatible storage, or a built-in host (catbox.moe, or expiring hosts such as uguu.se). Any file or your clipboard can go up too, and a watched folder uploads every new file in it. The link is copied to your clipboard (on by default).
 
 ### History
 
@@ -60,7 +60,7 @@ See [Installation](/docs/installation) for distro repositories and build instruc
 
 ## Privacy
 
-Unisic collects nothing: no telemetry, no crash reporting, no analytics, no account. On its own, it only contacts `api.github.com` to check for a newer release, after start and once a day, and where it updates itself it downloads that release from `github.com`. It sends nothing about you. Turn it off in Settings > General > Updates > Automatic updates. Uploads happen only when you trigger them, to the server you picked or, if it fails and the Failure Chain switch on the Servers page is on, to the next one on your list. The [privacy policy](https://github.com/unisic/unisic/blob/HEAD/PRIVACY.md) lists every connection, with the privacy policies of the services involved.
+Unisic collects nothing: no telemetry, no crash reporting, no analytics, no account. On its own, it only contacts `api.github.com` to check for a newer release, after start and once a day, and where it updates itself it downloads that release from `github.com`. It sends nothing about you. Turn it off in Settings > General > Updates > Automatic updates. A few features go online only once you turn them on: the link shortener, the one-time background removal download, and game pictures from SteamGridDB or Wikipedia on the Clips page. Uploads happen only when you trigger them, to the server you picked or, if it fails and the Failure Chain switch on the Servers page is on, to the next one on your list. The [privacy policy](https://github.com/unisic/unisic/blob/HEAD/PRIVACY.md) lists every connection, with the privacy policies of the services involved.
 
 ## License
 

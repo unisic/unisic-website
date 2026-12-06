@@ -41,13 +41,13 @@ export default {
 	},
 
 	hero: {
-		kicker: '适用于 Linux 的免费开源截图工具',
+		kicker: '适用于 Linux 的免费开源截图、录屏和剪辑工具',
 		title: '你只管截图。之后的一切，',
 		titleMark: '交给 Unisic。',
 		lede: '截取长页面，加上标注，带声音录制，提取文字，分享链接。',
 		runsOn: '运行于',
 		more: '以及更多',
-		alt: 'Unisic 的截图页面：全屏、区域和窗口三张卡片及其快捷键，下方是截图选项。',
+		alt: 'Unisic 的截图页面：全屏、区域、窗口和滚动截图四个磁贴及其快捷键，最近的截图，旁边是截图后的步骤。',
 		windows: 'Windows 11，实验性',
 		download: '下载安装程序',
 		linuxPackages: 'Linux 软件包',
@@ -119,8 +119,8 @@ export default {
 
 	record: {
 		title: '录制屏幕，连同声音。',
-		lede: 'GIF、MP4 或 WebM。系统、麦克风和应用的声音各占独立音轨。即时回放会保存刚刚发生的画面。',
-		alt: 'Unisic 的录屏页面：屏幕、区域或窗口，WebM 格式，帧率，CRF 质量，系统音频，麦克风，应用音频，以及 30 秒的回放时长。',
+		lede: 'GIF、MP4 或 WebM。系统、麦克风和应用的声音各占独立音轨。即时回放最多保留一小时，一键即可保存片段。',
+		alt: 'Unisic 的录屏页面：屏幕、区域和窗口磁贴，暂停、停止和开始回放，以及视频选项：MP4 格式，帧率，质量，系统音频，麦克风，以及 30 秒的回放时长。',
 		format: '格式',
 		fps: '默认每秒 {fps} 帧',
 		drawn: '直接绘制在录像中',
@@ -133,7 +133,7 @@ export default {
 
 	read: {
 		title: '从像素中复制文字。',
-		lede: '选中屏幕上的文字，就能粘贴到任何地方。Tesseract 识别英语和波兰语，zxing-cpp 解码 QR 码和条形码。',
+		lede: '选中屏幕上的文字，就能粘贴到任何地方。PaddleOCR 识别拉丁字母语言和中文，Tesseract 识别其他文字，zxing-cpp 解码 QR 码和条形码。',
 		region: 'OCR 区域',
 		lines: '{n} 行',
 		out: '识别出的文字会直接复制到剪贴板。',
@@ -160,13 +160,13 @@ export default {
 	},
 
 	themes: {
-		title: '六款主题，七种语言。',
+		title: '六款主题，八种语言。',
 		lede: '“系统”主题跟随浅色或深色模式和强调色。选一款主题，本页也会随之切换。',
 		label: '页面主题',
 		system: '系统',
 		languages: '界面语言',
 		languagesText:
-			'英语、波兰语、西班牙语、意大利语、法语、俄语和德语。Unisic 跟随桌面语言，除非你另选一种。'
+			'英语、波兰语、西班牙语、意大利语、法语、俄语、德语和简体中文。Unisic 跟随桌面语言，除非你另选一种。'
 	},
 
 	privacy: {
@@ -197,7 +197,7 @@ export default {
 			{ feature: 'GIF 录制', notes: ['', '', '', '', '', ''] },
 			{ feature: '视频录制', notes: ['MP4 和 WebM', '', '仅限 Wayland', '', '', ''] },
 			{ feature: '录制声音', notes: ['系统、麦克风和单个应用', '', '自 Plasma 6.8 起', '', '', ''] },
-			{ feature: 'OCR', notes: ['Tesseract', '', '自 Plasma 6.6 起', '需单独安装插件', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', '自 Plasma 6.6 起', '需单独安装插件', '', ''] },
 			{ feature: 'QR 码识别', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: '自定义上传目标',

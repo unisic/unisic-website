@@ -20,6 +20,10 @@ Opens a frozen overlay on each monitor. Drag out the rectangle to capture. The s
 
 On Plasma, `W` fills the selection with the rectangle of the window you were working in. Unisic asks KWin where that window is. You can then nudge, resize or confirm the selection. `W` selects the area, not the window, so anything drawn over that area is captured too. The same key works in the OCR, GIF and recording selectors. Other compositors do not tell an application where another window is, so the `W` hint appears only on KWin.
 
+### One monitor
+
+The tray menu's Capture monitor entry lists every connected monitor when there is more than one; only the one you pick is captured. From a terminal: `unisic --screen DP-1`.
+
 ### Active window
 
 Captures the focused window alone, with no need to trace its bounds.
@@ -28,7 +32,7 @@ Captures the focused window alone, with no need to trace its bounds.
 
 Draw on the frozen overlay *before* the capture. The marks become part of the shot, with no separate editing pass. The overlay has nearly the whole editor tool set: pen, line, arrow, shapes, callout, text, highlight, blur, pixelate, smart eraser, measure and numbered steps. Anything drawn inside the selection is burnt into the final crop.
 
-As with a plain region capture, `Enter`, `Space` or a double-click captures the annotated selection, and `Esc` cancels. `Ctrl+drag` moves the selected region. `Ctrl+A` selects the whole screen. `Ctrl+C` confirms and copies the result, even with auto-copy off. The editor opens afterwards, with the full tool set and post-capture editing: see [the editor](/docs/editor).
+As with a plain region capture, `Enter`, `Space` or a double-click captures the annotated selection, and `Esc` cancels. `Ctrl+drag` moves the selected region. `Ctrl+A` selects the whole screen. With the pixel loupe on, `C` copies the color under it as `#RRGGBB`. `Ctrl+C` confirms and copies the result, even with auto-copy off. The editor opens afterwards, with the full tool set and post-capture editing: see [the editor](/docs/editor).
 
 ## Copy text out of a region (OCR)
 

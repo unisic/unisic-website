@@ -17,7 +17,7 @@ group: "Reference"
 | Record video (start/stop) | `Meta+Shift+R` |
 | OCR region (copy text) | `Meta+Shift+T` |
 | Copy last capture | `Meta+Shift+C` |
-| Start/save instant replay | `Meta+Shift+I` |
+| Save clip (starts instant replay when it is off) | `Meta+Shift+I` |
 | Stop recording (fixed) | `Ctrl+Esc` |
 
 See [Capture](/docs/capture) for what each capture action does and [Recording](/docs/recording) for the recording shortcuts.
@@ -45,7 +45,7 @@ The main window has its own shortcuts:
 | Action | Shortcut |
 | --- | --- |
 | Show / hide the shortcut list | `Ctrl+/` |
-| Jump to a page | `Ctrl+1` ... `Ctrl+6` |
+| Jump to a page | `Ctrl+1` ... `Ctrl+7` |
 | Open Settings | `Ctrl+,` |
 | Hide the window to the tray | `Ctrl+W` |
 | Quit Unisic | `Ctrl+Q` |

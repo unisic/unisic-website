@@ -46,13 +46,13 @@ export const en = {
 	},
 
 	hero: {
-		kicker: 'Free and open source screenshot tool for Linux',
+		kicker: 'Free and open source screenshots, recording and clips for Linux',
 		title: 'Take the shot. Unisic handles everything',
 		titleMark: 'after.',
 		lede: 'Capture long pages, mark them up, record with sound, pull out the text and share a link.',
 		runsOn: 'Runs on',
 		more: 'and more',
-		alt: "Unisic's Capture page: Full screen, Region and Window cards with their shortcuts, and the capture options below.",
+		alt: "Unisic's Capture page: Full screen, Region, Window and Scrolling tiles with their shortcuts, the latest captures, and the After capture steps beside them.",
 		windows: 'Windows 11, experimental',
 		download: 'Download the installer',
 		linuxPackages: 'Linux packages',
@@ -127,8 +127,8 @@ export const en = {
 
 	record: {
 		title: 'Record the screen, with sound.',
-		lede: 'GIF, MP4 or WebM. System, mic and app audio on separate tracks. Instant replay saves what just happened.',
-		alt: "Unisic's Screen recording page: Screen, Region or Window, WebM format, frame rate, CRF quality, system audio, microphone, application audio and a replay length of 30 seconds.",
+		lede: 'GIF, MP4 or WebM. System, mic and app audio on separate tracks. Instant replay keeps up to an hour, and a clip is one key away.',
+		alt: "Unisic's Screen recording page: Screen, Region and Window tiles, Pause, Stop and Start replay, and the video options: MP4 format, frame rate, quality, system audio, microphone and a replay length of 30 seconds.",
 		format: 'Format',
 		fps: '{fps} frames per second by default',
 		drawn: 'Drawn into the recording',
@@ -141,7 +141,7 @@ export const en = {
 
 	read: {
 		title: 'Copy text out of pixels.',
-		lede: 'Select text on screen and paste it anywhere. Tesseract reads English and Polish, zxing-cpp decodes QR codes and barcodes.',
+		lede: 'Select text on screen and paste it anywhere. PaddleOCR reads Latin-script languages and Chinese, Tesseract the other scripts, zxing-cpp decodes QR codes and barcodes.',
 		region: 'OCR region',
 		lines: '{n} lines',
 		out: 'Recognized text goes straight to the clipboard.',
@@ -168,13 +168,13 @@ export const en = {
 	},
 
 	themes: {
-		title: 'Six themes, seven languages.',
+		title: 'Six themes, eight languages.',
 		lede: 'System follows your light or dark mode and accent color. Pick a theme and this page switches too.',
 		label: 'Page theme',
 		system: 'System',
 		languages: 'Interface languages',
 		languagesText:
-			'English, Polish, Spanish, Italian, French, Russian and German. Unisic follows your desktop language unless you pick one.'
+			'English, Polish, Spanish, Italian, French, Russian, German and Simplified Chinese. Unisic follows your desktop language unless you pick one.'
 	},
 
 	privacy: {
@@ -207,7 +207,7 @@ export const en = {
 			{ feature: 'GIF recording', notes: ['', '', '', '', '', ''] },
 			{ feature: 'Video recording', notes: ['MP4 and WebM', '', 'Wayland only', '', '', ''] },
 			{ feature: 'Sound in recordings', notes: ['System, mic and per app', '', 'Since Plasma 6.8', '', '', ''] },
-			{ feature: 'OCR', notes: ['Tesseract', '', 'Since Plasma 6.6', 'Separate plugin', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Since Plasma 6.6', 'Separate plugin', '', ''] },
 			{ feature: 'QR code reading', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: 'Custom upload targets',

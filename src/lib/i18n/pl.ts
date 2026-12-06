@@ -41,13 +41,13 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Darmowy program open source do zrzutów ekranu na Linuksa',
+		kicker: 'Darmowe zrzuty ekranu, nagrywanie i klipy na Linuksa, open source',
 		title: 'Zrób zrzut. Unisic zajmie się',
 		titleMark: 'resztą.',
 		lede: 'Rób zrzuty długich stron, rysuj na nich, nagrywaj z dźwiękiem, kopiuj tekst i wysyłaj link.',
 		runsOn: 'Działa w',
 		more: 'i innych',
-		alt: 'Strona Przechwytywanie w Unisic: karty Pełny ekran, Obszar i Okno ze skrótami, a pod nimi opcje przechwytywania.',
+		alt: 'Strona Przechwytywanie w Unisic: kafelki Pełny ekran, Obszar, Okno i Przewijany ze skrótami, ostatnie zrzuty, a obok kroki Po przechwyceniu.',
 		windows: 'Windows 11, wersja eksperymentalna',
 		download: 'Pobierz instalator',
 		linuxPackages: 'Pakiety dla Linuksa',
@@ -119,8 +119,8 @@ export default {
 
 	record: {
 		title: 'Nagrywaj ekran z dźwiękiem.',
-		lede: 'GIF, MP4 lub WebM. Dźwięk systemu, mikrofonu i aplikacji na osobnych ścieżkach. Natychmiastowa powtórka zapisze to, co właśnie się stało.',
-		alt: 'Strona Nagrywanie ekranu w Unisic: Ekran, Obszar lub Okno, format WebM, liczba klatek, jakość CRF, dźwięk systemowy, mikrofon, dźwięk aplikacji i długość powtórki 30 sekund.',
+		lede: 'GIF, MP4 lub WebM. Dźwięk systemu, mikrofonu i aplikacji na osobnych ścieżkach. Natychmiastowa powtórka trzyma do godziny, a klip zapisuje jeden klawisz.',
+		alt: 'Strona Nagrywanie ekranu w Unisic: kafelki Ekran, Obszar i Okno, Pauza, Stop i Włącz powtórkę oraz opcje wideo: format MP4, liczba klatek, jakość, dźwięk systemowy, mikrofon i długość powtórki 30 sekund.',
 		format: 'Format',
 		fps: 'Domyślnie {fps} klatek na sekundę',
 		drawn: 'Widoczne na nagraniu',
@@ -133,7 +133,7 @@ export default {
 
 	read: {
 		title: 'Kopiuj tekst prosto z pikseli.',
-		lede: 'Zaznacz tekst na ekranie i wklej go, gdzie chcesz. Tesseract czyta po polsku i angielsku, zxing-cpp odczytuje kody QR i kreskowe.',
+		lede: 'Zaznacz tekst na ekranie i wklej go, gdzie chcesz. PaddleOCR czyta języki pisane alfabetem łacińskim i chiński, Tesseract pozostałe pisma, zxing-cpp odczytuje kody QR i kreskowe.',
 		region: 'Obszar OCR',
 		lines: '{n} wierszy',
 		out: 'Rozpoznany tekst trafia prosto do schowka.',
@@ -159,13 +159,13 @@ export default {
 	},
 
 	themes: {
-		title: 'Sześć motywów, siedem języków.',
+		title: 'Sześć motywów, osiem języków.',
 		lede: 'Systemowy bierze z pulpitu jasny lub ciemny tryb i kolor akcentu. Wybierz motyw, a ta strona też się zmieni.',
 		label: 'Motyw strony',
 		system: 'Systemowy',
 		languages: 'Języki interfejsu',
 		languagesText:
-			'Angielski, polski, hiszpański, włoski, francuski, rosyjski i niemiecki. Unisic bierze język z pulpitu, chyba że wybierzesz inny.'
+			'Angielski, polski, hiszpański, włoski, francuski, rosyjski, niemiecki i chiński uproszczony. Unisic bierze język z pulpitu, chyba że wybierzesz inny.'
 	},
 
 	privacy: {
@@ -196,7 +196,7 @@ export default {
 			{ feature: 'Na\u00adgry\u00adwa\u00adnie do GIF', notes: ['', '', '', '', '', ''] },
 			{ feature: 'Na\u00adgry\u00adwa\u00adnie wideo', notes: ['MP4 i WebM', '', 'Tylko Wayland', '', '', ''] },
 			{ feature: 'Dźwięk w na\u00adgra\u00adniach', notes: ['System, mikrofon, aplikacje', '', 'Od Plasmy 6.8', '', '', ''] },
-			{ feature: 'OCR', notes: ['Tesseract', '', 'Od Plasmy 6.6', 'Osobna wtyczka', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Od Plasmy 6.6', 'Osobna wtyczka', '', ''] },
 			{ feature: 'Odczyt kodów QR', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: 'Wy\u00adsy\u00adła\u00adnie na własny serwer',

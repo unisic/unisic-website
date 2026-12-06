@@ -41,13 +41,13 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Screenshot per Linux, gratuito e open source',
+		kicker: 'Screenshot, registrazione e clip per Linux, gratuito e open source',
 		title: 'Fai lo screenshot. Unisic pensa al',
 		titleMark: 'resto.',
 		lede: 'Cattura pagine lunghe, annotale, registra con audio, estrai il testo e condividi un link.',
 		runsOn: 'Funziona su',
 		more: 'e altri',
-		alt: 'La pagina Cattura di Unisic: le schede Schermo intero, Regione e Finestra con le loro scorciatoie e, sotto, le opzioni di cattura.',
+		alt: 'La pagina Cattura di Unisic: i riquadri Schermo intero, Regione, Finestra e Scorrimento con le loro scorciatoie, le ultime catture e, accanto, i passaggi Dopo la cattura.',
 		windows: 'Windows 11, sperimentale',
 		download: "Scarica l'installer",
 		linuxPackages: 'Pacchetti Linux',
@@ -119,8 +119,8 @@ export default {
 
 	record: {
 		title: "Registra lo schermo, con l'audio.",
-		lede: 'GIF, MP4 o WebM. Audio di sistema, microfono e app su tracce separate. Il replay istantaneo salva quello che è appena successo.',
-		alt: 'La pagina Registrazione schermo di Unisic: Schermo, Regione o Finestra, formato WebM, frame rate, qualità CRF, audio di sistema, microfono, audio delle applicazioni e un replay di 30 secondi.',
+		lede: "GIF, MP4 o WebM. Audio di sistema, microfono e app su tracce separate. Il replay istantaneo tiene fino a un'ora e una clip è a un tasto di distanza.",
+		alt: 'La pagina Registrazione schermo di Unisic: i riquadri Schermo, Regione e Finestra, Pausa, Stop e Avvia replay, e le opzioni video: formato MP4, frame rate, qualità, audio di sistema, microfono e un replay di 30 secondi.',
 		format: 'Formato',
 		fps: '{fps} fotogrammi al secondo per impostazione predefinita',
 		drawn: 'Disegnato nella registrazione',
@@ -133,7 +133,7 @@ export default {
 
 	read: {
 		title: 'Copia il testo dai pixel.',
-		lede: 'Seleziona il testo sullo schermo e incollalo dove vuoi. Tesseract legge inglese e polacco, zxing-cpp decodifica codici QR e codici a barre.',
+		lede: 'Seleziona il testo sullo schermo e incollalo dove vuoi. PaddleOCR legge le lingue in alfabeto latino e il cinese, Tesseract le altre scritture, zxing-cpp decodifica codici QR e codici a barre.',
 		region: 'Regione OCR',
 		lines: '{n} righe',
 		out: 'Il testo riconosciuto va dritto negli appunti.',
@@ -160,13 +160,13 @@ export default {
 	},
 
 	themes: {
-		title: 'Sei temi, sette lingue.',
+		title: 'Sei temi, otto lingue.',
 		lede: "Sistema segue la modalità chiara o scura e il colore d'accento. Scegli un tema e anche questa pagina cambia.",
 		label: 'Tema della pagina',
 		system: 'Sistema',
 		languages: "Lingue dell'interfaccia",
 		languagesText:
-			"Inglese, polacco, spagnolo, italiano, francese, russo e tedesco. Unisic usa la lingua del desktop, a meno che tu non ne scelga un'altra."
+			"Inglese, polacco, spagnolo, italiano, francese, russo, tedesco e cinese semplificato. Unisic usa la lingua del desktop, a meno che tu non ne scelga un'altra."
 	},
 
 	privacy: {
@@ -197,7 +197,7 @@ export default {
 			{ feature: 'Registrazione GIF', notes: ['', '', '', '', '', ''] },
 			{ feature: 'Registrazione video', notes: ['MP4 e WebM', '', 'Solo Wayland', '', '', ''] },
 			{ feature: 'Audio nelle registrazioni', notes: ['Sistema, microfono e per app', '', 'Da Plasma 6.8', '', '', ''] },
-			{ feature: 'OCR', notes: ['Tesseract', '', 'Da Plasma 6.6', 'Plugin separato', '', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Da Plasma 6.6', 'Plugin separato', '', ''] },
 			{ feature: 'Lettura dei codici QR', notes: ['zxing-cpp', '', '', '', '', ''] },
 			{
 				feature: 'Destinazioni di caricamento personalizzate',
