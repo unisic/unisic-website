@@ -196,7 +196,7 @@ To uninstall, remove the setup wizard's copy in Windows Settings > Apps > Instal
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+The Windows binaries are not code-signed yet, so Windows SmartScreen may warn before the first start. The roles below apply once they are.
 
 - Committers and reviewers: [Members of the unisic organization](https://github.com/orgs/unisic/people)
 - Approvers: [Owners](https://github.com/orgs/unisic/people?query=role%3Aowner)
