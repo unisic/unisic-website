@@ -3,6 +3,7 @@
 	import Frame from './Frame.svelte';
 	import { ui, inview, reduced, calm } from '#lib/ui.svelte.js';
 	import type { Dictionary } from '#lib/i18n/en.js';
+	import { shot } from '#lib/release.js';
 
 	let { t }: { t: Dictionary } = $props();
 
@@ -40,7 +41,7 @@
 	<div class="grid wrap">
 		<div class="media" data-run={visible && !ui.paused} {@attach inview((v) => (visible = v))}>
 			<Frame
-				src="/img/record.webp"
+				src={shot('record')}
 				width={1060}
 				height={700}
 				alt={t.record.alt}

@@ -8,3 +8,6 @@ const DOWNLOAD = `https://github.com/unisic/unisic/releases/download/v${VERSION}
 const asset = (name: string) => `${DOWNLOAD}/${name.replaceAll('{v}', VERSION)}`;
 
 export const WINDOWS_SETUP = asset('unisic-{v}-windows-x64-experimental-setup.exe');
+
+/** A screenshot in static/img. Cloudflare keeps /img for 4 hours under its URL, so the version in the query makes a release's reshoot show at once. */
+export const shot = (name: string) => `/img/${name}.webp?v=${VERSION}`;

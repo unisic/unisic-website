@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Copy from './Copy.svelte';
-	import { RELEASED, VERSION, WINDOWS_SETUP } from '#lib/release.js';
+	import { RELEASED, VERSION, WINDOWS_SETUP, shot } from '#lib/release.js';
 	import type { Dictionary } from '#lib/i18n/en.js';
 
 	let { t }: { t: Dictionary } = $props();
@@ -48,7 +48,7 @@
 			<div class="screen">
 				<img
 					class="app"
-					src="/img/capture.webp"
+					src={shot('capture')}
 					width="1060"
 					height="700"
 					fetchpriority="high"
