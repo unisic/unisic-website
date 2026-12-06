@@ -56,7 +56,7 @@
 				/>
 				<!-- The Region card as the overlay frames it, in the screenshot's own pixels. -->
 				<div class="sel" aria-hidden="true">
-					<span class="size">250 × 150</span>
+					<span class="size">142 × 197</span>
 					{#each ['nw', 'ne', 'se', 'sw'] as corner (corner)}<i class={corner}></i>{/each}
 				</div>
 				<div class="tools" aria-hidden="true">
@@ -190,13 +190,13 @@
 		outline: 1px solid oklch(1 0 0 / 0.1);
 		outline-offset: -1px;
 	}
-	/* Percentages of the 1060 × 700 screenshot: the Region card spans 510-760 by 152-302. */
+	/* Percentages of the 1060 × 700 screenshot: the Region card spans 270-412 by 187-384. */
 	.sel {
 		position: absolute;
-		left: 48.1%;
-		top: 21.7%;
-		width: 23.6%;
-		height: 21.4%;
+		left: 25.47%;
+		top: 26.71%;
+		width: 13.4%;
+		height: 28.14%;
 		outline: 1.5px solid var(--accent);
 		box-shadow: 0 0 0 100vmax var(--scrim);
 	}
@@ -226,8 +226,8 @@
 	.sw { left: 0; top: 100%; }
 	.tools {
 		position: absolute;
-		left: 59.9%;
-		top: calc(43.1% + 12px);
+		left: 32.12%;
+		top: calc(54.86% + 12px);
 		translate: -50% 0;
 		display: flex;
 		gap: 2px;

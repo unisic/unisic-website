@@ -107,7 +107,7 @@
 	.cursor {
 		width: 22px;
 		height: 22px;
-		transform: translate(20cqw, 72cqh);
+		transform: translate(30cqw, 88cqh);
 	}
 	.cursor svg {
 		position: relative;
@@ -136,10 +136,10 @@
 		opacity: 0;
 	}
 	.ripple.one {
-		transform: translate(46cqw, 38cqh) scale(0.3);
+		transform: translate(39.4cqw, 32.6cqh) scale(0.3);
 	}
 	.ripple.two {
-		transform: translate(74cqw, 60cqh) scale(0.3);
+		transform: translate(56.6cqw, 66cqh) scale(0.3);
 	}
 	.keys {
 		position: absolute;
@@ -272,11 +272,11 @@
 			animation: halo 8s ease infinite paused;
 		}
 		.ripple.one {
-			--at: translate(46cqw, 38cqh);
+			--at: translate(39.4cqw, 32.6cqh);
 			animation: ripple 8s var(--ease-out) 2.24s infinite paused;
 		}
 		.ripple.two {
-			--at: translate(74cqw, 60cqh);
+			--at: translate(56.6cqw, 66cqh);
 			animation: ripple 8s var(--ease-out) 4.64s infinite paused;
 		}
 		.rec i {
@@ -286,21 +286,22 @@
 			animation-play-state: running;
 		}
 	}
+	/* In the 1060 × 700 record.webp: the pointer clicks the Region tile, then Start replay, resting in the empty space under Recent. */
 	@keyframes path {
 		0% {
-			transform: translate(20cqw, 72cqh);
+			transform: translate(30cqw, 88cqh);
 		}
 		28% {
-			transform: translate(46cqw, 38cqh);
+			transform: translate(39.4cqw, 32.6cqh);
 		}
 		58% {
-			transform: translate(74cqw, 60cqh);
+			transform: translate(56.6cqw, 66cqh);
 		}
 		85% {
-			transform: translate(32cqw, 26cqh);
+			transform: translate(48cqw, 80cqh);
 		}
 		100% {
-			transform: translate(20cqw, 72cqh);
+			transform: translate(30cqw, 88cqh);
 		}
 	}
 	@keyframes halo {
