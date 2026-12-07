@@ -1070,11 +1070,20 @@ EOF
         /etc/yum.repos.d/unisic-copr.repo || return 1
 }
 
+# One spelling per version, so a prerelease sorts BEFORE its release: the tag
+# says 0.8.11-test1, the COPR rpm 0.8.11~test1 and the COPR builds before #157
+# 0.8.10.test9, and plain `sort -V` puts all but the tilde after 0.8.11.
+ver_key() {   # <version>
+    sed -E 's/[-.~]?([A-Za-z].*)$/~\1/' <<<"$1"
+}
+
 # 0 when $1 is an older version than $2. `sort -V` is what orders 0.8 < 0.8.1
 # and 0.7.2b < 0.7.3 correctly; a string compare gets both wrong.
 ver_lt() {   # <a> <b>
-    [ -n "$1" ] && [ -n "$2" ] && [ "$1" != "$2" ] \
-        && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -n1)" = "$1" ]
+    local a b
+    a="$(ver_key "$1")"; b="$(ver_key "$2")"
+    [ -n "$a" ] && [ -n "$b" ] && [ "$a" != "$b" ] \
+        && [ "$(printf '%s\n%s\n' "$a" "$b" | sort -V | head -n1)" = "$a" ]
 }
 
 # The newest version the channel just used can actually deliver right now.
@@ -1139,7 +1148,11 @@ catch_up_from_release() {   # 1 when the newest could not be fetched
     download "$url" "$file" || return 1
     case "$native_pm" in
         dnf) if native_installed; then
-                 priv dnf upgrade -y "$file" || priv dnf install -y "$file" || return 1
+                 # downgrade: a COPR test build from before #157 (0.8.10.test9)
+                 # outranks its own release in rpm's order, so dnf calls the
+                 # newer package older.
+                 priv dnf upgrade -y "$file" || priv dnf install -y "$file" \
+                     || priv dnf downgrade -y "$file" || return 1
              else
                  priv dnf install -y "$file" || return 1
              fi ;;
@@ -1167,7 +1180,7 @@ update_note() {   # <resolved channel>
         *)       where="the download for your system" ;;
     esac
 
-    if [ -n "$have_v" ] && [ "$have_v" = "$latest_ver" ]; then
+    if [ -n "$have_v" ] && [ "$(ver_key "$have_v")" = "$(ver_key "$latest_ver")" ]; then
         say "  You have the newest Unisic (${latest_ver})."
     elif ver_lt "$offer_v" "$latest_ver"; then
         # Reaching this means the release package was refused or none exists for
@@ -1227,7 +1240,11 @@ install_rpm() {
         local dnf_cmd="install"
         if native_installed; then dnf_cmd="upgrade"; fi
         if priv dnf --refresh "$dnf_cmd" -y unisic; then
-            if channel_behind native; then catch_up_from_release || true; fi
+            # What is INSTALLED decides, not what the source offers: dnf keeps a
+            # pre-#157 test build (0.8.10.test9) over its release and says
+            # "Nothing to do" while the source already has the release.
+            installed_status >/dev/null
+            if ver_lt "$INSTALLED_VER" "${latest_ver:-}"; then catch_up_from_release || true; fi
             return
         fi
         warn "Installing from Unisic's own software source didn't work, so I'll try the direct download."
