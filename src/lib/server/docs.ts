@@ -252,7 +252,7 @@ function withTrailingSlash(href: string): string {
 	return `${url.pathname}${url.search}${url.hash}`;
 }
 
-function renderMarkdown(md: string): string {
+export function renderMarkdown(md: string): string {
 	const slug = makeSlugger();
 	const engine = new Marked({
 		renderer: {
