@@ -110,6 +110,7 @@ Zoom with `Ctrl+scroll`. Zooming changes only the view, not where strokes and sh
 | Duplicate the selected shapes | `Ctrl+D` |
 | Bring forward / to front | `Ctrl+]` / `Ctrl+Shift+]` |
 | Send backward / to back | `Ctrl+[` / `Ctrl+Shift+[` |
+| Full screen on / off | `F11` |
 | Close the editor | `Ctrl+W` |
 
 Single keys switch tools: `T` text, `P` pen, `L` line, `A` arrow, `R` rectangle, `O` ellipse, `B` blur, `H` highlight, `M` measure, `S` spotlight, `C` crop, `K` cut out, `G` sticker. With Edit shapes, `Delete` removes the selected shapes and the arrow keys nudge them (`Shift` for ×10).
@@ -120,6 +121,6 @@ Modifiers work as in Figma. On a selected shape's handles, `Shift` on a corner k
 
 Send the finished image to:
 
-- **Copy to clipboard**: puts the composited image on the clipboard.
+- **Copy to clipboard**: puts the composited image on the clipboard. Drag the **Copy** button out of the window instead to drop the image into another app (a mail client, a chat, a file manager) as a file.
 - **Save to disk**: writes the file with the configured filename template and format (PNG, JPG or WebP). See [Configuration](/docs/configuration).
 - **Upload**: sends the result to a custom or built-in destination and copies the link automatically. See [Upload destinations](/docs/upload-destinations).
