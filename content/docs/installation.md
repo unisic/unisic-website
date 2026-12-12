@@ -8,7 +8,7 @@ group: "Getting started"
 
 ## Requirements
 
-Unisic runs on Linux, and as an experimental build on Windows 11 (see [Windows (experimental)](#windows-experimental)). It targets Wayland: KDE Plasma natively, GNOME and wlroots desktops through portals. X11 is a best-effort second target. On X11, recording a single window is not available.
+Unisic runs on Linux and on Windows 11 (see [Windows](#windows)). It targets Wayland: KDE Plasma natively, GNOME and wlroots desktops through portals. X11 sessions are fully supported. On X11, recording a single window is not available.
 
 Native packages include every application dependency and helper, including ffmpeg, the PipeWire command-line tools, Tesseract data, grim and one portal backend for the desktop. Portable bundles carry the helpers but use the desktop's running PipeWire and portal services. See [Dependencies](/docs/dependencies) for the complete package contract. Unisic is built with C++20, Qt 6 and QML.
 
@@ -179,18 +179,19 @@ flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/fl
 flatpak install --user --bundle ./unisic-*-x86_64.flatpak
 ```
 
-## Windows (experimental)
+## Windows
 
-The Windows port is written entirely by an AI model. The author will not touch the code it takes to port Unisic to a system this poorly thought out, and does not test it either: volunteers run the Windows builds on Windows 11 and report back. They do not know Unisic as thoroughly as the author does, so not everything could be checked, and a feature nobody thought to try may not work. Treat the port as a preview, and report what breaks in [Issues](https://github.com/unisic/unisic/issues).
+The Windows port is written entirely by an AI model. The author will not touch the code it takes to port Unisic to a system this poorly thought out, and does not test it either: volunteers run the Windows builds on Windows 11 and report back. They do not know Unisic as thoroughly as the author does, so not everything could be checked, and a feature nobody thought to try may not work. Report what breaks in [Issues](https://github.com/unisic/unisic/issues).
 
-From 0.8.8 on, each [release](https://github.com/unisic/unisic/releases) carries two Windows files. The release page shows the SHA-256 of each:
+The simplest way is the [Microsoft Store](https://apps.microsoft.com/detail/9P0CQJRCG99P). The Store installs and updates that copy itself, so it never downloads updates on its own.
+
+Without the Store, take one of the two Windows files from the [latest release](https://github.com/unisic/unisic/releases/latest) (every release from 0.8.8 on carries them). The release page shows the SHA-256 of each:
 
 - `unisic-<version>-windows-x64-experimental-setup.exe`: a setup wizard. It installs Unisic for your user only into `%LOCALAPPDATA%\Programs\Unisic`, with a Start menu entry and an uninstaller.
 - `Unisic-<version>-windows-x86_64-experimental.zip`: the same files. Unpack anywhere and run `bin\unisic.exe`.
+Neither release file needs administrator rights. Both update themselves. Unisic downloads the newer release's zip, checks it against its published SHA-256 and unpacks it under `%APPDATA%\Unisic\unisic\updates`. From then on, the installed or unpacked `unisic.exe` starts that copy, so keep an unpacked folder where it is. The uninstaller also removes those staged updates and keeps your settings and capture history.
 
-Neither needs administrator rights. Both update themselves. Unisic downloads the newer release's zip, checks it against its published SHA-256 and unpacks it under `%APPDATA%\Unisic\unisic\updates`. From then on, the installed or unpacked `unisic.exe` starts that copy, so keep an unpacked folder where it is. The uninstaller also removes those staged updates and keeps your settings and capture history.
-
-What volunteers have seen working: screenshots (full screen, region, active window), the overlay, the editor, saving, the clipboard, OCR, the tray, global hotkeys and scrolling capture. Recording a GIF or video of the full screen or a region works too, with system sound, a microphone and the sound of single applications. Recording a single window records the area of the active window (the one you clicked last), so keep the window in place while recording. The default hotkeys differ from Linux: see [Keyboard shortcuts](/docs/hotkeys#windows-experimental).
+What volunteers have seen working: screenshots (full screen, region, active window), the overlay, the editor, saving, the clipboard, OCR, the tray, global hotkeys and scrolling capture. Recording a GIF or video of the full screen or a region works too, with system sound, a microphone and the sound of single applications. Recording a single window records the area of the active window (the one you clicked last), so keep the window in place while recording. The default hotkeys differ from Linux: see [Keyboard shortcuts](/docs/hotkeys#windows).
 
 To uninstall, remove the setup wizard's copy in Windows Settings > Apps > Installed apps > Unisic > Uninstall. For the zip, quit Unisic from the tray, turn off "Start at login" if you turned it on, then delete the unpacked folder. Your settings and capture history stay in `%APPDATA%\Unisic` and `%LOCALAPPDATA%\Unisic`; delete those folders to remove them too.
 

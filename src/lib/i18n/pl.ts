@@ -2,9 +2,9 @@ import type { Dictionary } from './en.js';
 
 export default {
 	meta: {
-		title: 'Unisic: zrzuty ekranu, nagrywanie i OCR na Linuksa',
+		title: 'Unisic: zrzuty ekranu, nagrywanie i OCR',
 		description:
-			'Darmowy program do zrzutów ekranu na Linuksa. Długie strony, rysowanie, nagrywanie z dźwiękiem, OCR i wysyłanie. Bez telemetrii i konta.'
+			'Darmowy program do zrzutów ekranu na Linuksa i Windows. Długie strony, rysowanie, nagrywanie z dźwiękiem, OCR i wysyłanie. Bez telemetrii i konta.'
 	},
 
 	chrome: {
@@ -41,22 +41,18 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Darmowe zrzuty ekranu, nagrywanie i klipy na Linuksa, open source',
+		kicker: 'Darmowe zrzuty ekranu, nagrywanie i klipy, open source',
 		title: 'Zrób zrzut. Unisic zajmie się',
 		titleMark: 'resztą.',
 		lede: 'Rób zrzuty długich stron, rysuj na nich, nagrywaj z dźwiękiem, kopiuj tekst i wysyłaj link.',
 		runsOn: 'Działa w',
 		more: 'i innych',
 		alt: 'Strona Przechwytywanie w Unisic: kafelki Pełny ekran, Obszar, Okno i Przewijany ze skrótami, ostatnie zrzuty, a obok kroki Po przechwyceniu.',
-		windows: 'Windows 11, wersja eksperymentalna',
-		download: 'Pobierz instalator',
-		linuxPackages: 'Pakiety dla Linuksa',
+		platform: 'System',
+		windowsOther: 'Instalator i ZIP',
 		windowsNote: 'Bez praw administratora, na twoim koncie. Sam się aktualizuje.',
-		anyDistro: 'Zainstaluj na dowolnej dystrybucji',
 		linuxNote: 'Bez sudo, na twoim koncie. Sam się aktualizuje.',
 		packages: 'Pakiety dla dystrybucji i Nix',
-		windowsInstaller: 'Instalator Windows',
-		experimental: 'Eksperymentalny',
 		facts: ['Bez konta', 'Bez telemetrii'],
 		source: 'Kod źródłowy na GitHubie'
 	},
@@ -210,11 +206,11 @@ export default {
 				feature: 'Wayland',
 				notes: ['Portale, KWin, PipeWire', 'Portal', 'Tylko KWin', 'Portal lub stare API KWin', 'Zrzut robi grim', '']
 			},
-			{ feature: 'X11', notes: ['Drugi cel, bez gwarancji', 'Portal lub stare API X11', '', '', 'Brak informacji', ''] },
+			{ feature: 'X11', notes: ['Pełne wsparcie', 'Portal lub stare API X11', '', '', 'Brak informacji', ''] },
 			{
 				feature: 'Plat\u00adfor\u00admy',
 				notes: [
-					'Linux, Windows\u00a011 (testowo)',
+					'Linux, Windows\u00a011',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
 					'Linux, Windows, macOS',

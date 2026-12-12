@@ -2,9 +2,9 @@ import type { Dictionary } from './en.js';
 
 export default {
 	meta: {
-		title: 'Unisic: screenshot, registrazione e OCR per Linux',
+		title: 'Unisic: screenshot, registrazione e OCR',
 		description:
-			'Strumento gratuito per screenshot su Linux. Cattura pagine lunghe, annota, registra con audio, copia il testo con OCR e carica. Niente telemetria, niente account.'
+			'Strumento gratuito per screenshot su Linux e Windows. Cattura pagine lunghe, annota, registra con audio, copia il testo con OCR e carica. Niente telemetria, niente account.'
 	},
 
 	chrome: {
@@ -41,22 +41,18 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Screenshot, registrazione e clip per Linux, gratuito e open source',
+		kicker: 'Screenshot, registrazione e clip, gratuito e open source',
 		title: 'Fai lo screenshot. Unisic pensa al',
 		titleMark: 'resto.',
 		lede: 'Cattura pagine lunghe, annotale, registra con audio, estrai il testo e condividi un link.',
 		runsOn: 'Funziona su',
 		more: 'e altri',
 		alt: 'La pagina Cattura di Unisic: i riquadri Schermo intero, Regione, Finestra e Scorrimento con le loro scorciatoie, le ultime catture e, accanto, i passaggi Dopo la cattura.',
-		windows: 'Windows 11, sperimentale',
-		download: "Scarica l'installer",
-		linuxPackages: 'Pacchetti Linux',
+		platform: 'Sistema',
+		windowsOther: 'Installer e ZIP',
 		windowsNote: 'Si installa per il tuo utente, senza diritti di amministratore, e si aggiorna da solo.',
-		anyDistro: 'Installa su qualsiasi distro',
 		linuxNote: 'Si installa per il tuo utente, senza sudo, e si aggiorna da solo.',
 		packages: 'Pacchetti per distro, Nix',
-		windowsInstaller: 'Installer per Windows',
-		experimental: 'Sperimentale',
 		facts: ['Nessun account', 'Nessuna telemetria'],
 		source: 'Codice su GitHub'
 	},
@@ -208,11 +204,11 @@ export default {
 				feature: 'Wayland',
 				notes: ['Portali, KWin, PipeWire', 'Portale', 'Solo KWin', 'Portale o KWin legacy', 'Cattura affidata a grim', '']
 			},
-			{ feature: 'X11', notes: ['Secondo obiettivo, senza garanzie', 'Portale o X11 legacy', '', '', 'Non dichiarato', ''] },
+			{ feature: 'X11', notes: ['Supporto completo', 'Portale o X11 legacy', '', '', 'Non dichiarato', ''] },
 			{
 				feature: 'Piattaforme',
 				notes: [
-					'Linux, Windows\u00a011 (sperimentale)',
+					'Linux, Windows\u00a011',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
 					'Linux, Windows, macOS',

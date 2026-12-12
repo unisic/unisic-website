@@ -2,9 +2,9 @@ import type { Dictionary } from './en.js';
 
 export default {
 	meta: {
-		title: 'Unisic: screenshots, schermopnames en OCR voor Linux',
+		title: 'Unisic: screenshots, schermopnames en OCR',
 		description:
-			"Gratis screenshottool voor Linux. Lange pagina's vastleggen, annoteren, opnemen met geluid, tekst kopiëren met OCR en uploaden. Geen telemetrie, geen account."
+			"Gratis screenshottool voor Linux en Windows. Lange pagina's vastleggen, annoteren, opnemen met geluid, tekst kopiëren met OCR en uploaden. Geen telemetrie, geen account."
 	},
 
 	chrome: {
@@ -41,22 +41,18 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Gratis en open source screenshots, opnames en clips voor Linux',
+		kicker: 'Gratis en open source screenshots, opnames en clips',
 		title: 'Maak de screenshot. Unisic doet de',
 		titleMark: 'rest.',
 		lede: "Leg lange pagina's vast, annoteer ze, neem op met geluid, haal de tekst eruit en deel een link.",
 		runsOn: 'Draait op',
 		more: 'en meer',
 		alt: 'De pagina Vastleggen van Unisic: tegels voor Volledig scherm, Gebied, Venster en Scrollen met hun sneltoetsen, de laatste opnames en daarnaast de stappen Na vastleggen.',
-		windows: 'Windows 11, experimenteel',
-		download: 'Download het installatieprogramma',
-		linuxPackages: 'Linux-pakketten',
+		platform: 'Systeem',
+		windowsOther: 'Installer en ZIP',
 		windowsNote: 'Installeert voor jouw gebruiker, zonder beheerdersrechten, werkt zichzelf bij.',
-		anyDistro: 'Installeren op elke distributie',
 		linuxNote: 'Installeert voor jouw gebruiker, zonder sudo, werkt zichzelf bij.',
 		packages: 'Pakketten per distributie, Nix',
-		windowsInstaller: 'Windows-installer',
-		experimental: 'Experimenteel',
 		facts: ['Geen account', 'Geen telemetrie'],
 		source: 'Broncode op GitHub'
 	},
@@ -208,11 +204,11 @@ export default {
 				feature: 'Wayland',
 				notes: ['Portals, KWin, PipeWire', 'Portal', 'Alleen KWin', 'Portal of oude KWin-interface', 'Vastleggen via grim', '']
 			},
-			{ feature: 'X11', notes: ['Tweede doel, zonder garantie', 'Portal of klassiek X11', '', '', 'Niet vermeld', ''] },
+			{ feature: 'X11', notes: ['Volledige ondersteuning', 'Portal of klassiek X11', '', '', 'Niet vermeld', ''] },
 			{
 				feature: 'Platformen',
 				notes: [
-					'Linux, Windows\u00a011 (experimenteel)',
+					'Linux, Windows\u00a011',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
 					'Linux, Windows, macOS',

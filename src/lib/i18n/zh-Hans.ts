@@ -2,9 +2,9 @@ import type { Dictionary } from './en.js';
 
 export default {
 	meta: {
-		title: 'Unisic：适用于 Linux 的截图、录屏和 OCR 工具',
+		title: 'Unisic：截图、录屏和 OCR 工具',
 		description:
-			'Linux 免费截图工具。可截取长页面、标注、带声音录制、用 OCR 复制文字并上传。无遥测，无需账号。'
+			'适用于 Linux 和 Windows 的免费截图工具。可截取长页面、标注、带声音录制、用 OCR 复制文字并上传。无遥测，无需账号。'
 	},
 
 	chrome: {
@@ -41,22 +41,18 @@ export default {
 	},
 
 	hero: {
-		kicker: '适用于 Linux 的免费开源截图、录屏和剪辑工具',
+		kicker: '免费开源的截图、录屏和剪辑工具',
 		title: '你只管截图。之后的一切，',
 		titleMark: '交给 Unisic。',
 		lede: '截取长页面，加上标注，带声音录制，提取文字，分享链接。',
 		runsOn: '运行于',
 		more: '以及更多',
 		alt: 'Unisic 的截图页面：全屏、区域、窗口和滚动截图四个磁贴及其快捷键，最近的截图，旁边是截图后的步骤。',
-		windows: 'Windows 11，实验性',
-		download: '下载安装程序',
-		linuxPackages: 'Linux 软件包',
+		platform: '系统',
+		windowsOther: '安装程序和 ZIP',
 		windowsNote: '为当前用户安装，无需管理员权限，自动更新。',
-		anyDistro: '在任意发行版上安装',
 		linuxNote: '为当前用户安装，无需 sudo，自动更新。',
 		packages: '各发行版软件包、Nix',
-		windowsInstaller: 'Windows 安装程序',
-		experimental: '实验性',
 		facts: ['无需账号', '零遥测'],
 		source: 'GitHub 上的源代码'
 	},
@@ -208,11 +204,11 @@ export default {
 				feature: 'Wayland',
 				notes: ['门户、KWin、PipeWire', '门户', '仅限 KWin', '门户或旧版 KWin', '截图交给 grim 完成', '']
 			},
-			{ feature: 'X11', notes: ['尽力支持的次要目标', '门户或旧版 X11', '', '', '未说明', ''] },
+			{ feature: 'X11', notes: ['完整支持', '门户或旧版 X11', '', '', '未说明', ''] },
 			{
 				feature: '平台',
 				notes: [
-					'Linux、Windows\u00a011（实验性）',
+					'Linux、Windows\u00a011',
 					'Linux、Windows、macOS',
 					'Linux、KDE Plasma',
 					'Linux、Windows、macOS',

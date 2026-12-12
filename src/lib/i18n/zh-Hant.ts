@@ -2,9 +2,9 @@ import type { Dictionary } from './en.js';
 
 export default {
 	meta: {
-		title: 'Unisic：適用於 Linux 的截圖、螢幕錄影與 OCR 工具',
+		title: 'Unisic：截圖、螢幕錄影與 OCR 工具',
 		description:
-			'Linux 免費截圖工具。可擷取長頁面、標註、連同聲音錄影、用 OCR 複製文字並上傳。無遙測，不需帳號。'
+			'適用於 Linux 和 Windows 的免費截圖工具。可擷取長頁面、標註、連同聲音錄影、用 OCR 複製文字並上傳。無遙測，不需帳號。'
 	},
 
 	chrome: {
@@ -41,22 +41,18 @@ export default {
 	},
 
 	hero: {
-		kicker: '適用於 Linux 的免費開源截圖、錄影與剪輯工具',
+		kicker: '免費開源的截圖、錄影與剪輯工具',
 		title: '你只管截圖。之後的一切，',
 		titleMark: '交給 Unisic。',
 		lede: '擷取長頁面，加上標註，連同聲音錄影，取出文字，分享連結。',
 		runsOn: '可執行於',
 		more: '以及更多',
 		alt: 'Unisic 的擷取頁面：全螢幕、區域、視窗與捲動擷取四個磚塊及其快速鍵，最近的擷取，旁邊是擷取後的步驟。',
-		windows: 'Windows 11，實驗性',
-		download: '下載安裝程式',
-		linuxPackages: 'Linux 套件',
+		platform: '系統',
+		windowsOther: '安裝程式與 ZIP',
 		windowsNote: '只安裝給目前的使用者，不需系統管理員權限，會自動更新。',
-		anyDistro: '在任何發行版上安裝',
 		linuxNote: '只安裝給目前的使用者，不需 sudo，會自動更新。',
 		packages: '各發行版套件、Nix',
-		windowsInstaller: 'Windows 安裝程式',
-		experimental: '實驗性',
 		facts: ['不需帳號', '零遙測'],
 		source: 'GitHub 上的原始碼'
 	},
@@ -208,11 +204,11 @@ export default {
 				feature: 'Wayland',
 				notes: ['Portal、KWin、PipeWire', 'Portal', '僅限 KWin', 'Portal 或舊版 KWin', '擷取交給 grim 處理', '']
 			},
-			{ feature: 'X11', notes: ['盡力支援的次要目標', 'Portal 或舊版 X11', '', '', '未說明', ''] },
+			{ feature: 'X11', notes: ['完整支援', 'Portal 或舊版 X11', '', '', '未說明', ''] },
 			{
 				feature: '平台',
 				notes: [
-					'Linux、Windows\u00a011（實驗性）',
+					'Linux、Windows\u00a011',
 					'Linux、Windows、macOS',
 					'Linux、KDE Plasma',
 					'Linux、Windows、macOS',

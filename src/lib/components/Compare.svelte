@@ -29,7 +29,7 @@
 		['y', 'n', 'p', 'p', 'n', 'y'],
 		['y', 'p', 'n', 'n', 'n', 'y'],
 		['y', 'y', 'p', 'p', 'p', 'n'],
-		['p', 'y', 'y', 'y', null, 'n'],
+		['y', 'y', 'y', 'y', null, 'n'],
 		[null, null, null, null, null, null]
 	];
 

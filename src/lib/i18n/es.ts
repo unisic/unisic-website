@@ -2,9 +2,9 @@ import type { Dictionary } from './en.js';
 
 export default {
 	meta: {
-		title: 'Unisic: capturas de pantalla, grabación y OCR para Linux',
+		title: 'Unisic: capturas de pantalla, grabación y OCR',
 		description:
-			'Herramienta gratuita de capturas para Linux. Captura páginas largas, anota, graba con sonido, copia texto con OCR y sube. Sin telemetría ni cuenta.'
+			'Herramienta gratuita de capturas para Linux y Windows. Captura páginas largas, anota, graba con sonido, copia texto con OCR y sube. Sin telemetría ni cuenta.'
 	},
 
 	chrome: {
@@ -41,22 +41,18 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Capturas, grabación y clips para Linux, libre y gratuito',
+		kicker: 'Capturas, grabación y clips, libre y gratuito',
 		title: 'Haz la captura. Unisic se encarga del',
 		titleMark: 'resto.',
 		lede: 'Captura páginas largas, anótalas, graba con sonido, saca el texto y comparte un enlace.',
 		runsOn: 'Funciona en',
 		more: 'y más',
 		alt: 'La página Capturar de Unisic: los mosaicos Pantalla completa, Región, Ventana y Desplazamiento con sus atajos, las últimas capturas y, al lado, los pasos Después de capturar.',
-		windows: 'Windows 11, experimental',
-		download: 'Descargar el instalador',
-		linuxPackages: 'Paquetes para Linux',
+		platform: 'Sistema',
+		windowsOther: 'Instalador y ZIP',
 		windowsNote: 'Se instala para tu usuario, sin permisos de administrador, y se actualiza solo.',
-		anyDistro: 'Instala en cualquier distro',
 		linuxNote: 'Se instala para tu usuario, sin sudo, y se actualiza solo.',
 		packages: 'Paquetes por distro, Nix',
-		windowsInstaller: 'Instalador de Windows',
-		experimental: 'Experimental',
 		facts: ['Sin cuenta', 'Sin telemetría'],
 		source: 'Código en GitHub'
 	},
@@ -208,11 +204,11 @@ export default {
 				feature: 'Wayland',
 				notes: ['Portales, KWin, PipeWire', 'Portal', 'Solo KWin', 'Portal o KWin heredado', 'La captura la hace grim', '']
 			},
-			{ feature: 'X11', notes: ['Segundo objetivo, sin garantías', 'Portal o X11 heredado', '', '', 'No indicado', ''] },
+			{ feature: 'X11', notes: ['Soporte completo', 'Portal o X11 heredado', '', '', 'No indicado', ''] },
 			{
 				feature: 'Plataformas',
 				notes: [
-					'Linux, Windows\u00a011 (experimental)',
+					'Linux, Windows\u00a011',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
 					'Linux, Windows, macOS',

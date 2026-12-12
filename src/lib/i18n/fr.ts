@@ -2,9 +2,9 @@ import type { Dictionary } from './en.js';
 
 export default {
 	meta: {
-		title: "Unisic : captures d'écran, enregistrement et OCR pour Linux",
+		title: "Unisic : captures d'écran, enregistrement et OCR",
 		description:
-			"Outil de capture d'écran gratuit pour Linux. Capturez de longues pages, annotez, filmez avec le son, copiez le texte par OCR et envoyez. Sans télémétrie, sans compte."
+			"Outil de capture d'écran gratuit pour Linux et Windows. Capturez de longues pages, annotez, filmez avec le son, copiez le texte par OCR et envoyez. Sans télémétrie, sans compte."
 	},
 
 	chrome: {
@@ -41,22 +41,18 @@ export default {
 	},
 
 	hero: {
-		kicker: "Captures, enregistrement et clips pour Linux, libres et gratuits",
+		kicker: "Captures, enregistrement et clips, libres et gratuits",
 		title: "Capturez. Unisic s'occupe",
 		titleMark: 'du reste.',
 		lede: 'Capturez de longues pages, annotez, filmez avec le son, extrayez le texte et partagez un lien.',
 		runsOn: 'Fonctionne sur',
 		more: 'et plus encore',
 		alt: "La page Capture d'Unisic : les tuiles Plein écran, Région, Fenêtre et Défilement avec leurs raccourcis, les dernières captures et, à côté, les étapes Après la capture.",
-		windows: 'Windows 11, expérimental',
-		download: "Télécharger l'installateur",
-		linuxPackages: 'Paquets Linux',
+		platform: 'Système',
+		windowsOther: 'Installateur et ZIP',
 		windowsNote: "S'installe sur votre compte, sans droits d'administrateur, se met à jour tout seul.",
-		anyDistro: "Installer sur n'importe quelle distribution",
 		linuxNote: "S'installe sur votre compte, sans sudo, se met à jour tout seul.",
 		packages: 'Paquets par distribution, Nix',
-		windowsInstaller: 'Installateur Windows',
-		experimental: 'Expérimental',
 		facts: ['Sans compte', 'Sans télémétrie'],
 		source: 'Code source sur GitHub'
 	},
@@ -228,11 +224,11 @@ export default {
 				feature: 'Wayland',
 				notes: ['Portails, KWin, PipeWire', 'Portail', 'KWin seulement', 'Portail ou ancienne API KWin', 'Capture confiée à grim', '']
 			},
-			{ feature: 'X11', notes: ['Seconde cible, sans garantie', 'Portail ou ancienne API X11', '', '', 'Non précisé', ''] },
+			{ feature: 'X11', notes: ['Prise en charge complète', 'Portail ou ancienne API X11', '', '', 'Non précisé', ''] },
 			{
 				feature: 'Plateformes',
 				notes: [
-					'Linux, Windows\u00a011 (expérimental)',
+					'Linux, Windows\u00a011',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
 					'Linux, Windows, macOS',

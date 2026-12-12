@@ -6,9 +6,9 @@
  */
 export const en = {
 	meta: {
-		title: 'Unisic: screenshots, recording and OCR for Linux',
+		title: 'Unisic: screenshots, recording and OCR',
 		description:
-			'Free screenshot tool for Linux. Capture long pages, annotate, record with sound, copy text with OCR and upload. No telemetry, no account.'
+			'Free screenshot tool for Linux and Windows. Capture long pages, annotate, record with sound, copy text with OCR and upload. No telemetry, no account.'
 	},
 
 	// Topbar, Footer and the skip link, also shown on the English-only docs.
@@ -46,22 +46,18 @@ export const en = {
 	},
 
 	hero: {
-		kicker: 'Free and open source screenshots, recording and clips for Linux',
+		kicker: 'Free and open source screenshots, recording and clips',
 		title: 'Take the shot. Unisic handles everything',
 		titleMark: 'after.',
 		lede: 'Capture long pages, mark them up, record with sound, pull out the text and share a link.',
 		runsOn: 'Runs on',
 		more: 'and more',
 		alt: "Unisic's Capture page: Full screen, Region, Window and Scrolling tiles with their shortcuts, the latest captures, and the After capture steps beside them.",
-		windows: 'Windows 11, experimental',
-		download: 'Download the installer',
-		linuxPackages: 'Linux packages',
+		platform: 'System',
+		windowsOther: 'Installer and ZIP',
 		windowsNote: 'Installs for your user, no administrator rights, updates itself.',
-		anyDistro: 'Install on any distro',
 		linuxNote: 'Installs for your user, no sudo, updates itself.',
 		packages: 'Per-distro packages, Nix',
-		windowsInstaller: 'Windows installer',
-		experimental: 'Experimental',
 		facts: ['No account', 'No telemetry'],
 		source: 'Source on GitHub'
 	},
@@ -218,11 +214,11 @@ export const en = {
 				feature: 'Wayland',
 				notes: ['Portals, KWin, PipeWire', 'Portal', 'KWin only', 'Portal or legacy KWin', 'Capture left to grim', '']
 			},
-			{ feature: 'X11', notes: ['Best-effort second target', 'Portal or legacy X11', '', '', 'Not stated', ''] },
+			{ feature: 'X11', notes: ['Full support', 'Portal or legacy X11', '', '', 'Not stated', ''] },
 			{
 				feature: 'Platforms',
 				notes: [
-					'Linux, Windows\u00a011 (experimental)',
+					'Linux, Windows\u00a011',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
 					'Linux, Windows, macOS',

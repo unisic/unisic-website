@@ -2,9 +2,9 @@ import type { Dictionary } from './en.js';
 
 export default {
 	meta: {
-		title: 'Unisic: Screenshots, Bildschirmaufzeichnung und OCR für Linux',
+		title: 'Unisic: Screenshots, Bildschirmaufzeichnung und OCR',
 		description:
-			'Kostenloses Screenshot-Tool für Linux. Lange Seiten aufnehmen, beschriften, mit Ton aufzeichnen, Text per OCR kopieren und hochladen. Keine Telemetrie, kein Konto.'
+			'Kostenloses Screenshot-Tool für Linux und Windows. Lange Seiten aufnehmen, beschriften, mit Ton aufzeichnen, Text per OCR kopieren und hochladen. Keine Telemetrie, kein Konto.'
 	},
 
 	chrome: {
@@ -41,22 +41,18 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Kostenlose Open-Source-Screenshots, Aufnahmen und Clips für Linux',
+		kicker: 'Kostenlose Open-Source-Screenshots, Aufnahmen und Clips',
 		title: 'Aufnehmen. Unisic erledigt den',
 		titleMark: 'Rest.',
 		lede: 'Lange Seiten aufnehmen, beschriften, mit Ton aufzeichnen, Text herausholen und per Link teilen.',
 		runsOn: 'Läuft auf',
 		more: 'und mehr',
 		alt: 'Die Seite Aufnahme in Unisic: Kacheln für Vollbild, Bereich, Fenster und Scrollen mit ihren Tastenkürzeln, die letzten Aufnahmen und daneben die Schritte nach der Aufnahme.',
-		windows: 'Windows 11, experimentell',
-		download: 'Installationsprogramm herunterladen',
-		linuxPackages: 'Linux-Pakete',
+		platform: 'System',
+		windowsOther: 'Installer und ZIP',
 		windowsNote: 'Installiert für Ihr Benutzerkonto, ohne Administratorrechte, aktualisiert sich selbst.',
-		anyDistro: 'Auf jeder Distribution installieren',
 		linuxNote: 'Installiert für Ihr Benutzerkonto, ohne sudo, aktualisiert sich selbst.',
 		packages: 'Pakete je Distribution, Nix',
-		windowsInstaller: 'Windows-Installer',
-		experimental: 'Experimentell',
 		facts: ['Kein Konto', 'Keine Telemetrie'],
 		source: 'Quellcode auf GitHub'
 	},
@@ -208,11 +204,11 @@ export default {
 				feature: 'Wayland',
 				notes: ['Portale, KWin, PipeWire', 'Portal', 'Nur KWin', 'Portal oder alte KWin-Schnittstelle', 'Aufnahme übernimmt grim', '']
 			},
-			{ feature: 'X11', notes: ['Zweitziel, ohne Garantie', 'Portal oder klassisches X11', '', '', 'Nicht angegeben', ''] },
+			{ feature: 'X11', notes: ['Volle Unterstützung', 'Portal oder klassisches X11', '', '', 'Nicht angegeben', ''] },
 			{
 				feature: 'Plattformen',
 				notes: [
-					'Linux, Windows\u00a011 (experimentell)',
+					'Linux, Windows\u00a011',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
 					'Linux, Windows, macOS',

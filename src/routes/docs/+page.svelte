@@ -4,7 +4,7 @@
 	let { data }: PageProps = $props();
 
 	const description =
-		'Guides for installing, configuring and using Unisic, the open-source screenshot and screen recorder for Linux.';
+		'Guides for installing, configuring and using Unisic, the open-source screenshot and screen recorder for Linux and Windows.';
 
 	// One running number across every group, as the chapters on the landing page count.
 	const numbered = $derived.by(() => {

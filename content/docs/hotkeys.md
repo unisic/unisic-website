@@ -39,9 +39,9 @@ These actions have no key until you record one in **Settings -> Hotkeys**, under
 
 Like the GIF and video keys above, a recording key pressed while a recording runs stops that recording.
 
-### Windows (experimental)
+### Windows
 
-Windows reserves `Win+Shift` with digits and most letters, so the [experimental Windows build](/docs/installation#windows-experimental) puts its defaults on Print Screen:
+Windows reserves `Win+Shift` with digits and most letters, so the [Windows build](/docs/installation#windows) puts its defaults on Print Screen:
 
 | Action | Shortcut |
 | --- | --- |
@@ -67,8 +67,9 @@ The main window has its own shortcuts:
 | Open Settings | `Ctrl+,` |
 | Hide the window to the tray | `Ctrl+W` |
 | Quit Unisic | `Ctrl+Q` |
+| Full screen on / off | `F11` |
 
-`Ctrl+W` also closes the editor and the trim window.
+`Ctrl+W` also closes the editor and the trim window, and `F11` also works in the editor.
 
 ## Editing hotkeys
 

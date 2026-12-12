@@ -8,11 +8,11 @@ group: "Getting started"
 
 ## What is Unisic
 
-Unisic is an open-source screenshot tool and screen recorder for Linux. It has zero telemetry and is licensed under the GNU GPL v3.
+Unisic is an open-source screenshot tool and screen recorder for Linux and Windows. It has zero telemetry and is licensed under the GNU GPL v3.
 
 After you trigger a capture, you can annotate on the selection overlay before the shot is taken, edit afterwards, and copy text from any region with OCR. You can record the same region as a GIF or video. The result goes to the clipboard, to disk, or to a custom upload destination, with the link ready to paste.
 
-Unisic uses only legitimate Linux APIs (`xdg-desktop-portal`, KWin ScreenShot2, PipeWire, KGlobalAccel, `wlr-screencopy`). It is written in C++20, Qt 6 and QML, with a fully custom UI. Each release from 0.8.8 on also ships an experimental Windows 11 build, written entirely by AI. See [Installation](/docs/installation#windows-experimental).
+Unisic uses only legitimate Linux APIs (`xdg-desktop-portal`, KWin ScreenShot2, PipeWire, KGlobalAccel, `wlr-screencopy`). It is written in C++20, Qt 6 and QML, with a fully custom UI. Each release from 0.8.8 on also ships a Windows 11 build, written entirely by AI, also in the [Microsoft Store](https://apps.microsoft.com/detail/9P0CQJRCG99P). See [Installation](/docs/installation#windows).
 
 ## The workflow
 
