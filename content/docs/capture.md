@@ -38,7 +38,7 @@ As with a plain region capture, `Enter`, `Space` or a double-click captures the 
 
 `Meta+Shift+T` opens the same region selection, but copies text instead of an image. Unisic runs OCR on the region and puts the recognized text on the clipboard. For a QR code or barcode, it copies the decoded payload instead.
 
-To copy, highlight or redact individual words in a finished capture, see [the editor](/docs/editor).
+To pick only some of the text, select a region in the normal screenshot overlay and press the **Read text** button on its toolbar. The selection opens in [the editor](/docs/editor) with its text already recognized, so you can copy, highlight or redact single words or lines. The screenshot itself is not saved, copied or uploaded.
 
 ## Capture options
 
