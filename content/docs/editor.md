@@ -34,14 +34,14 @@ The tools include:
 | Tool | What it does |
 | --- | --- |
 | Blur | Blur out a region. |
-| Highlight | Highlighter stroke. |
+| Highlight | Highlighter stroke. Its modes draw freehand, a rectangle, snap to the text you swipe, or underline that text with a solid line. |
 | Pixelate | Pixelate a region. |
 | Smart eraser | Erase content from the image. |
-| Numbered steps | Place sequential numbered markers. |
+| Numbered steps | Place sequential numbered markers. Press and drag to give a marker a pointer toward what it numbers. |
 | Callout | A speech bubble that holds its own text. Click where it should point (or drag a bubble out) and type in place. The bubble grows around the text as you type. Double-click it with Edit shapes to change the text later. The text moves, resizes and rotates with the bubble. |
 | Measure | Measure on-image distances. |
 | Magnifier | A loupe: an enlarged copy of a source region, drawn into the image. |
-| Spotlight | Darkens everything outside a rectangle or an ellipse, so the eye lands on that spot. Several spotlights share one dim, and other annotations stay on top. |
+| Spotlight | Darkens, or darkens and blurs, everything outside a rectangle or an ellipse, so the eye lands on that spot. Several spotlights share one dim, and other annotations stay on top. |
 | Eyedropper | Click a pixel to use its color as the stroke color. |
 | Edit shapes | Select and rework annotations you already placed. Shift+click adds a shape to the selection or takes it out, dragging across empty space selects every shape the band touches, and `Ctrl+A` selects them all. Drag any selected shape to move the whole group; a color, width or font you pick applies to every selected shape. **Duplicate** and **Arrange** sit next to **Delete** in the tool options, and right-clicking a shape with any tool but Crop opens the same three in a menu. A right click anywhere else copies the image. |
 | Crop | Trim the image to a region. |
