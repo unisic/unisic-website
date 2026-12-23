@@ -34,12 +34,85 @@
 #   AppImage / portable .tar.gz  atomic desktops (Silverblue/Bazzite/...) and any
 #                             distro with no native package, installed in $HOME,
 #                             no password needed, self-updating.
+#   unisic-gpui-*-macos-arm64.zip   macOS (Apple silicon): Unisic.app, no menu
 #   *.flatpak / Flathub       chosen from the menu, or an install that already
 #                             is a Flatpak (the sandbox can never update itself,
 #                             so this script does it from the host side).
 # Either way the update repo ends up registered, so later versions arrive
 # through the system's normal updates; portable installs re-run this to update
 # (or turn on the daily auto-update timer in "More options").
+
+# macOS: no menu, it installs or updates Unisic.app and leaves. It is complete
+# before the group below because Macs ship bash 3.2, which must not be asked to
+# parse the rest; being one `if`, it is as safe against a cut download.
+if [ "$(uname -s)" = Darwin ]; then
+    set -euo pipefail
+    # Piped: read the rest of the script, or curl reports a failed write.
+    [ -f "$0" ] || cat >/dev/null
+    say() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
+    die() { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
+    plist() { /usr/libexec/PlistBuddy -c "Print :$2" "$1/Contents/Info.plist" 2>/dev/null || true; }
+
+    # hw.optional.arm64 and not uname -m: a shell under Rosetta says x86_64.
+    [ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" = 1 ] \
+        || die "Unisic for macOS needs a Mac with Apple silicon (M1 or newer)."
+    os_ver="$(sw_vers -productVersion)"
+    [ "${os_ver%%.*}" -ge 13 ] || die "Unisic needs macOS 13 or newer; this Mac has ${os_ver}."
+
+    say "Looking up the newest version of Unisic"
+    json="$(curl -fsSL --proto '=https' https://api.github.com/repos/unisic/unisic/releases/latest)" \
+        || die "Couldn't reach GitHub to find the newest version. Please try again in a moment."
+    # "<sha256> <url>" of the Mac zip. The digest and the URL sit in one asset
+    # object with none nested between them, so [^{}]* cannot cross into the next.
+    asset="$(printf '%s' "$json" | tr -d '\n' \
+        | grep -oE '"digest": *"sha256:[0-9a-f]{64}"[^{}]*"browser_download_url": *"[^"]+"' \
+        | sed -E 's/.*"sha256:([0-9a-f]{64})".*"(https[^"]+)"/\1 \2/' \
+        | grep -E '/unisic-gpui-[^/]+-macos-arm64\.zip$' | head -n1 || true)"
+    [ -n "$asset" ] || die "The newest release has no Mac version yet: Unisic comes to macOS with 0.9.0."
+    want="${asset%% *}"; url="${asset#* }"; zip="${url##*/}"
+    ver="${zip#unisic-gpui-}"; ver="${ver%-macos-arm64.zip}"
+
+    # An installed copy is updated where it is.
+    if [ -d /Applications/Unisic.app ]; then dir=/Applications
+    elif [ -d "$HOME/Applications/Unisic.app" ]; then dir="$HOME/Applications"
+    elif [ -w /Applications ]; then dir=/Applications
+    else dir="$HOME/Applications"; mkdir -p "$dir"; fi
+    app="$dir/Unisic.app"
+    if [ -d "$app" ]; then
+        case "$(plist "$app" CFBundleIdentifier)" in
+            app.unisic.*) ;;
+            *) die "$app is a different program, so I left it alone." ;;
+        esac
+        if [ "$(plist "$app" CFBundleShortVersionString)" = "$ver" ]; then
+            say "You already have the newest Unisic ($ver), nothing to do."
+            exit 0
+        fi
+    fi
+
+    # Beside the app, so putting it in place is a rename on one disk.
+    tmp="$(mktemp -d "$dir/.unisic.XXXXXX")" || die "I can't write to $dir. Run this from an administrator account."
+    trap 'rm -rf "$tmp"' EXIT
+    say "Downloading Unisic $ver"
+    curl -fL --proto '=https' --progress-bar -o "$tmp/$zip" "$url" || die "The download failed. Please try again."
+    [ "$(shasum -a 256 "$tmp/$zip" | cut -d' ' -f1)" = "$want" ] \
+        || die "The download doesn't match the checksum of this release, so nothing was installed. Please try again."
+    ditto -x -k "$tmp/$zip" "$tmp/new"
+    codesign --verify --deep --strict "$tmp/new/Unisic.app" || die "The downloaded app is damaged, so nothing was installed."
+
+    if [ -d "$app" ]; then
+        mv "$app" "$tmp/old" || die "macOS didn't let me replace $app. Allow your terminal in System Settings,
+    Privacy & Security, App Management, and run this again."
+    fi
+    if ! mv "$tmp/new/Unisic.app" "$app"; then
+        if [ -d "$tmp/old" ]; then mv "$tmp/old" "$app"; fi
+        die "I couldn't put Unisic into $dir."
+    fi
+    say "Unisic $ver is in $dir."
+    if pgrep -f "$app/Contents/MacOS/" >/dev/null; then say "Quit Unisic and open it again to use the new version."
+    else say "Open it from Applications and allow Screen Recording when macOS asks."; fi
+    say "It updates itself from now on. To remove it, move it to the Trash."
+    exit 0
+fi
 
 # Everything below is one { ... } group, closed on the last line. bash parses a
 # group whole before running any of it, so a download cut short under
@@ -206,7 +279,7 @@ flathub_has_app() {
 }
 
 fetch() {   # curl or wget, to stdout
-    if have curl; then curl -fsSL "$1"
+    if have curl; then curl -fsSL --proto '=https' "$1"
     elif have wget; then wget -qO- "$1"
     else die "This installer needs the 'curl' or 'wget' download tool, but neither is installed.
     Install one with your software manager (for example: sudo apt install curl) and try again."; fi
@@ -214,7 +287,7 @@ fetch() {   # curl or wget, to stdout
 
 download() {   # curl or wget, to a file
     say "Downloading $(basename "$2")"
-    if have curl; then curl -fL --progress-bar -o "$2" "$1"
+    if have curl; then curl -fL --proto '=https' --progress-bar -o "$2" "$1"
     elif have wget; then wget -q --show-progress -O "$2" "$1"
     else die "This installer needs the 'curl' or 'wget' download tool, but neither is installed.
     Install one with your software manager (for example: sudo apt install curl) and try again."; fi
@@ -227,21 +300,26 @@ download() {   # curl or wget, to a file
 # came from, so no second request and no jq. Both ends are GitHub, so this is no
 # defence against GitHub itself; it does catch a truncated or resumed-wrong
 # transfer, a caching proxy serving something else, and a file swapped at one
-# endpoint but not the other. A URL with no digest in the feed (an old release,
-# the unisic.app copy) has nothing to check against and stands on TLS
-# alone, which is what it did before this existed.
+# endpoint but not the other. No digest, or nothing to check it with, means no
+# install: every release on GitHub has one.
 verify_digest() {   # <url> <file>
     local want got
-    [ -n "${RELEASE_JSON:-}" ] || return 0
-    have sha256sum || { warn "The 'sha256sum' tool isn't installed here, so I can't check the
-    download against its published checksum. Carrying on."; return 0; }
+    if ! have sha256sum; then
+        rm -f "$2"
+        die "The 'sha256sum' tool isn't installed here, so I can't check the download and stopped.
+    Install it with your software manager (the package is called coreutils) and try again."
+    fi
     # "digest" and "browser_download_url" sit in the same asset object with no
     # nested object between them, so [^{}]* cannot cross into the next asset.
-    want="$(printf '%s' "$RELEASE_JSON" | tr -d '\n' \
+    want="$(printf '%s' "${RELEASE_JSON:-}" | tr -d '\n' \
         | grep -oE '"digest": *"sha256:[0-9a-f]{64}"[^{}]*"browser_download_url": *"[^"]+"' \
         | sed -E 's/.*"sha256:([0-9a-f]{64})".*"(https[^"]+)"/\1 \2/' \
         | awk -v u="$1" '$2 == u { print $1; exit }' || true)"
-    [ -n "$want" ] || return 0
+    if [ -z "$want" ]; then
+        rm -f "$2"
+        die "GitHub published no checksum for $(basename "$2"), so I can't tell whether it is genuine.
+    Nothing was installed. Please try again later."
+    fi
     got="$(sha256sum "$2" | cut -d' ' -f1)"
     [ "$got" = "$want" ] && return 0
     rm -f "$2"
@@ -270,6 +348,53 @@ priv() {
         die "Installing this way needs a password, but the 'sudo' tool isn't available on this system.
     Tip: run this installer again and choose \"Install the portable version (no password)\"."
     fi
+}
+
+# Packages already on this system, other than <app>, that a package command
+# would upgrade, downgrade or remove: a dry run of the same command, parsed.
+# New dependencies it would install are fine and not listed.
+others_changed() {   # <app> <command as pkg_install gets it>
+    local app="$1" a n dry=(); shift
+    case "$1" in
+        dnf)
+            for a; do [ "$a" = -y ] && a=--assumeno; dry+=("$a"); done
+            LC_ALL=C priv "${dry[@]}" 2>/dev/null | awk -v app="$app" '
+                /^Transaction Summary/ { exit }
+                /^[A-Z].*:$/ { sec = $0; next }
+                /^ [^ ]/ && sec ~ /^(Upgrading|Downgrading|Removing)/ && $1 != app { print $1 }' ;;
+        apt-get)
+            LC_ALL=C "$@" -s 2>/dev/null | awk -v app="$app" '
+                (($1 == "Inst" && $3 ~ /^\[/) || $1 == "Remv") && $2 != app { print $2 }' ;;
+        pacman)
+            for n in $(LC_ALL=C "$@" --print --print-format %n 2>/dev/null); do
+                if [ "$n" != "$app" ] && pacman -Qq "$n" >/dev/null 2>&1; then printf '%s\n' "$n"; fi
+            done ;;
+        zypper)
+            # zypper takes no options after the package names.
+            for a; do dry+=("$a"); [ "$a" = install ] && dry+=(--dry-run); done
+            LC_ALL=C priv "${dry[@]}" 2>/dev/null | awk -v app="$app" '
+                /going to be (upgraded|downgraded|REMOVED)/ { grab = 1; next }
+                grab && /^  / { for (i = 1; i <= NF; i++) if ($i != app) print $i; next }
+                { grab = 0 }' ;;
+    esac
+}
+
+# Every install or update of the app itself goes through here. A new build can
+# need newer system libraries than are installed (the rpm is tied to Fedora's
+# exact Qt minor, and a Qt bump drags all of KDE along), and updating Unisic
+# must never quietly update the rest of the system.
+pkg_install() {   # <app> <package manager command...>
+    local app="$1" others count; shift
+    priv true   # password note and prompt here, not swallowed by the dry run's $(...)
+    others="$(others_changed "$app" "$@" | sort -u)" || true
+    if [ -n "$others" ]; then
+        count="$(printf '%s\n' "$others" | wc -l)"
+        die "Installing this version of ${app^} would also change ${count} packages already on this system:
+    $(printf '%s\n' "$others" | head -n 8 | tr '\n' ' ')$([ "$count" -gt 8 ] && printf '... and %s more' "$((count - 8))")
+    Nothing was changed: this installer only ever touches ${app^} itself.
+    Install your system's updates first, then run this installer again."
+    fi
+    priv "$@"
 }
 
 # Current graphical session: x11 | wayland | other. Prefers the login manager's
@@ -874,10 +999,10 @@ setup_autoupdate() {
         cp "$0" "${DATA_DIR}/install.sh"
     else
         # Piped `curl | bash`: there is no on-disk $0 to copy, so this timer's
-        # script has to be fetched from unisic.app. It is run daily with the
-        # user's rights from then on, so a wrong file cannot be allowed to
-        # install itself.
-        download "$RAW_URL" "${DATA_DIR}/install.sh"
+        # script has to be fetched from unisic.app, where the running one came
+        # from. It is run daily with the user's rights from then on, so a wrong
+        # file cannot be allowed to install itself.
+        fetch "$RAW_URL" > "${DATA_DIR}/install.sh" || true
         grep -q 'Unisic universal installer' "${DATA_DIR}/install.sh" 2>/dev/null || {
             rm -f "${DATA_DIR}/install.sh"
             die "What came back isn't the Unisic installer, so I didn't set up
@@ -1151,12 +1276,12 @@ catch_up_from_release() {   # 1 when the newest could not be fetched
                  # downgrade: a COPR test build from before #157 (0.8.10.test9)
                  # outranks its own release in rpm's order, so dnf calls the
                  # newer package older.
-                 priv dnf upgrade -y "$file" || priv dnf install -y "$file" \
-                     || priv dnf downgrade -y "$file" || return 1
+                 pkg_install unisic dnf upgrade -y "$file" || pkg_install unisic dnf install -y "$file" \
+                     || pkg_install unisic dnf downgrade -y "$file" || return 1
              else
-                 priv dnf install -y "$file" || return 1
+                 pkg_install unisic dnf install -y "$file" || return 1
              fi ;;
-        apt) priv apt-get install -y "$file" || return 1 ;;
+        apt) pkg_install unisic apt-get install -y "$file" || return 1 ;;
     esac
     say "Installed ${latest_ver}. Your software source keeps updating it from here on."
 }
@@ -1201,7 +1326,7 @@ install_deb() {
     if [ -z "$REQ_VERSION" ] && [ -n "$target" ] && add_apt_repo "$target"; then
         say "Installing Unisic... (from now on it updates with your system's normal updates)"
         priv apt-get update || warn "Refreshing the list of available software reported a problem; carrying on."
-        if priv apt-get install -y unisic; then
+        if pkg_install unisic apt-get install -y unisic; then
             # The repo has the build made for THIS distro release, so it goes on
             # first and stays the update channel; only when it is a version
             # behind does the release page get a look in.
@@ -1219,7 +1344,7 @@ install_deb() {
     file="${tmpdir}/$(basename "$url")"
     download "$url" "$file"
     say "Installing Unisic... (from now on it updates with your system's normal updates)"
-    if priv apt-get install -y "$file"; then return; fi
+    if pkg_install unisic apt-get install -y "$file"; then return; fi
     # apt refuses an unsatisfiable package before unpacking it, so there is
     # nothing half-installed to clean up here - unlike `dpkg -i`, which is what
     # leaves people with the "dependency problems" state.
@@ -1239,7 +1364,7 @@ install_rpm() {
         say "Installing Unisic... (from now on it updates with your system's normal updates)"
         local dnf_cmd="install"
         if native_installed; then dnf_cmd="upgrade"; fi
-        if priv dnf --refresh "$dnf_cmd" -y unisic; then
+        if pkg_install unisic dnf --refresh "$dnf_cmd" -y unisic; then
             # What is INSTALLED decides, not what the source offers: dnf keeps a
             # pre-#157 test build (0.8.10.test9) over its release and says
             # "Nothing to do" while the source already has the release.
@@ -1255,9 +1380,9 @@ install_rpm() {
     download "$url" "$file"
     say "Installing Unisic... (from now on it updates with your system's normal updates)"
     if native_installed; then
-        priv dnf upgrade -y "$file" || priv dnf install -y "$file" || native_fail
+        pkg_install unisic dnf upgrade -y "$file" || pkg_install unisic dnf install -y "$file" || native_fail
     else
-        priv dnf install -y "$file" || native_fail
+        pkg_install unisic dnf install -y "$file" || native_fail
     fi
 }
 
@@ -1301,7 +1426,7 @@ install_arch() {
     file="${tmpdir}/$(basename "$url")"
     download "$url" "$file"
     say "Installing Unisic... (from now on it updates with your system's normal updates)"
-    priv pacman -U --noconfirm "$file" || native_fail
+    pkg_install unisic pacman -U --noconfirm "$file" || native_fail
 }
 
 # openSUSE ships from the OBS zypper repo (no rpm asset).
@@ -1319,7 +1444,7 @@ install_zypper_repo() {
     say "Setting up Unisic... (from now on it updates with your system's normal updates)"
     priv zypper --non-interactive addrepo --refresh "$repo" || true
     priv zypper --non-interactive --gpg-auto-import-keys refresh
-    priv zypper --non-interactive install unisic || native_fail
+    pkg_install unisic zypper --non-interactive install unisic || native_fail
 }
 
 # Menu entry + icon for the portable copy. The app writes its own on every other
