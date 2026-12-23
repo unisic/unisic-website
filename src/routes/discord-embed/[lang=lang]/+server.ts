@@ -25,7 +25,7 @@ export const GET: RequestHandler = ({ params }) => {
 					accessory: { type: 11, media: { url: `${SITE_URL}/apple-icon.png` } }
 				},
 				{ type: 14, divider: true, spacing: 2 },
-				{ type: 12, items: [{ media: { url: `${SITE_URL}/img/og.jpg` } }] },
+				{ type: 12, items: [{ media: { url: `${SITE_URL}/img/og.jpg?v=2` } }] },
 				{ type: 14, divider: true, spacing: 1 },
 				{
 					type: 1,

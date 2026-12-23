@@ -47,7 +47,7 @@
 					name: 'Unisic',
 					url,
 					description: t.meta.description,
-					image: `${SITE_URL}/img/og.jpg`,
+					image: `${SITE_URL}/img/og.jpg?v=2`,
 					screenshot: `${SITE_URL}/img/capture.webp`,
 					applicationCategory: 'MultimediaApplication',
 					operatingSystem: 'Linux, Windows',
