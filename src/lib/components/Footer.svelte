@@ -31,6 +31,7 @@
 			title: words.community,
 			links: [
 				{ href: 'https://discord.gg/U2Eyw6xQBz', text: 'Discord' },
+				{ href: '/themes/', text: words.themes },
 				{ href: 'https://ko-fi.com/unisic', text: words.kofi }
 			]
 		}

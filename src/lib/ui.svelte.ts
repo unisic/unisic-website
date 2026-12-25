@@ -1,6 +1,8 @@
 import type { Attachment } from 'svelte/attachments';
 import { MediaQuery } from 'svelte/reactivity';
+import { flushSync } from 'svelte';
 import { browser } from '$app/env';
+import { vars, type CommunityTheme } from './community.js';
 
 export type Mode = 'shot' | 'measure' | 'ocr' | 'gif' | 'video';
 
@@ -39,18 +41,30 @@ class Ui {
 	/** What the visitor picked: a theme id, or 'system' to follow the light or dark scheme. */
 	theme = $state(browser ? stored() : 'system');
 
+	/** A community theme the visitor is trying on. It is not stored: a reload brings the picked theme back. */
+	trial = $state.raw<CommunityTheme | null>(null);
+
 	/** The theme a pick puts on the page; app.html resolves the same way before the first paint. */
 	resolve(id: string) {
 		return id === 'system' ? (light.current ? 'latte' : 'unisic') : id;
 	}
 
 	get shown() {
-		return this.resolve(this.theme);
+		// The rules for light pages hang on the latte theme, so a light try-on borrows it.
+		return this.trial ? (this.trial.isDark ? 'unisic' : 'latte') : this.resolve(this.theme);
+	}
+
+	tryOn(theme: CommunityTheme | null) {
+		const root = document.documentElement;
+		if (this.trial) for (const name of Object.keys(vars(this.trial))) root.style.removeProperty(name);
+		if (theme) for (const [name, color] of Object.entries(vars(theme))) root.style.setProperty(name, color);
+		this.trial = theme;
+		root.dataset.theme = this.shown;
 	}
 
 	setTheme(id: string) {
 		this.theme = id;
-		document.documentElement.dataset.theme = this.shown;
+		this.tryOn(null);
 		try {
 			if (id === 'system') localStorage.removeItem(THEME_KEY);
 			else localStorage.setItem(THEME_KEY, id);
@@ -64,6 +78,32 @@ class Ui {
 
 export const ui = new Ui();
 export const reduced = new MediaQuery('prefers-reduced-motion: reduce');
+
+/** Changes the page's colors in a circle that opens from the click, or from the button for the keyboard. */
+export function reveal(e: MouseEvent & { currentTarget: HTMLElement }, change: () => void) {
+	const apply = () => flushSync(change);
+	if (!('startViewTransition' in document) || reduced.current) return apply();
+
+	let x = e.clientX;
+	let y = e.clientY;
+	if (e.detail === 0) {
+		const r = e.currentTarget.getBoundingClientRect();
+		x = r.left + r.width / 2;
+		y = r.top + r.height / 2;
+	}
+	const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+	document
+		.startViewTransition(apply)
+		.ready.then(() => {
+			document.documentElement.animate(
+				{ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+				{ duration: 560, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' }
+			);
+		})
+		.catch(() => {
+			// Skipped because another transition started or the tab is hidden; apply() has already run.
+		});
+}
 
 /** Loops stop when the system asks for less motion or the visitor pauses it. */
 export const calm = {

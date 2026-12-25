@@ -2,7 +2,7 @@
 
 The website for [Unisic](https://github.com/unisic/unisic), a screenshot and screen-recording app for Linux: the landing page and the documentation.
 
-SvelteKit with Svelte 5 and `adapter-static`: every page is prerendered to plain HTML, CSS and a small amount of JS. No analytics, no external requests at runtime, fonts are self-hosted.
+SvelteKit with Svelte 5 and `adapter-static`: every page is prerendered to plain HTML, CSS and a small amount of JS. No analytics, fonts are self-hosted. The one request that leaves the site is the community theme list, read from GitHub.
 
 ## Develop
 
@@ -39,6 +39,7 @@ Pages live at `/docs/<file name>/`, with the trailing slash the old site used. A
 - `src/routes/docs/` holds the docs layout with the sidebar and filter, the overview and the page template
 - `src/lib/components/` holds one component per chapter, plus the shared `Chapter`, `Frame`, `Copy`, `Thumb` and `Prose`
 - `src/lib/ui.svelte.ts` holds the shared state: capture mode, OS, the captures shown in Share, and the pause switch
+- `src/lib/community.ts` reads the community themes from [unisic-themes](https://github.com/unisic/unisic-themes) in the browser, so a theme merged there appears without a deploy. `src/lib/featured.json` is a copy of its `index.json`, for the first paint and for when GitHub cannot be reached
 - `src/app.css` holds the tokens and the themes
 
 ## Motion

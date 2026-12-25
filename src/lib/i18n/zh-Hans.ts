@@ -37,6 +37,7 @@ export default {
 			bug: '报告问题',
 			docs: '文档',
 			kofi: '在 Ko-fi 上赞助',
+			themes: '社区主题',
 			signing: '代码签名政策',
 			privacy: '隐私政策'
 		}

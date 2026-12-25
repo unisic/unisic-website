@@ -37,6 +37,7 @@ export default {
 			bug: 'Signaler un bug',
 			docs: 'Documentation',
 			kofi: 'Soutenir sur Ko-fi',
+			themes: 'Thèmes de la communauté',
 			signing: 'Politique de signature du code',
 			privacy: 'Politique de confidentialité'
 		}

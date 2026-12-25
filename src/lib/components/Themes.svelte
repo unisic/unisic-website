@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { flushSync } from 'svelte';
 	import Chapter from './Chapter.svelte';
-	import { THEMES, reduced, ui } from '#lib/ui.svelte.js';
+	import { THEMES, reveal, ui } from '#lib/ui.svelte.js';
 	import type { Dictionary } from '#lib/i18n/en.js';
 
 	let { t }: { t: Dictionary } = $props();
@@ -9,30 +8,10 @@
 	const [dark, light] = THEMES;
 
 	function pick(id: string, e: MouseEvent & { currentTarget: HTMLElement }) {
-		if (id === ui.theme) return;
-		const apply = () => flushSync(() => ui.setTheme(id));
+		if (id === ui.theme && !ui.trial) return;
 		// System can resolve to the theme already on screen; nothing to animate then.
-		if (!('startViewTransition' in document) || reduced.current || ui.resolve(id) === ui.shown) return apply();
-
-		let x = e.clientX;
-		let y = e.clientY;
-		if (e.detail === 0) {
-			const r = e.currentTarget.getBoundingClientRect();
-			x = r.left + r.width / 2;
-			y = r.top + r.height / 2;
-		}
-		const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-		document
-			.startViewTransition(apply)
-			.ready.then(() => {
-				document.documentElement.animate(
-					{ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-					{ duration: 560, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' }
-				);
-			})
-			.catch(() => {
-				// Skipped because another transition started or the tab is hidden; apply() has already run.
-			});
+		if (!ui.trial && ui.resolve(id) === ui.shown) ui.setTheme(id);
+		else reveal(e, () => ui.setTheme(id));
 	}
 </script>
 
@@ -45,7 +24,7 @@
 		<button
 			type="button"
 			class="system"
-			aria-pressed={ui.theme === 'system'}
+			aria-pressed={!ui.trial && ui.theme === 'system'}
 			onclick={(e) => pick('system', e)}
 			style:--a={dark.bg}
 			style:--b={dark.surface}
@@ -58,7 +37,7 @@
 		{#each THEMES as theme (theme.id)}
 			<button
 				type="button"
-				aria-pressed={ui.theme === theme.id}
+				aria-pressed={!ui.trial && ui.theme === theme.id}
 				onclick={(e) => pick(theme.id, e)}
 				style:--a={theme.bg}
 				style:--b={theme.surface}
