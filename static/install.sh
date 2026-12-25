@@ -34,7 +34,7 @@
 #   AppImage / portable .tar.gz  atomic desktops (Silverblue/Bazzite/...) and any
 #                             distro with no native package, installed in $HOME,
 #                             no password needed, self-updating.
-#   unisic-gpui-*-macos-arm64.zip   macOS (Apple silicon): Unisic.app, no menu
+#   Unisic-*-macos-arm64.zip  macOS (Apple silicon): Unisic.app, no menu
 #   *.flatpak / Flathub       chosen from the menu, or an install that already
 #                             is a Flatpak (the sandbox can never update itself,
 #                             so this script does it from the host side).
@@ -60,17 +60,18 @@ if [ "$(uname -s)" = Darwin ]; then
     [ "${os_ver%%.*}" -ge 13 ] || die "Unisic needs macOS 13 or newer; this Mac has ${os_ver}."
 
     say "Looking up the newest version of Unisic"
-    json="$(curl -fsSL --proto '=https' https://api.github.com/repos/unisic/unisic/releases/latest)" \
+    json="$(curl -fsSL --proto '=https' "https://api.github.com/repos/unisic/unisic/releases?per_page=30")" \
         || die "Couldn't reach GitHub to find the newest version. Please try again in a moment."
+    # The Mac version is a beta, so pre-releases count: the newest release with a Mac zip wins.
     # "<sha256> <url>" of the Mac zip. The digest and the URL sit in one asset
     # object with none nested between them, so [^{}]* cannot cross into the next.
     asset="$(printf '%s' "$json" | tr -d '\n' \
         | grep -oE '"digest": *"sha256:[0-9a-f]{64}"[^{}]*"browser_download_url": *"[^"]+"' \
         | sed -E 's/.*"sha256:([0-9a-f]{64})".*"(https[^"]+)"/\1 \2/' \
-        | grep -E '/unisic-gpui-[^/]+-macos-arm64\.zip$' | head -n1 || true)"
-    [ -n "$asset" ] || die "The newest release has no Mac version yet: Unisic comes to macOS with 0.9.0."
+        | grep -E '/Unisic-[^/]+-macos-arm64\.zip$' | head -n1 || true)"
+    [ -n "$asset" ] || die "I found no Mac version among the newest releases. Please try again later."
     want="${asset%% *}"; url="${asset#* }"; zip="${url##*/}"
-    ver="${zip#unisic-gpui-}"; ver="${ver%-macos-arm64.zip}"
+    ver="${zip#Unisic-}"; ver="${ver%-macos-arm64.zip}"
 
     # An installed copy is updated where it is.
     if [ -d /Applications/Unisic.app ]; then dir=/Applications
