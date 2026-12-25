@@ -14,8 +14,7 @@
 			path: '/changelog/',
 			title: 'Changelog',
 			description: 'Everything new, improved and fixed in each version of Unisic.',
-			older: 'Older versions are on',
-			releases: 'GitHub',
+			older: 'Older versions',
 			reported: 'Reported by',
 			by: 'By',
 			sections: 'Sections',
@@ -25,8 +24,7 @@
 			path: '/pl/changelog/',
 			title: 'Lista zmian',
 			description: 'Wszystko, co nowe, ulepszone i naprawione w każdej wersji Unisic.',
-			older: 'Starsze wersje są na',
-			releases: 'GitHubie',
+			older: 'Starsze wersje',
 			reported: 'Zgłoszenie od',
 			by: 'Autor:',
 			sections: 'Sekcje',
@@ -34,6 +32,7 @@
 		}
 	};
 	const t = $derived(data.lang === 'pl' ? WORDS.pl : WORDS.en);
+	const newest = $derived(data.versions[0]);
 </script>
 
 <svelte:head>
@@ -66,18 +65,22 @@
 
 	<div class="shell">
 		<nav class="side" aria-label={t.sections}>
-			{#each data.versions as version (version.id)}
-				<a class="to-version" href="#{version.id}">{version.title}</a>
-				<ul>
-					{#each version.groups as group (group.id)}
-						<li>
-							<a href="#{group.id}" data-kind={group.kind}>
-								<span class="dot"></span>{group.title}<span class="count">{group.items.length}</span>
-							</a>
-						</li>
-					{/each}
-				</ul>
-			{/each}
+			<a class="to-version" href="#{newest.id}">{newest.title}</a>
+			<ul>
+				{#each newest.groups as group (group.id)}
+					<li>
+						<a href="#{group.id}" data-kind={group.kind}>
+							<span class="dot"></span>{group.title}<span class="count">{group.items.length}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+			<p id="older-versions">{t.older}</p>
+			<ul class="older" aria-labelledby="older-versions">
+				{#each data.versions.slice(1) as version (version.id)}
+					<li><a href="#{version.id}">{version.title}</a></li>
+				{/each}
+			</ul>
 		</nav>
 
 		<div class="versions">
@@ -111,7 +114,6 @@
 					{/each}
 				</article>
 			{/each}
-			<p class="older">{t.older} <a href="{REPO}/releases">{t.releases}</a>.</p>
 		</div>
 	</div>
 </main>
@@ -169,6 +171,7 @@
 
 	.shell {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--s6);
 	}
 	ul {
@@ -219,6 +222,15 @@
 		font-weight: 600;
 		text-decoration: none;
 		transition: background-color 150ms ease;
+	}
+	.side p {
+		margin: var(--s4) 0 var(--s2);
+		color: var(--muted);
+		font-size: var(--t-small);
+	}
+	.side .older {
+		flex-wrap: nowrap;
+		overflow-x: auto;
 	}
 	.to-version {
 		display: none;
@@ -273,12 +285,8 @@
 		margin-top: var(--s3);
 		font-size: var(--t-small);
 	}
-	.note a,
-	.older a {
+	.note a {
 		color: var(--accent);
-	}
-	.older {
-		color: var(--muted);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
@@ -308,10 +316,13 @@
 			font-weight: 700;
 			text-decoration: none;
 		}
-		.side ul {
+		.side ul,
+		.side .older {
 			display: grid;
 			gap: 2px;
-			margin-bottom: var(--s4);
+		}
+		.side p {
+			padding-left: var(--s3);
 		}
 		.side li a {
 			background: transparent;
