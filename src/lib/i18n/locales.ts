@@ -9,6 +9,7 @@ export const LOCALES = [
 	{ code: 'it', name: 'Italiano', og: 'it_IT' },
 	{ code: 'nl', name: 'Nederlands', og: 'nl_NL' },
 	{ code: 'pl', name: 'Polski', og: 'pl_PL' },
+	{ code: 'ru', name: 'Русский', og: 'ru_RU' },
 	{ code: 'zh-Hant', name: '繁體中文', og: 'zh_TW' },
 	{ code: 'zh-Hans', name: '简体中文', og: 'zh_CN' }
 ] as const;

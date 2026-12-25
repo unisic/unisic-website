@@ -5,6 +5,7 @@ import fr from '#lib/i18n/fr.js';
 import it from '#lib/i18n/it.js';
 import nl from '#lib/i18n/nl.js';
 import pl from '#lib/i18n/pl.js';
+import ru from '#lib/i18n/ru.js';
 import zhHans from '#lib/i18n/zh-Hans.js';
 import zhHant from '#lib/i18n/zh-Hant.js';
 import type { Locale } from '#lib/i18n/locales.js';
@@ -29,6 +30,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
 	nl,
 	// Polish typesetting: a one-letter word (i, w, z, a, o, u) never ends a line.
 	pl: glue(pl, /(?<=(?:^|[\s>(])[aiouwzAIOUWZ]) /g),
+	ru,
 	'zh-Hans': zhHans,
 	'zh-Hant': zhHant
 };
