@@ -1,88 +1,55 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { Mode } from '#lib/ui.svelte.js';
+	import { letters } from '#lib/i18n/locales.js';
 
-	// split puts the lede beside the title on wide screens, band sets the chapter on the deep background.
-	// Both exist to break the rhythm of chapters that would otherwise share one shape.
+	// ground is the flat color a chapter stands on. Neighbors take different ones, so no line separates them.
 	let {
 		id,
 		mode = 'shot',
 		title,
 		lede,
-		split = false,
-		band = false,
+		ground = 'bg',
 		children
 	}: {
 		id: string;
 		mode?: Mode;
 		title: string;
 		lede?: string;
-		split?: boolean;
-		band?: boolean;
+		ground?: 'bg' | 'deep' | 'surface' | 'accent';
 		children: Snippet;
 	} = $props();
 </script>
 
-<section {id} class="chapter" class:band data-mode={mode} aria-labelledby="{id}-title">
-	<header class="head wrap" class:split>
-		<h2 id="{id}-title">{title}</h2>
-		{#if lede}<p class="lede">{lede}</p>{/if}
+<section {id} class="chapter {ground}" class:field={ground === 'accent'} data-mode={mode} aria-labelledby="{id}-title">
+	<header class="head wrap">
+		<h2 id="{id}-title" class="rise" style:--n={letters(title)}>{title}</h2>
+		{#if lede}<p class="lede rise">{lede}</p>{/if}
 	</header>
 	{@render children()}
 </section>
 
 <style>
 	.chapter {
-		padding-block: var(--s8) var(--s7);
+		padding-block: var(--gap);
 	}
-	.band {
-		padding-block: var(--s8);
+	.deep {
 		background: var(--deep);
-		border-block: 1px solid var(--line);
+	}
+	.surface {
+		background: var(--surface);
 	}
 	.head {
-		display: grid;
-		gap: var(--s4);
-		margin-bottom: var(--s7);
+		margin-bottom: clamp(2.5rem, 5vw, 5rem);
 	}
+	/* Two lines at every width: the size follows the length of the title in each language. */
 	h2 {
-		max-width: 14ch;
-		font-size: var(--t-h2);
-		text-wrap: balance;
+		font-size: min(var(--t-h2), (100vw - 2.5rem) * 3.1 / var(--n));
 	}
 	.lede {
-		max-width: 56ch;
-		margin-top: var(--s1);
+		max-width: 52ch;
+		margin-top: var(--s5);
 		font-size: var(--t-lede);
 		line-height: 1.45;
-		color: var(--muted);
-		text-wrap: pretty;
-	}
-	@media (min-width: 960px) {
-		.split {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			column-gap: var(--s8);
-			align-items: end;
-		}
-		.split .lede {
-			margin-top: 0;
-		}
-	}
-
-	@supports (animation-timeline: view()) {
-		@media (prefers-reduced-motion: no-preference) {
-			h2,
-			.lede {
-				animation: rise linear both;
-				animation-timeline: view();
-				animation-range: entry 0% entry 70%;
-			}
-		}
-	}
-	@keyframes rise {
-		from {
-			opacity: 0;
-			transform: translateY(0.4em);
-		}
 	}
 </style>

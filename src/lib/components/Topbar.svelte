@@ -26,7 +26,7 @@
 		</a>
 		<nav id="site-nav" aria-label={words.nav} popover bind:this={menu}>
 			<a href="{root}#capture" onclick={close}>{words.features}</a>
-			<a href="{root}#themes" onclick={close}>{words.themes}</a>
+			<a href="{root}#themes" onclick={close}>{words.footer.themes}</a>
 			<a href="{root}#compare" onclick={close}>{words.compare}</a>
 			<a href="/docs/" onclick={close} aria-current={docs ? 'page' : undefined}>{words.docs}</a>
 			<a href={changelog(page.data.lang)} onclick={close} aria-current={news ? 'page' : undefined}>{words.changelog}</a>
@@ -43,7 +43,7 @@
 					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>
 					<span class="sr-only">{words.language}</span>
 				</button>
-				<!-- Full reloads: the overlay demo measures its headline once, on mount. -->
+				<!-- Full reloads: the overlay demo sizes itself once, on mount. -->
 				<ul id="lang-menu" popover data-sveltekit-reload>
 					{#each LOCALES as l (l.code)}
 						<li>
@@ -68,7 +68,6 @@
 		z-index: var(--z-bar);
 		height: 60px;
 		background: var(--bg);
-		border-bottom: 1px solid var(--line);
 	}
 	.inner {
 		display: flex;
@@ -111,7 +110,6 @@
 		margin: 0;
 		padding: var(--s2) var(--s4) var(--s4);
 		border: 0;
-		border-bottom: 1px solid var(--line);
 		background: var(--bg);
 		color: var(--text);
 	}
@@ -125,15 +123,15 @@
 		min-height: 44px;
 		padding: 0 var(--s3);
 		border-radius: var(--r1);
-		color: var(--muted);
-		font-size: var(--t-small);
+		color: var(--text);
+		font-size: var(--t-body);
 		font-weight: 560;
 		text-decoration: none;
 		transition: color 150ms ease;
 	}
 	nav a[aria-current='page'] {
 		color: var(--text);
-		box-shadow: inset 0 -2px 0 var(--accent);
+		box-shadow: inset 0 -3px 0 var(--accent);
 		border-radius: 0;
 	}
 	@media (hover: hover) and (pointer: fine) {
@@ -165,9 +163,9 @@
 		width: 44px;
 		height: 44px;
 		border: 0;
-		border-radius: var(--r2);
+		border-radius: 50%;
 		background: transparent;
-		color: var(--muted);
+		color: var(--text);
 		cursor: pointer;
 		transition:
 			color 150ms ease,
@@ -198,12 +196,11 @@
 	}
 	/* Hangs under the bar at the right edge of the page column. */
 	#lang-menu {
-		inset: 60px max(var(--s4), (100% - 1240px) / 2) auto auto;
+		inset: 60px max(var(--s4), (100% - 1600px) / 2) auto auto;
 		min-width: 180px;
 		margin: var(--s1) 0 0;
 		padding: var(--s1);
-		border: 1px solid var(--line);
-		border-radius: var(--r2);
+		border: 0;
 		background: var(--surface);
 		color: var(--text);
 		list-style: none;
@@ -214,8 +211,8 @@
 		min-height: 44px;
 		padding: 0 var(--s3);
 		border-radius: var(--r1);
-		color: var(--muted);
-		font-size: var(--t-small);
+		color: var(--text);
+		font-size: var(--t-body);
 		font-weight: 560;
 		text-decoration: none;
 		transition:
@@ -255,8 +252,8 @@
 			}
 		}
 	}
-	/* From 840px the nav sits in the bar, so only the phone sheet fades. */
-	@media (prefers-reduced-motion: no-preference) and (max-width: 839px) {
+	/* From 1024px (the first width every language fits on one line) the nav sits in the bar, so only the phone sheet fades. */
+	@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
 		nav:not(:popover-open) {
 			opacity: 0;
 			transform: translateY(-8px);
@@ -273,7 +270,7 @@
 			display: none;
 		}
 	}
-	@media (min-width: 840px) {
+	@media (min-width: 1024px) {
 		.inner {
 			gap: var(--s5);
 		}

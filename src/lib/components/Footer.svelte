@@ -38,52 +38,49 @@
 	]);
 </script>
 
-<footer class="foot">
-	<div class="wrap grid">
-		<div class="sign">
-			<img class="uni" src="/img/uni.webp" alt={words.mascot} width="376" height="568" loading="lazy" decoding="async" />
-			<p class="legal">{@html words.legalHtml}</p>
+<footer class="foot field">
+	<div class="wrap">
+		<div class="close">
+			<img class="uni" src="/img/uni.webp?v=2" alt={words.mascot} width="376" height="568" loading="lazy" decoding="async" />
+			<nav class="groups" aria-label={words.label}>
+				{#each groups as g (g.title)}
+					<div>
+						<h3>{g.title}</h3>
+						<ul>
+							{#each g.links as l (l.href)}
+								<li><a href={l.href}>{l.text}</a></li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</nav>
 		</div>
-
-		<nav class="groups" aria-label={words.label}>
-			{#each groups as g (g.title)}
-				<div>
-					<h3 class="label">{g.title}</h3>
-					<ul>
-						{#each g.links as l (l.href)}
-							<li><a href={l.href}>{l.text}</a></li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</nav>
+		<p class="legal">
+			{@html words.legalHtml}
+			{#if page.route.id === '/[[lang=locale]]'}
+				<a href="https://www.metmuseum.org/art/collection/search/45434">Hokusai, Under the Wave off Kanagawa, The Metropolitan Museum of Art</a>, CC0.
+			{/if}
+		</p>
 	</div>
+	<a class="name" href="{root}#main" aria-label="Unisic">Unisic</a>
 </footer>
 
 <style>
 	.foot {
-		padding-block: var(--s8) var(--s7);
-		border-top: 1px solid var(--line);
-		background: var(--deep);
+		overflow: hidden;
+		padding-top: var(--gap);
 	}
-	.grid {
+	.close {
 		display: grid;
 		gap: var(--s7);
-	}
-	.sign {
-		display: flex;
-		align-self: start;
-		align-items: center;
-		gap: var(--s5);
+		align-items: end;
 	}
 	.uni {
-		flex: none;
-		width: 72px;
-		height: auto;
+		width: clamp(150px, 22vw, 320px);
 	}
 	.groups {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
 		gap: var(--s6);
 	}
 	.groups ul {
@@ -96,34 +93,36 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		color: var(--text);
 		text-decoration: none;
-		transition: color 150ms ease;
 	}
-	.groups a:focus-visible,
-	.legal :global(a:focus-visible) {
-		outline: 2px solid var(--mode);
-		outline-offset: 2px;
-		border-radius: 4px;
+	.foot a:focus-visible {
+		outline-color: var(--on-accent);
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.groups a:hover {
-			color: var(--accent);
+			text-decoration: underline;
 		}
 	}
 	.legal {
-		max-width: 44ch;
+		max-width: 90ch;
+		margin-top: var(--s8);
 		font-size: var(--t-small);
-		color: var(--muted);
-		text-wrap: pretty;
 	}
-	.legal :global(a) {
-		color: var(--text);
+	/* The name runs the width of the page and stands on its bottom edge. */
+	.name {
+		display: block;
+		margin: clamp(1.5rem, 4vw, 4rem) 0 -0.06em;
+		font: 800 34.5vw / 0.8 var(--font-display);
+		letter-spacing: -0.05em;
+		text-indent: -0.04em;
+		text-align: center;
+		text-decoration: none;
+		white-space: nowrap;
 	}
 
 	@media (min-width: 900px) {
-		.grid {
-			grid-template-columns: 1fr 1.4fr;
+		.close {
+			grid-template-columns: 1fr 2fr;
 		}
 	}
 </style>

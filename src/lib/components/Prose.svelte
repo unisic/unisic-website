@@ -33,9 +33,7 @@
 		margin: 0 0 var(--s4);
 	}
 	.prose :global(h2) {
-		margin: var(--s7) 0 var(--s4);
-		padding-top: var(--s5);
-		border-top: 1px solid var(--line);
+		margin: var(--s8) 0 var(--s4);
 		font-size: var(--t-h3);
 		line-height: 1.1;
 		letter-spacing: -0.01em;
@@ -88,6 +86,9 @@
 	.prose :global(:is(ul, ol)) {
 		padding-left: 1.25em;
 	}
+	.prose :global(:is(p, li) a) {
+		overflow-wrap: anywhere;
+	}
 	.prose :global(li + li) {
 		margin-top: var(--s2);
 	}
@@ -105,7 +106,6 @@
 		padding: 0.1em 0.35em;
 		border-radius: 4px;
 		background: var(--surface-hi);
-		box-shadow: inset 0 0 0 1px var(--line);
 		font-size: 0.85em;
 		overflow-wrap: break-word;
 	}
@@ -118,7 +118,6 @@
 		align-items: center;
 		border-radius: var(--r2);
 		background: var(--deep);
-		box-shadow: inset 0 0 0 1px var(--line);
 		font-size: var(--t-small);
 		line-height: 1.6;
 	}
@@ -128,8 +127,6 @@
 		padding: var(--s2) var(--s4);
 		font-size: var(--t-label);
 		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		color: var(--muted);
 	}
 	.prose :global(pre > .copy) {
@@ -140,7 +137,6 @@
 		grid-area: 2 / 1 / 3 / -1;
 		padding: var(--s3) var(--s4) var(--s4);
 		overflow-x: auto;
-		border-top: 1px solid var(--line);
 		scrollbar-width: thin;
 	}
 	.prose :global(.tok-c) {
@@ -159,7 +155,6 @@
 	.prose :global(.table-scroll) {
 		overflow-x: auto;
 		border-radius: var(--r2);
-		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.prose :global(table) {
 		width: 100%;
@@ -184,10 +179,7 @@
 		--tone: var(--accent);
 		padding: var(--s4) var(--s5);
 		border-radius: var(--r2);
-		background: color-mix(in oklab, var(--tone) 8%, var(--surface));
-		box-shadow:
-			inset 3px 0 0 var(--tone),
-			inset 0 0 0 1px color-mix(in oklab, var(--tone) 26%, transparent);
+		background: color-mix(in oklab, var(--tone) 18%, var(--surface));
 	}
 	.prose :global(.callout-tip) {
 		--tone: var(--success);
@@ -207,8 +199,6 @@
 		gap: var(--s2);
 		font-size: var(--t-label);
 		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 	}
 	.prose :global(.callout-label::before) {
 		content: '';

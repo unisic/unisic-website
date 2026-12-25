@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Embed from '#lib/components/Embed.svelte';
 	import Prose from '#lib/components/Prose.svelte';
 	import type { PageProps } from './$types';
 
@@ -54,6 +55,8 @@
 	{@html `<script type="application/ld+json">${ld}</script>`}
 </svelte:head>
 
+<Embed title={doc.seoTitle} description={doc.description} url={url} />
+
 {#snippet toc()}
 	<ul>
 		{#each doc.toc as t (t.id)}
@@ -67,7 +70,6 @@
 <div class="page" class:rail={doc.toc.length > 0}>
 	<article>
 		<header class="head">
-			<p class="label">Docs <span aria-hidden="true">/</span> {doc.group}</p>
 			<h1>{doc.title}</h1>
 			<p class="lede">{doc.description}</p>
 		</header>
@@ -131,7 +133,6 @@
 		max-width: 60ch;
 		font-size: var(--t-lede);
 		line-height: 1.45;
-		color: var(--muted);
 		text-wrap: pretty;
 	}
 
@@ -169,7 +170,6 @@
 		margin-bottom: var(--s6);
 		border-radius: var(--r2);
 		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.toc-m summary {
 		padding: var(--s3) var(--s4);
@@ -189,8 +189,6 @@
 		gap: var(--s5);
 		max-width: 72ch;
 		margin-top: var(--s8);
-		padding-top: var(--s5);
-		border-top: 1px solid var(--line);
 	}
 	.edit {
 		justify-self: start;
@@ -208,11 +206,10 @@
 		padding: var(--s4) var(--s5);
 		border-radius: var(--r3);
 		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--line);
 		color: var(--text);
 		font-weight: 650;
 		text-decoration: none;
-		transition: box-shadow 150ms ease;
+		transition: background-color 150ms ease;
 	}
 	.next {
 		grid-column: -2;
@@ -220,7 +217,7 @@
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.pager a:hover {
-			box-shadow: inset 0 0 0 1px var(--line-strong);
+			background: var(--surface-hi);
 		}
 	}
 

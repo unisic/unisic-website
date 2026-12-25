@@ -1,12 +1,15 @@
 <script lang="ts">
+	import Embed from '#lib/components/Embed.svelte';
 	import Topbar from '#lib/components/Topbar.svelte';
 	import Hero from '#lib/components/Hero.svelte';
+	import Fresh from '#lib/components/Fresh.svelte';
 	import Capture from '#lib/components/Capture.svelte';
 	import Edit from '#lib/components/Edit.svelte';
 	import Record from '#lib/components/Record.svelte';
+	import Clip from '#lib/components/Clip.svelte';
 	import Read from '#lib/components/Read.svelte';
 	import Share from '#lib/components/Share.svelte';
-	import Themes from '#lib/components/Themes.svelte';
+	import Community from '#lib/components/Community.svelte';
 	import Privacy from '#lib/components/Privacy.svelte';
 	import Compare from '#lib/components/Compare.svelte';
 	import Footer from '#lib/components/Footer.svelte';
@@ -50,7 +53,7 @@
 					image: `${SITE_URL}/img/og.jpg?v=2`,
 					screenshot: `${SITE_URL}/img/capture.webp`,
 					applicationCategory: 'MultimediaApplication',
-					operatingSystem: 'Linux, Windows',
+					operatingSystem: 'Linux, Windows, macOS',
 					softwareVersion: VERSION,
 					downloadUrl: `${SITE_URL}/docs/installation/`,
 					license: 'https://www.gnu.org/licenses/gpl-3.0.html',
@@ -72,7 +75,6 @@
 		<link rel="alternate" hreflang={l.code} href={SITE_URL + home(l.code)} />
 	{/each}
 	<link rel="alternate" hreflang="x-default" href="{SITE_URL}/" />
-	<link rel="discord:component-embed" type="application/json" href="{SITE_URL}/discord-embed/{data.lang}" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={url} />
 	<meta property="og:title" content="Unisic" />
@@ -81,16 +83,20 @@
 	{@html `<script type="application/ld+json">${ld}</script>`}
 </svelte:head>
 
+<Embed title={t.meta.title} description={t.meta.description} url={url} />
+
 <div class="page" data-mode>
 	<Topbar />
 	<main id="main" tabindex="-1">
 		<Hero {t} />
+		<Fresh {t} />
 		<Capture {t} />
 		<Edit {t} />
 		<Record {t} />
+		<Clip {t} />
 		<Read {t} />
 		<Share {t} />
-		<Themes {t} />
+		<Community {t} />
 		<Privacy {t} />
 		<Compare {t} />
 	</main>

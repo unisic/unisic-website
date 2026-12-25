@@ -37,9 +37,9 @@
 	.copy {
 		display: inline-grid;
 		min-height: 36px;
-		padding: 0 var(--s3);
+		padding: 0 var(--s4);
 		border: 0;
-		border-radius: var(--r1);
+		border-radius: 99px;
 		background: color-mix(in oklab, var(--text) 10%, transparent);
 		color: var(--text);
 		font: inherit;

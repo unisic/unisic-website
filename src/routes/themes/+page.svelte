@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Embed from '#lib/components/Embed.svelte';
 	import Topbar from '#lib/components/Topbar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import ThemePreview from '#lib/components/ThemePreview.svelte';
@@ -32,10 +33,11 @@
 	<meta property="og:description" content={description} />
 </svelte:head>
 
+<Embed title="Unisic community themes" description={description} url="https://unisic.app/themes/" />
+
 <Topbar />
 <main id="main" tabindex="-1" class="wrap">
 	<header class="intro">
-		<p class="label">Community</p>
 		<h1>Community themes</h1>
 		<p class="lede">
 			Themes other Unisic users made and shared. Install opens Unisic and asks before it adds the theme. Made one in
@@ -96,11 +98,9 @@
 	}
 	.lede {
 		font-size: var(--t-lede);
-		color: var(--muted);
 	}
 	.note,
 	.source {
-		color: var(--muted);
 		max-width: 75ch;
 	}
 	.grid {

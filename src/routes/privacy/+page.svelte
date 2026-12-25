@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Embed from '#lib/components/Embed.svelte';
 	import Topbar from '#lib/components/Topbar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Prose from '#lib/components/Prose.svelte';
@@ -19,10 +20,11 @@
 	<meta property="og:description" content={description} />
 </svelte:head>
 
+<Embed title="Unisic privacy policy" description={description} url="https://unisic.app/privacy/" />
+
 <Topbar />
 <main id="main" tabindex="-1" class="wrap">
 	<header class="intro">
-		<p class="label">Privacy</p>
 		<h1>{data.title}</h1>
 	</header>
 	<article>

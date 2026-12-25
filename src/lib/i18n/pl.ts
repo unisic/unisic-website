@@ -11,7 +11,6 @@ export default {
 		skip: 'Przejdź do treści',
 		nav: 'Nawigacja główna',
 		features: 'Funkcje',
-		themes: 'Motywy',
 		compare: 'Porównanie',
 		changelog: 'Zmiany',
 		docs: 'Dokumentacja',
@@ -23,7 +22,7 @@ export default {
 			label: 'Stopka',
 			mascot: 'Uni, maskotka Unisic',
 			legalHtml:
-				'Unisic to wolne oprogramowanie na licencji <a href="/docs/introduction/#license">GNU GPL v3</a>. Tworzą go <a href="https://github.com/DeBondor">@DeBondor</a> i <a href="https://github.com/D3anDark">@D3anDark</a>, a inspiracją były <a href="https://getsharex.com/">ShareX</a> i <a href="https://apps.kde.org/spectacle/">Spectacle</a>.',
+				'Unisic to wolne oprogramowanie na licencji <a href="/docs/introduction/#license">GNU GPL v3</a>. Tworzy go <a href="https://github.com/orgs/unisic/people">zespół Unisic</a>, a inspiracją były <a href="https://getsharex.com/">ShareX</a> i <a href="https://apps.kde.org/spectacle/">Spectacle</a>.',
 			project: 'Projekt',
 			community: 'Społeczność',
 			capture: 'Zrzuty ekranu',
@@ -44,16 +43,15 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Darmowe zrzuty ekranu, nagrywanie i klipy, open source',
-		title: 'Zrób zrzut. Unisic zajmie się',
-		titleMark: 'resztą.',
+		what: 'Darmowe zrzuty ekranu, nagrywanie i klipy, open source.',
+		title: ['Zrób zrzut.', 'Unisic zajmie się resztą.'],
 		lede: 'Rób zrzuty długich stron, rysuj na nich, nagrywaj z dźwiękiem, kopiuj tekst i wysyłaj link.',
 		runsOn: 'Działa w',
 		more: 'i innych',
-		alt: 'Strona Przechwytywanie w Unisic: kafelki Pełny ekran, Obszar, Okno i Przewijany ze skrótami, ostatnie zrzuty, a obok kroki Po przechwyceniu.',
 		platform: 'System',
 		windowsOther: 'Instalator i ZIP',
 		windowsNote: 'Bez praw administratora, na twoim koncie. Sam się aktualizuje.',
+		macNote: 'Beta na Maki z układem Apple, od macOS 13.',
 		linuxNote: 'Bez sudo, na twoim koncie. Sam się aktualizuje.',
 		packages: 'Pakiety dla dystrybucji i Nix',
 		facts: ['Bez konta', 'Bez telemetrii'],
@@ -68,7 +66,17 @@ export default {
 		failed: 'Schowek zablokowany, zaznacz tekst ręcznie'
 	},
 
+	fresh: {
+		title: 'Napisany od zera.',
+		lede: 'Unisic 0.9.0 to nowa aplikacja napisana w Rust. Szybciej startuje, szybciej zapisuje i zajmuje mniej pamięci.',
+		measured: ['Od startu do pierwszego okna', 'Od zrzutu do gotowego pliku', 'Pamięć podczas czekania w zasobniku'],
+		beta: 'Pobierz 0.9.0-beta',
+		changes: 'Zobacz wszystkie zmiany',
+		note: 'Mediany z jednego komputera z Linuksem i Ryzen 5 5600. Otwarcie okna z zasobnika trwa trochę dłużej niż wcześniej: 0,19 s zamiast 0,13 s.'
+	},
+
 	capture: {
+		alt: 'Strona Przechwytywanie w Unisic: kafelki Pełny ekran, Obszar, Okno i Przewijany ze skrótami, ostatnie zrzuty, a obok kroki Po przechwyceniu.',
 		title: 'Każdy sposób na zrzut ekranu.',
 		lede: 'Dodaj opóźnienie do 60 sekund, z kursorem lub bez.',
 		modes: [
@@ -85,15 +93,14 @@ export default {
 
 	edit: {
 		title: 'Rysuj przed zrzutem i po nim.',
-		lede: 'Rysuj na nakładce, naciśnij Enter. Kadrowanie i poprawki potem w edytorze.'
+		lede: 'Rysuj na nakładce, naciśnij Enter. Kadrowanie i poprawki potem w edytorze.',
+		alt: 'Edytor Unisic: strona internetowa z zaznaczonym przyciskiem, strzałką, numerem kroku i zamazanym adresem e-mail, po lewej narzędzia, po prawej kolor i grubość.'
 	},
 
 	overlay: {
 		hint: 'Przeciągnij ramkę, wybierz narzędzie, rysuj i naciśnij Przechwyć.',
 		keys: 'Strzałki przesuwają ramkę, Enter robi zrzut, Esc resetuje.',
 		tool: 'Narzędzie:',
-		headline: 'Zaznacz. Narysuj. Naciśnij',
-		headlineMark: 'Enter.',
 		label: 'Demo nakładki przechwytywania',
 		toolsLabel: 'Narzędzia',
 		colorLabel: 'Kolor',
@@ -130,9 +137,44 @@ export default {
 		]
 	},
 
+	clip: {
+		title: 'Zostaw z klipu to, co najlepsze.',
+		lede: 'Potnij nagranie na klipy na osi czasu, ułóż je w dowolnej kolejności i ustaw każdemu własną prędkość. Wykadruj na telefon, obróć, popraw kolory, dodaj płynne wejście i wyjście.',
+		// Clip.svelte, only while the version is a beta
+		beta: 'Oś czasu, znaczniki i import z Medala są nowością w wersji 0.9.0, która jest jeszcze betą.',
+		alt: 'Okno przycinania w Unisic: obraz nad osią czasu z trzema klipami, jednym dwa razy szybszym i jednym o połowę wolniejszym, oraz dwie ścieżki dźwięku.',
+		label: 'Wypróbuj okno przycinania',
+		frame: 'Kadr',
+		original: 'Jak nagrano',
+		turn: 'Obrót',
+		tools: ['Obróć w lewo', 'Obróć w prawo', 'Odbij w poziomie', 'Odbij w pionie'],
+		colors: 'Kolory',
+		sliders: ['Jasność', 'Kontrast', 'Nasycenie'],
+		reset: 'Resetuj',
+		moments: [
+			{ name: 'Zapisz to, co się właśnie stało', say: 'Ustaw skrót dla każdej długości i zapisuj ostatnie 30 sekund albo ostatnie 5 minut.' },
+			{ name: 'Zaznaczaj dobre momenty', say: 'Naciśnij klawisz lub przycisk pada w trakcie gry, a po zatrzymaniu Unisic wytnie klip wokół każdego znacznika. Counter-Strike 2 i League of Legends mogą stawiać znaczniki same.' }
+		],
+		medal: {
+			title: 'Bez znaku wodnego, reklam i Premium.',
+			lede: 'Unisic nie ma płatnego planu, więc niczego dla niego nie blokuje. Przechodzisz z Medala? Unisic przejmie jego skróty i foldery, a klipy skopiowane do folderu Unisic pokażą się z grą i datą.',
+			caption: 'Porównanie Unisic i Medala',
+			// Unisic, then Medal
+			rows: [
+				{ feature: 'Cena', unisic: 'Za darmo, otwarty kod', medal: 'Za darmo z reklamami, Premium je usuwa' },
+				{ feature: 'Znak wodny', unisic: 'Tylko własny, jeśli go dodasz', medal: 'Na klipach pobranych z jego chmury, chyba że masz Premium' },
+				{ feature: 'Jakość wysyłania', unisic: 'Plik taki, jak zapisany', medal: 'Do 1080p, więcej z Premium' },
+				{ feature: 'Dokąd trafiają klipy', unisic: 'Na wybrany hosting albo własny serwer', medal: 'Do Medal Cloud' },
+				{ feature: 'Działa na', unisic: 'Linux, Windows\u00a011, macOS beta', medal: 'Windows\u00a010 i nowsze, iOS, Android' },
+				{ feature: 'Sam znajduje momenty', unisic: 'W Counter-Strike\u00a02 i League of Legends', medal: 'W dziesiątkach gier' }
+			],
+			footHtml: 'Dane o Medalu pochodzą z <a href="https://medal.tv/">medal.tv</a>, <a href="https://medal.tv/premium">strony Premium</a> i <a href="https://support.medal.tv/support/solutions/articles/48000959998-author-watermarks-faq">stron pomocy</a>, stan z 2026-12-25.'
+		}
+	},
+
 	read: {
 		title: 'Kopiuj tekst prosto z pikseli.',
-		lede: 'Zaznacz tekst na ekranie i wklej go, gdzie chcesz. PaddleOCR czyta języki pisane alfabetem łacińskim i chiński, Tesseract pozostałe pisma, zxing-cpp odczytuje kody QR i kreskowe.',
+		lede: 'Zaznacz tekst na ekranie i wklej go, gdzie chcesz. PaddleOCR czyta języki pisane alfabetem łacińskim i chiński, Tesseract pozostałe pisma. Kody QR i kreskowe też odczyta.',
 		region: 'Obszar OCR',
 		lines: '{n} wierszy',
 		out: 'Rozpoznany tekst trafia prosto do schowka.',
@@ -149,7 +191,7 @@ export default {
 		customHttp: 'Własny serwer HTTP',
 		sxcu: 'Import .sxcu',
 		history: 'Twoja historia na tej stronie',
-		emptyHtml: 'Na razie pusto. Naciśnij Przechwyć w <a href="#edit">demo wyżej</a>.'
+		emptyHtml: 'Na razie pusto. Naciśnij Przechwyć w <a href="#demo">demo wyżej</a>.'
 	},
 
 	toast: {
@@ -157,14 +199,13 @@ export default {
 		saved: 'Zapisano w historii'
 	},
 
-	themes: {
-		title: 'Sześć motywów, osiem języków.',
-		lede: 'Systemowy bierze z pulpitu jasny lub ciemny tryb i kolor akcentu. Wybierz motyw, a ta strona też się zmieni.',
-		label: 'Motyw strony',
-		system: 'Systemowy',
-		languages: 'Języki interfejsu',
-		languagesText:
-			'Angielski, polski, hiszpański, włoski, francuski, rosyjski, niemiecki i chiński uproszczony. Unisic bierze język z pulpitu, chyba że wybierzesz inny.'
+	community: {
+		title: 'Motywy społeczności.',
+		lede: 'Kolory zrobione przez ludzi, którzy używają Unisic. Kliknij motyw, a zobaczysz w nim tę stronę.',
+		label: 'Motywy społeczności',
+		by: 'autor: {author}',
+		browse: 'Wszystkie motywy',
+		share: 'Dodaj swój'
 	},
 
 	privacy: {
@@ -181,48 +222,69 @@ export default {
 
 	compare: {
 		title: 'Unisic na tle innych.',
-		lede: 'Z tych programów na Linuksa wszystkie cztery ma tylko Unisic: zrzuty z przewijaniem, nagrywanie z dźwiękiem, OCR i wysyłanie. Każdą odpowiedź sprawdziliśmy w kodzie wersji z nagłówka.',
+		lede: 'Z tych programów na Linuksa wszystkie cztery ma tylko Unisic: zrzuty z przewijaniem, nagrywanie z dźwiękiem, OCR i wysyłanie. Odpowiedzi o programach open source sprawdziliśmy w kodzie wersji z nagłówka.',
 		vs: 'Porównaj Unisic z programem',
 		caption: 'Programy do zrzutów ekranu, sprawdzone 2026-10-26.',
 		say: { y: 'Tak', p: 'Częściowo', n: 'Nie' },
 		rows: [
 			{
 				feature: 'Ry\u00adso\u00adwa\u00adnie przed zrzutem',
-				notes: ['Enter utrwala rysunek', '', '', 'Tylko lupa i linijki', 'Rysuje na obrazie z innego programu', '']
+				notes: [
+					'Enter utrwala rysunek',
+					'',
+					'',
+					'',
+					'W edytorze, po zrobieniu zrzutu',
+					'W edytorze, po zrobieniu zrzutu'
+				]
 			},
 			{ feature: 'Edytor obrazów', notes: ['', 'Nie otwiera gotowych plików', '', '', '', ''] },
 			{ feature: 'Zrzuty z prze\u00adwi\u00adja\u00adniem', notes: ['', '', '', '', '', ''] },
 			{ feature: 'Na\u00adgry\u00adwa\u00adnie do GIF', notes: ['', '', '', '', '', ''] },
-			{ feature: 'Na\u00adgry\u00adwa\u00adnie wideo', notes: ['MP4 i WebM', '', 'Tylko Wayland', '', '', ''] },
-			{ feature: 'Dźwięk w na\u00adgra\u00adniach', notes: ['System, mikrofon, aplikacje', '', 'Od Plasmy 6.8', '', '', ''] },
-			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Od Plasmy 6.6', 'Osobna wtyczka', '', ''] },
-			{ feature: 'Odczyt kodów QR', notes: ['zxing-cpp', '', '', '', '', ''] },
+			{ feature: 'Na\u00adgry\u00adwa\u00adnie wideo', notes: ['MP4 i WebM', '', 'Tylko Wayland', '', 'MP4', ''] },
+			{ feature: 'Dźwięk w na\u00adgra\u00adniach', notes: ['System, mikrofon, aplikacje', '', 'Od Plasmy 6.8', '', 'Systemowy i z mikrofonu', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Od Plasmy 6.6', '', '', ''] },
+			{ feature: 'Odczyt kodów QR', notes: ['', '', '', '', '', ''] },
 			{
 				feature: 'Wy\u00adsy\u00adła\u00adnie na własny serwer',
-				notes: ['.sxcu, HTTP, FTP, SFTP', 'Tylko Imgur, domyślnie wyłączone', 'Menu Udostępnij z KDE', 'Imgur, FTP, skrypty', '', '.sxcu, FTP, SFTP']
+				notes: [
+					'.sxcu, HTTP, FTP, SFTP',
+					'Tylko Imgur, domyślnie wyłączone',
+					'Menu Udostępnij z KDE',
+					'.sxcu, FTP, SFTP',
+					'Tylko CleanShot Cloud',
+					'Tylko magazyn S3'
+				]
 			},
 			{
 				feature: 'Historia z mi\u00adnia\u00adtu\u00adra\u00admi',
-				notes: ['Usunięte trafiają do kosza', 'Tylko wysłane na Imgur', '', '', '', '']
+				notes: [
+					'Usunięte trafiają do kosza',
+					'Tylko wysłane na Imgur',
+					'',
+					'',
+					'Do miesiąca wstecz',
+					'Tylko własne wysłane pliki'
+				]
 			},
 			{
 				feature: 'Wayland',
-				notes: ['Portale, KWin, PipeWire', 'Portal', 'Tylko KWin', 'Portal lub stare API KWin', 'Zrzut robi grim', '']
+				notes: ['Portale, KWin, PipeWire', 'Portal', 'Tylko KWin', '', '', '']
 			},
-			{ feature: 'X11', notes: ['Pełne wsparcie', 'Portal lub stare API X11', '', '', 'Brak informacji', ''] },
+			{ feature: 'X11', notes: ['Pełne wsparcie', 'Portal lub stare API X11', '', '', '', ''] },
 			{
 				feature: 'Plat\u00adfor\u00admy',
 				notes: [
-					'Linux, Windows\u00a011',
+					'Linux, Windows\u00a011, macOS beta',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
-					'Linux, Windows, macOS',
-					'Linux, BSD',
-					'Windows'
+					'Windows',
+					'macOS',
+					'macOS'
 				]
 			}
 		],
 		footHtml:
-			'Satty tylko rysuje na obrazach z innych programów, zwykle z grim. ksnip w Plasmie 6 nie sprawdzaliśmy. Widzisz błąd? <a href="https://github.com/unisic/unisic/issues">Zgłoś go</a>.'
+			'CleanShot X i Shottr mają zamknięty kod, więc ich odpowiedzi pochodzą z cleanshot.com i shottr.cc, stan na 2026-12-25. Widzisz błąd? <a href="https://github.com/unisic/unisic/issues">Zgłoś go</a>.'
 	}
 } satisfies Dictionary;

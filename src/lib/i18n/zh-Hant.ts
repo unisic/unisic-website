@@ -11,7 +11,6 @@ export default {
 		skip: '跳至主要內容',
 		nav: '主要導覽',
 		features: '功能',
-		themes: '主題',
 		compare: '比較',
 		changelog: '更新日誌',
 		docs: '文件',
@@ -23,7 +22,7 @@ export default {
 			label: '頁尾',
 			mascot: 'Uni，Unisic 的吉祥物',
 			legalHtml:
-				'Unisic 是採用 <a href="/docs/introduction/#license">GNU GPL v3</a> 授權的自由軟體。由 <a href="https://github.com/DeBondor">@DeBondor</a> 與 <a href="https://github.com/D3anDark">@D3anDark</a> 開發，靈感來自 <a href="https://getsharex.com/">ShareX</a> 與 <a href="https://apps.kde.org/spectacle/">Spectacle</a>。',
+				'Unisic 是採用 <a href="/docs/introduction/#license">GNU GPL v3</a> 授權的自由軟體。由 <a href="https://github.com/orgs/unisic/people">Unisic 團隊</a> 開發，靈感來自 <a href="https://getsharex.com/">ShareX</a> 與 <a href="https://apps.kde.org/spectacle/">Spectacle</a>。',
 			project: '專案',
 			community: '社群',
 			capture: '擷取',
@@ -44,16 +43,15 @@ export default {
 	},
 
 	hero: {
-		kicker: '免費開源的截圖、錄影與剪輯工具',
-		title: '你只管截圖。之後的一切，',
-		titleMark: '交給 Unisic。',
+		what: '免費開源的截圖、錄影與剪輯工具。',
+		title: ['你只管截圖。', '之後的一切，交給 Unisic。'],
 		lede: '擷取長頁面，加上標註，連同聲音錄影，取出文字，分享連結。',
 		runsOn: '可執行於',
 		more: '以及更多',
-		alt: 'Unisic 的擷取頁面：全螢幕、區域、視窗與捲動擷取四個磚塊及其快速鍵，最近的擷取，旁邊是擷取後的步驟。',
 		platform: '系統',
 		windowsOther: '安裝程式與 ZIP',
 		windowsNote: '只安裝給目前的使用者，不需系統管理員權限，會自動更新。',
+		macNote: '測試版，適用於配備 Apple 晶片的 Mac，需要 macOS 13 或以上版本。',
 		linuxNote: '只安裝給目前的使用者，不需 sudo，會自動更新。',
 		packages: '各發行版套件、Nix',
 		facts: ['不需帳號', '零遙測'],
@@ -68,7 +66,17 @@ export default {
 		failed: '剪貼簿遭到封鎖，請改為手動選取文字'
 	},
 
+	fresh: {
+		title: '從零重寫。',
+		lede: 'Unisic 0.9.0 是以 Rust 編寫的全新應用程式：啟動更快，儲存更快，佔用記憶體更少。',
+		measured: ['從啟動到出現第一個視窗', '從擷取到檔案就緒', '在系統匣待命時的記憶體'],
+		beta: '下載 0.9.0-beta',
+		changes: '查看所有更新',
+		note: '數據為一台搭載 Ryzen 5 5600 的 Linux 電腦上的中位數。從系統匣開啟視窗比以前稍慢：0.19 秒，之前為 0.13 秒。'
+	},
+
 	capture: {
+		alt: 'Unisic 的擷取頁面：全螢幕、區域、視窗與捲動擷取四個磚塊及其快速鍵，最近的擷取，旁邊是擷取後的步驟。',
 		title: '擷取螢幕的所有方式。',
 		lede: '可設定最長 60 秒的延遲，並選擇是否包含滑鼠游標。',
 		modes: [
@@ -85,15 +93,14 @@ export default {
 
 	edit: {
 		title: '擷取前就能標註，擷取後也行。',
-		lede: '在覆蓋層上繪製，按 Enter。之後可在編輯器中裁切與修改。'
+		lede: '在覆蓋層上繪製，按 Enter。之後可在編輯器中裁切與修改。',
+		alt: 'Unisic 的編輯器：網頁截圖上有框選的按鈕、箭頭、步驟編號與打碼的電子郵件地址，左側是工具，右側是顏色與粗細。'
 	},
 
 	overlay: {
 		hint: '拖曳選取框，挑選工具，繪製，然後按「擷取」。',
 		keys: '方向鍵移動選取框，Enter 擷取，Esc 重設。',
 		tool: '工具：',
-		headline: '選取範圍。畫上標註。按下',
-		headlineMark: 'Enter。',
 		label: '選取覆蓋層示範',
 		toolsLabel: '工具',
 		colorLabel: '顏色',
@@ -130,9 +137,44 @@ export default {
 		]
 	},
 
+	clip: {
+		title: '只留下精彩的部分。',
+		lede: '在時間軸上把錄影切成多個片段，隨意排列順序，並為每段單獨設定速度。還能裁成手機畫面，旋轉，調色，加上淡入淡出。',
+		// Clip.svelte, only while the version is a beta
+		beta: '時間軸、標記和從 Medal 匯入是 0.9.0 的新功能，該版本仍是測試版。',
+		alt: 'Unisic 的剪輯視窗：畫面在上，下方時間軸上有三個片段，一個兩倍速，一個半速，還有兩條音軌。',
+		label: '試用剪輯視窗',
+		frame: '裁切',
+		original: '原始比例',
+		turn: '旋轉',
+		tools: ['向左旋轉', '向右旋轉', '水平翻轉', '垂直翻轉'],
+		colors: '色彩',
+		sliders: ['亮度', '對比', '飽和度'],
+		reset: '重設',
+		moments: [
+			{ name: '儲存剛剛發生的一幕', say: '為每種片段長度設定快速鍵，儲存最近 30 秒或最近 5 分鐘。' },
+			{ name: '標記精彩時刻', say: '遊戲時按下按鍵或手把按鈕，停止錄影後 Unisic 會圍繞每個標記剪出一個片段。《絕對武力 2》和《英雄聯盟》可以自動加上標記。' }
+		],
+		medal: {
+			title: '沒有浮水印，沒有廣告，沒有會員。',
+			lede: 'Unisic 沒有付費版，所以不會為付費版保留任何功能。正在用 Medal？Unisic 會沿用它的快速鍵和資料夾，複製到 Unisic 資料夾的片段會連同遊戲和日期一起顯示。',
+			caption: 'Unisic 與 Medal 比較',
+			// Unisic, then Medal
+			rows: [
+				{ feature: '價格', unisic: '免費且開源', medal: '免費但有廣告，Premium 可移除' },
+				{ feature: '浮水印', unisic: '只有你自己加上的浮水印', medal: '從其雲端下載的片段帶浮水印，Premium 除外' },
+				{ feature: '上傳畫質', unisic: '與儲存的檔案一致', medal: '最高 1080p，Premium 更高' },
+				{ feature: '上傳到', unisic: '你選擇的圖床或自己的伺服器', medal: 'Medal Cloud' },
+				{ feature: '支援系統', unisic: 'Linux、Windows\u00a011、macOS 測試版', medal: 'Windows\u00a010 及更新版本、iOS、Android' },
+				{ feature: '自動找出精彩時刻', unisic: '《絕對武力 2》和《英雄聯盟》', medal: '數十款遊戲' }
+			],
+			footHtml: 'Medal 的資訊來自 <a href="https://medal.tv/">medal.tv</a>、<a href="https://medal.tv/premium">其 Premium 頁面</a>和<a href="https://support.medal.tv/support/solutions/articles/48000959998-author-watermarks-faq">說明頁面</a>，查閱於 2026-12-25。'
+		}
+	},
+
 	read: {
 		title: '從像素中複製文字。',
-		lede: '選取螢幕上的文字，就能貼到任何地方。PaddleOCR 辨識拉丁字母語言與中文，Tesseract 辨識其他文字，zxing-cpp 解碼 QR 碼與條碼。',
+		lede: '選取螢幕上的文字，就能貼到任何地方。PaddleOCR 辨識拉丁字母語言與中文，Tesseract 辨識其他文字。QR 碼與條碼也能讀取。',
 		region: 'OCR 區域',
 		lines: '{n} 行',
 		out: '辨識出的文字會直接複製到剪貼簿。',
@@ -150,7 +192,7 @@ export default {
 		sxcu: '匯入 .sxcu',
 		history: '你在本頁的歷史記錄',
 		emptyHtml:
-			'目前還沒有內容。在<a href="#edit">上方的示範</a>中按「擷取」。'
+			'目前還沒有內容。在<a href="#demo">上方的示範</a>中按「擷取」。'
 	},
 
 	toast: {
@@ -158,14 +200,13 @@ export default {
 		saved: '已儲存到歷史記錄'
 	},
 
-	themes: {
-		title: '六種主題，八種語言。',
-		lede: '「系統」主題會跟隨淺色或深色模式與強調色。選擇一種主題，這個頁面也會跟著切換。',
-		label: '頁面主題',
-		system: '系統',
-		languages: '介面語言',
-		languagesText:
-			'英文、波蘭文、西班牙文、義大利文、法文、俄文、德文與簡體中文。Unisic 跟隨桌面語言，除非你另外選擇。'
+	community: {
+		title: '社群主題。',
+		lede: '由 Unisic 使用者製作的配色。點一款，這個頁面就會換上它。',
+		label: '社群主題',
+		by: '作者：{author}',
+		browse: '瀏覽所有主題',
+		share: '分享你的主題'
 	},
 
 	privacy: {
@@ -182,45 +223,52 @@ export default {
 
 	compare: {
 		title: '橫向比較。',
-		lede: '在這些 Linux 工具中，只有 Unisic 四項都支援：捲動擷取、連同聲音錄影、OCR 與上傳。每個答案都已對照所示版本的原始碼查證。',
+		lede: '在這些 Linux 工具中，只有 Unisic 四項都支援：捲動擷取、連同聲音錄影、OCR 與上傳。開源工具的答案都已對照所示版本的原始碼查證。',
 		vs: '比較 Unisic 與',
 		caption: '截圖工具比較，2026-10-26 查證。',
 		say: { y: '支援', p: '部分', n: '不支援' },
 		rows: [
 			{
 				feature: '在選取覆蓋層上繪製',
-				notes: ['按 Enter 合併進擷取的畫面', '', '', '只有放大鏡與尺規', '只標註其他工具擷取的圖片', '']
+				notes: ['按 Enter 合併進擷取的畫面', '', '', '', '擷取後在編輯器中進行', '擷取後在編輯器中進行']
 			},
 			{ feature: '圖片編輯器', notes: ['', '無法開啟既有的圖片', '', '', '', ''] },
 			{ feature: '捲動擷取', notes: ['', '', '', '', '', ''] },
 			{ feature: 'GIF 錄製', notes: ['', '', '', '', '', ''] },
-			{ feature: '影片錄製', notes: ['MP4 與 WebM', '', '僅限 Wayland', '', '', ''] },
-			{ feature: '錄製聲音', notes: ['系統、麥克風與個別應用程式', '', '自 Plasma 6.8 起', '', '', ''] },
-			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', '自 Plasma 6.6 起', '需另外安裝外掛', '', ''] },
-			{ feature: 'QR 碼讀取', notes: ['zxing-cpp', '', '', '', '', ''] },
+			{ feature: '影片錄製', notes: ['MP4 與 WebM', '', '僅限 Wayland', '', 'MP4', ''] },
+			{ feature: '錄製聲音', notes: ['系統、麥克風與個別應用程式', '', '自 Plasma 6.8 起', '', '系統聲音與麥克風', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', '自 Plasma 6.6 起', '', '', ''] },
+			{ feature: 'QR 碼讀取', notes: ['', '', '', '', '', ''] },
 			{
 				feature: '自訂上傳目標',
-				notes: ['.sxcu、HTTP、FTP、SFTP', '僅限 Imgur，預設關閉', 'KDE 分享選單', 'Imgur、FTP、指令碼', '', '.sxcu、FTP、SFTP']
+				notes: [
+					'.sxcu、HTTP、FTP、SFTP',
+					'僅限 Imgur，預設關閉',
+					'KDE 分享選單',
+					'.sxcu、FTP、SFTP',
+					'僅限 CleanShot Cloud',
+					'僅限 S3 儲存空間'
+				]
 			},
-			{ feature: '附縮圖的歷史記錄', notes: ['刪除時移到垃圾桶', '僅限 Imgur 上傳', '', '', '', ''] },
+			{ feature: '附縮圖的歷史記錄', notes: ['刪除時移到垃圾桶', '僅限 Imgur 上傳', '', '', '最多保留一個月', '僅限自己上傳的檔案'] },
 			{
 				feature: 'Wayland',
-				notes: ['Portal、KWin、PipeWire', 'Portal', '僅限 KWin', 'Portal 或舊版 KWin', '擷取交給 grim 處理', '']
+				notes: ['Portal、KWin、PipeWire', 'Portal', '僅限 KWin', '', '', '']
 			},
-			{ feature: 'X11', notes: ['完整支援', 'Portal 或舊版 X11', '', '', '未說明', ''] },
+			{ feature: 'X11', notes: ['完整支援', 'Portal 或舊版 X11', '', '', '', ''] },
 			{
 				feature: '平台',
 				notes: [
-					'Linux、Windows\u00a011',
+					'Linux、Windows\u00a011、macOS beta',
 					'Linux、Windows、macOS',
 					'Linux、KDE Plasma',
-					'Linux、Windows、macOS',
-					'Linux、BSD',
-					'Windows'
+					'Windows',
+					'macOS',
+					'macOS'
 				]
 			}
 		],
 		footHtml:
-			'Satty 只標註其他工具擷取的圖片，通常來自 grim。ksnip 在 Plasma 6 上的行為未經查證。發現錯誤了嗎？請<a href="https://github.com/unisic/unisic/issues">回報問題</a>。'
+			'CleanShot X 與 Shottr 並非開源，相關答案來自 cleanshot.com 與 shottr.cc，2026-12-25 查閱。發現錯誤了嗎？請<a href="https://github.com/unisic/unisic/issues">回報問題</a>。'
 	}
 } satisfies Dictionary;

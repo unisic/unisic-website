@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Embed from '#lib/components/Embed.svelte';
 	import Topbar from '#lib/components/Topbar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Prose from '#lib/components/Prose.svelte';
@@ -47,6 +48,8 @@
 	<meta property="og:title" content="{t.title} - Unisic" />
 	<meta property="og:description" content={t.description} />
 </svelte:head>
+
+<Embed title="{t.title} - Unisic" description={t.description} url={SITE_URL + t.path} />
 
 <Topbar />
 <main id="main" tabindex="-1" class="wrap">
@@ -139,7 +142,6 @@
 		max-width: 60ch;
 		font-size: var(--t-lede);
 		line-height: 1.45;
-		color: var(--muted);
 	}
 	.langs {
 		display: flex;
@@ -147,7 +149,6 @@
 		padding: var(--s1);
 		border-radius: var(--r2);
 		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.langs a {
 		display: grid;
@@ -239,15 +240,12 @@
 		display: flex;
 		align-items: center;
 		gap: var(--s3);
-		padding-bottom: var(--s4);
-		border-bottom: 1px solid var(--line-strong);
-		font-size: 1.25rem;
+		font-size: 1.5rem;
 	}
 	.items li {
 		display: grid;
 		gap: var(--s2);
-		padding-block: var(--s5);
-		border-bottom: 1px solid var(--line);
+		padding-block: var(--s4);
 	}
 	h4 {
 		margin: 0;
@@ -259,7 +257,6 @@
 	}
 	.text {
 		min-width: 0;
-		color: var(--muted);
 		font-size: 1rem;
 		line-height: 1.6;
 	}

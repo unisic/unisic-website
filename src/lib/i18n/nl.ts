@@ -11,7 +11,6 @@ export default {
 		skip: 'Ga naar inhoud',
 		nav: 'Hoofdmenu',
 		features: 'Functies',
-		themes: "Thema's",
 		compare: 'Vergelijking',
 		changelog: 'Nieuw',
 		docs: 'Docs',
@@ -23,7 +22,7 @@ export default {
 			label: 'Voettekst',
 			mascot: 'Uni, de mascotte van Unisic',
 			legalHtml:
-				'Unisic is vrije software onder de <a href="/docs/introduction/#license">GNU GPL v3</a>. Gemaakt door <a href="https://github.com/DeBondor">@DeBondor</a> en <a href="https://github.com/D3anDark">@D3anDark</a>, geïnspireerd door <a href="https://getsharex.com/">ShareX</a> en <a href="https://apps.kde.org/spectacle/">Spectacle</a>.',
+				'Unisic is vrije software onder de <a href="/docs/introduction/#license">GNU GPL v3</a>. Gemaakt door <a href="https://github.com/orgs/unisic/people">het Unisic-team</a>, geïnspireerd door <a href="https://getsharex.com/">ShareX</a> en <a href="https://apps.kde.org/spectacle/">Spectacle</a>.',
 			project: 'Project',
 			community: 'Community',
 			capture: 'Vastleggen',
@@ -44,16 +43,15 @@ export default {
 	},
 
 	hero: {
-		kicker: 'Gratis en open source screenshots, opnames en clips',
-		title: 'Maak de screenshot. Unisic doet de',
-		titleMark: 'rest.',
+		what: 'Gratis en open source screenshots, opnames en clips.',
+		title: ['Maak de screenshot.', 'Unisic doet de rest.'],
 		lede: "Leg lange pagina's vast, annoteer ze, neem op met geluid, haal de tekst eruit en deel een link.",
 		runsOn: 'Draait op',
 		more: 'en meer',
-		alt: 'De pagina Vastleggen van Unisic: tegels voor Volledig scherm, Gebied, Venster en Scrollen met hun sneltoetsen, de laatste opnames en daarnaast de stappen Na vastleggen.',
 		platform: 'Systeem',
 		windowsOther: 'Installer en ZIP',
 		windowsNote: 'Installeert voor jouw gebruiker, zonder beheerdersrechten, werkt zichzelf bij.',
+		macNote: 'Bèta voor Macs met Apple-chip, vanaf macOS 13.',
 		linuxNote: 'Installeert voor jouw gebruiker, zonder sudo, werkt zichzelf bij.',
 		packages: 'Pakketten per distributie, Nix',
 		facts: ['Geen account', 'Geen telemetrie'],
@@ -68,7 +66,17 @@ export default {
 		failed: 'Klembord geblokkeerd, selecteer de tekst zelf'
 	},
 
+	fresh: {
+		title: 'Helemaal opnieuw geschreven.',
+		lede: 'Unisic 0.9.0 is een nieuwe app, geschreven in Rust. Hij start sneller, slaat sneller op en gebruikt minder geheugen.',
+		measured: ['Van start tot het eerste venster', 'Van opname tot het bestand klaar is', 'Geheugen tijdens het wachten in het systeemvak'],
+		beta: '0.9.0-beta downloaden',
+		changes: 'Bekijk alle wijzigingen',
+		note: 'Medianen van één Linux-pc met een Ryzen 5 5600. Het venster openen vanuit het systeemvak duurt iets langer dan eerst: 0,19 s in plaats van 0,13 s.'
+	},
+
 	capture: {
+		alt: 'De pagina Vastleggen van Unisic: tegels voor Volledig scherm, Gebied, Venster en Scrollen met hun sneltoetsen, de laatste opnames en daarnaast de stappen Na vastleggen.',
 		title: 'Elke manier om het scherm vast te leggen.',
 		lede: 'Voeg een vertraging tot 60 seconden toe, met of zonder muisaanwijzer.',
 		modes: [
@@ -85,15 +93,14 @@ export default {
 
 	edit: {
 		title: 'Annoteer vóór de screenshot, of erna.',
-		lede: 'Teken in de overlay en druk op Enter. Snijd bij en verfijn later in de editor.'
+		lede: 'Teken in de overlay en druk op Enter. Snijd bij en verfijn later in de editor.',
+		alt: 'De editor van Unisic: een webpagina met een gemarkeerde knop, een pijl, een stapnummer en een onleesbaar gemaakt e-mailadres, links het gereedschap, rechts kleur en breedte.'
 	},
 
 	overlay: {
 		hint: 'Sleep het kader, kies een gereedschap, teken en druk op Vastleggen.',
 		keys: 'Pijltjestoetsen verplaatsen het kader, Enter legt vast, Esc zet terug.',
 		tool: 'Gereedschap:',
-		headline: 'Selecteer het. Teken erop. Druk op',
-		headlineMark: 'Enter.',
 		label: 'Demo van de selectie-overlay',
 		toolsLabel: 'Gereedschappen',
 		colorLabel: 'Kleur',
@@ -130,9 +137,44 @@ export default {
 		]
 	},
 
+	clip: {
+		title: 'Hou alleen het beste stuk.',
+		lede: 'Knip een opname op een tijdlijn in clips, zet ze in elke volgorde en geef elke clip een eigen snelheid. Snijd uit voor je telefoon, draai, pas de kleuren aan en laat in- en uitfaden.',
+		// Clip.svelte, only while the version is a beta
+		beta: 'De tijdlijn, de markeringen en de import uit Medal zijn nieuw in 0.9.0, dat nog een bèta is.',
+		alt: 'Het knipvenster van Unisic: het beeld boven een tijdlijn met drie clips, één twee keer zo snel en één op halve snelheid, en twee geluidssporen.',
+		label: 'Probeer het knipvenster',
+		frame: 'Uitsnede',
+		original: 'Zoals opgenomen',
+		turn: 'Draaien',
+		tools: ['Linksom draaien', 'Rechtsom draaien', 'Horizontaal spiegelen', 'Verticaal spiegelen'],
+		colors: 'Kleuren',
+		sliders: ['Helderheid', 'Contrast', 'Verzadiging'],
+		reset: 'Herstellen',
+		moments: [
+			{ name: 'Bewaar wat er net gebeurde', say: 'Geef elke cliplengte een sneltoets en bewaar de laatste 30 seconden of de laatste 5 minuten.' },
+			{ name: 'Markeer de mooie momenten', say: 'Druk tijdens het spelen op een toets of een controllerknop, en Unisic knipt na het stoppen een clip rond elke markering. Counter-Strike 2 en League of Legends kunnen de markeringen zelf zetten.' }
+		],
+		medal: {
+			title: 'Geen watermerk, reclame of Premium.',
+			lede: 'Unisic heeft geen betaald abonnement en houdt er dus niets voor achter. Kom je van Medal? Unisic neemt de sneltoetsen en mappen over, en clips die je naar de map van Unisic kopieert, verschijnen met hun game en datum.',
+			caption: 'Unisic en Medal vergeleken',
+			// Unisic, then Medal
+			rows: [
+				{ feature: 'Prijs', unisic: 'Gratis en open source', medal: 'Gratis met reclame, Premium haalt die weg' },
+				{ feature: 'Watermerk', unisic: 'Alleen je eigen, als je er een toevoegt', medal: 'Op clips die je uit de cloud downloadt, behalve met Premium' },
+				{ feature: 'Uploadkwaliteit', unisic: 'Het bestand zoals je het bewaarde', medal: 'Tot 1080p, meer met Premium' },
+				{ feature: 'Uploads gaan naar', unisic: 'Een host naar keuze of je eigen server', medal: 'Medal Cloud' },
+				{ feature: 'Werkt op', unisic: 'Linux, Windows\u00a011, macOS-bèta', medal: 'Windows\u00a010 en nieuwer, iOS, Android' },
+				{ feature: 'Vindt zelf de momenten', unisic: 'In Counter-Strike\u00a02 en League of Legends', medal: 'In tientallen games' }
+			],
+			footHtml: 'De gegevens over Medal komen van <a href="https://medal.tv/">medal.tv</a>, <a href="https://medal.tv/premium">de Premium-pagina</a> en <a href="https://support.medal.tv/support/solutions/articles/48000959998-author-watermarks-faq">de hulppagina\'s</a>, gelezen op 2026-12-25.'
+		}
+	},
+
 	read: {
 		title: 'Kopieer tekst uit pixels.',
-		lede: 'Selecteer tekst op het scherm en plak die overal. PaddleOCR leest talen in Latijns schrift en Chinees, Tesseract de andere schriften, zxing-cpp decodeert QR-codes en streepjescodes.',
+		lede: 'Selecteer tekst op het scherm en plak die overal. PaddleOCR leest talen in Latijns schrift en Chinees, Tesseract de andere schriften. QR-codes en streepjescodes leest Unisic ook.',
 		region: 'OCR-gebied',
 		lines: '{n} regels',
 		out: 'Herkende tekst gaat direct naar het klembord.',
@@ -150,7 +192,7 @@ export default {
 		sxcu: '.sxcu-import',
 		history: 'Je geschiedenis op deze pagina',
 		emptyHtml:
-			'Nog niets. Druk op Vastleggen in de <a href="#edit">demo hierboven</a>.'
+			'Nog niets. Druk op Vastleggen in de <a href="#demo">demo hierboven</a>.'
 	},
 
 	toast: {
@@ -158,14 +200,13 @@ export default {
 		saved: 'Opgeslagen in geschiedenis'
 	},
 
-	themes: {
-		title: "Zes thema's, acht talen.",
-		lede: 'Systeem volgt je lichte of donkere modus en accentkleur. Kies een thema en deze pagina wisselt mee.',
-		label: 'Paginathema',
-		system: 'Systeem',
-		languages: 'Talen van de interface',
-		languagesText:
-			'Engels, Pools, Spaans, Italiaans, Frans, Russisch, Duits en vereenvoudigd Chinees. Unisic volgt de taal van je bureaublad, tenzij je er een kiest.'
+	community: {
+		title: 'Communitythema’s.',
+		lede: 'Kleuren van mensen die Unisic gebruiken. Klik op een thema om deze pagina erin te zien.',
+		label: "Thema's uit de community",
+		by: 'door {author}',
+		browse: "Alle thema's",
+		share: 'Deel het jouwe'
 	},
 
 	privacy: {
@@ -182,45 +223,59 @@ export default {
 
 	compare: {
 		title: 'Hoe het zich verhoudt.',
-		lede: 'Van deze Linux-tools heeft alleen Unisic alle vier: scrollend vastleggen, opnemen met geluid, OCR en uploads. Elk antwoord is gecontroleerd aan de broncode van de getoonde versie.',
+		lede: 'Van deze Linux-tools heeft alleen Unisic alle vier: scrollend vastleggen, opnemen met geluid, OCR en uploads. Voor opensourcetools is elk antwoord gecontroleerd aan de broncode van de getoonde versie.',
 		vs: 'Vergelijk Unisic met',
 		caption: 'Screenshottools vergeleken, gecontroleerd op 2026-10-26.',
 		say: { y: 'Ja', p: 'Deels', n: 'Nee' },
 		rows: [
 			{
 				feature: 'Tekenen op de selectie-overlay',
-				notes: ['Enter brandt het in de uitsnede', '', '', 'Alleen loep en linialen', 'Annoteert een afbeelding van een andere tool', '']
+				notes: [
+					'Enter brandt het in de uitsnede',
+					'',
+					'',
+					'',
+					'In de editor, na het vastleggen',
+					'In de editor, na het vastleggen'
+				]
 			},
 			{ feature: 'Afbeeldingseditor', notes: ['', 'Kan geen bestaande afbeeldingen openen', '', '', '', ''] },
 			{ feature: 'Scrollend vastleggen', notes: ['', '', '', '', '', ''] },
 			{ feature: 'GIF-opname', notes: ['', '', '', '', '', ''] },
-			{ feature: 'Video-opname', notes: ['MP4 en WebM', '', 'Alleen Wayland', '', '', ''] },
-			{ feature: 'Geluid in opnames', notes: ['Systeem, microfoon en per app', '', 'Sinds Plasma 6.8', '', '', ''] },
-			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Sinds Plasma 6.6', 'Aparte plug-in', '', ''] },
-			{ feature: 'QR-codes lezen', notes: ['zxing-cpp', '', '', '', '', ''] },
+			{ feature: 'Video-opname', notes: ['MP4 en WebM', '', 'Alleen Wayland', '', 'MP4', ''] },
+			{ feature: 'Geluid in opnames', notes: ['Systeem, microfoon en per app', '', 'Sinds Plasma 6.8', '', 'Systeem en microfoon', ''] },
+			{ feature: 'OCR', notes: ['PaddleOCR, Tesseract', '', 'Sinds Plasma 6.6', '', '', ''] },
+			{ feature: 'QR-codes lezen', notes: ['', '', '', '', '', ''] },
 			{
 				feature: 'Eigen uploadbestemmingen',
-				notes: ['.sxcu, HTTP, FTP, SFTP', 'Alleen Imgur, standaard uit', 'Deelmenu van KDE', 'Imgur, FTP, scripts', '', '.sxcu, FTP, SFTP']
+				notes: [
+					'.sxcu, HTTP, FTP, SFTP',
+					'Alleen Imgur, standaard uit',
+					'Deelmenu van KDE',
+					'.sxcu, FTP, SFTP',
+					'Alleen CleanShot Cloud',
+					'Alleen S3-opslag'
+				]
 			},
-			{ feature: 'Geschiedenis met miniaturen', notes: ['Verwijderen gaat naar de prullenbak', 'Alleen Imgur-uploads', '', '', '', ''] },
+			{ feature: 'Geschiedenis met miniaturen', notes: ['Verwijderen gaat naar de prullenbak', 'Alleen Imgur-uploads', '', '', 'Tot een maand bewaard', 'Alleen eigen uploads'] },
 			{
 				feature: 'Wayland',
-				notes: ['Portals, KWin, PipeWire', 'Portal', 'Alleen KWin', 'Portal of oude KWin-interface', 'Vastleggen via grim', '']
+				notes: ['Portals, KWin, PipeWire', 'Portal', 'Alleen KWin', '', '', '']
 			},
-			{ feature: 'X11', notes: ['Volledige ondersteuning', 'Portal of klassiek X11', '', '', 'Niet vermeld', ''] },
+			{ feature: 'X11', notes: ['Volledige ondersteuning', 'Portal of klassiek X11', '', '', '', ''] },
 			{
 				feature: 'Platformen',
 				notes: [
-					'Linux, Windows\u00a011',
+					'Linux, Windows\u00a011, macOS beta',
 					'Linux, Windows, macOS',
 					'Linux, KDE Plasma',
-					'Linux, Windows, macOS',
-					'Linux, BSD',
-					'Windows'
+					'Windows',
+					'macOS',
+					'macOS'
 				]
 			}
 		],
 		footHtml:
-			'Satty annoteert alleen afbeeldingen van andere tools, meestal grim. ksnip op Plasma 6 is niet gecontroleerd. Fout gezien? <a href="https://github.com/unisic/unisic/issues">Open een issue</a>.'
+			'CleanShot X en Shottr zijn gesloten software: hun antwoorden komen van cleanshot.com en shottr.cc, gelezen op 2026-12-25. Fout gezien? <a href="https://github.com/unisic/unisic/issues">Open een issue</a>.'
 	}
 } satisfies Dictionary;

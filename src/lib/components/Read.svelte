@@ -39,11 +39,12 @@
 <Chapter
 	id="read"
 	mode="ocr"
+	ground="deep"
 	title={t.read.title}
 	lede={t.read.lede}
 >
 	<div class="grid wrap">
-		<div class="ocr panel" data-shown={shown} {@attach once}>
+		<div class="ocr panel" data-ui data-shown={shown} {@attach once}>
 			<div class="bar">
 				<span class="label">{t.read.region}</span>
 				<span class="count" aria-hidden="true">{t.read.lines.replace('{n}', String(shown ? LINES.length : 0))}</span>
@@ -58,7 +59,7 @@
 			</div>
 		</div>
 
-		<div class="qr panel" data-shown={shown}>
+		<div class="qr" data-shown={shown}>
 			<div class="code">
 				<svg viewBox="4 4 25 25" shape-rendering="crispEdges" role="img" aria-label={t.read.qr}>
 					<path d={QR} stroke="currentColor" stroke-width="1" fill="none" />
@@ -89,29 +90,24 @@
 		gap: var(--s3);
 		padding: var(--s3) var(--s5);
 	}
-	.bar {
-		border-bottom: 1px solid var(--line);
-	}
 	.out {
-		border-top: 1px solid var(--line);
-		font-size: var(--t-small);
-		color: var(--muted);
+		min-height: 76px;
 	}
 	.count {
-		font: var(--t-label) var(--font-mono);
+		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 		color: var(--mode);
 	}
 	.page {
 		position: relative;
 		overflow: hidden;
-		background: var(--deep);
+		background: var(--bg);
 	}
 	pre {
 		margin: 0;
 		padding: var(--s5);
 		overflow-x: auto;
-		font-size: clamp(0.75rem, 0.65rem + 0.4vw, 0.9375rem);
+		font-size: clamp(0.8125rem, 0.5rem + 0.75vw, 1.25rem);
 		line-height: 2.1;
 	}
 	.ln {
@@ -138,16 +134,16 @@
 
 	.qr {
 		display: grid;
-		align-content: start;
+		align-content: center;
 		justify-items: start;
 		gap: var(--s3);
-		padding: var(--s5);
+		padding: 10px;
 	}
 	.code {
 		position: relative;
-		width: min(100%, 240px);
+		width: min(100%, 420px);
 		padding: 18px;
-		border-radius: var(--r2);
+		outline: 3px solid var(--mode);
 		background: #fff;
 		color: #000;
 	}
@@ -158,14 +154,14 @@
 	}
 	.c {
 		position: absolute;
-		width: 18px;
-		height: 18px;
-		border: 0 solid var(--mode);
+		width: 14px;
+		height: 14px;
+		background: var(--mode);
 	}
-	.tl { left: -8px; top: -8px; border-width: 2px 0 0 2px; }
-	.tr { right: -8px; top: -8px; border-width: 2px 2px 0 0; }
-	.bl { left: -8px; bottom: -8px; border-width: 0 0 2px 2px; }
-	.br { right: -8px; bottom: -8px; border-width: 0 2px 2px 0; }
+	.tl { left: -8px; top: -8px; }
+	.tr { right: -8px; top: -8px; }
+	.bl { left: -8px; bottom: -8px; }
+	.br { right: -8px; bottom: -8px; }
 	.qr .label {
 		margin-top: var(--s3);
 	}
@@ -173,15 +169,17 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
-		font-family: var(--font-mono);
-		color: var(--accent);
+		font-size: var(--t-h3);
+		font-weight: 650;
+		color: var(--text);
 		overflow-wrap: anywhere;
 	}
 
 	@media (min-width: 960px) {
 		.grid {
-			grid-template-columns: 1.6fr 1fr;
-			align-items: start;
+			grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+			gap: clamp(2rem, 4vw, 4rem);
+			align-items: stretch;
 		}
 	}
 

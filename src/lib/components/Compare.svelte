@@ -10,26 +10,27 @@
 		{ name: 'Unisic', version: `v${VERSION}`, href: `https://github.com/unisic/unisic/tree/v${VERSION}` },
 		{ name: 'Flameshot', version: 'v14.0.0', href: 'https://github.com/flameshot-org/flameshot/tree/v14.0.0' },
 		{ name: 'Spectacle', version: '6.8.1', href: 'https://invent.kde.org/plasma/spectacle/-/tree/v6.8.1' },
-		{ name: 'ksnip', version: 'v1.10.1', href: 'https://github.com/ksnip/ksnip/tree/v1.10.1' },
-		{ name: 'Satty', version: 'v0.22.0', href: 'https://github.com/Satty-org/Satty/tree/v0.22.0' },
-		{ name: 'ShareX', version: 'v21.0.0', href: 'https://github.com/ShareX/ShareX/tree/v21.0.0' }
+		{ name: 'ShareX', version: 'v21.0.0', href: 'https://github.com/ShareX/ShareX/tree/v21.0.0' },
+		{ name: 'CleanShot X', version: '5.0.5', href: 'https://cleanshot.com/changelog' },
+		{ name: 'Shottr', version: 'v1.10', href: 'https://shottr.cc/newversion.html' }
 	];
 
-	// Each value was read from the tool's source, README or release notes for the tag linked in the header.
+	// Each value was read from the tool's source, README or release notes for the tag linked in the header; for the
+	// closed-source CleanShot X and Shottr, from cleanshot.com and shottr.cc.
 	// One row per t.compare.rows entry, one mark per tool; null shows the note alone, as plain text.
 	const MARKS: (Mark | null)[][] = [
-		['y', 'y', 'y', 'n', 'p', 'y'],
+		['y', 'y', 'y', 'y', 'n', 'n'],
 		['y', 'n', 'y', 'y', 'y', 'y'],
-		['y', 'n', 'n', 'n', 'n', 'y'],
-		['y', 'n', 'y', 'n', 'n', 'y'],
-		['y', 'n', 'y', 'n', 'n', 'y'],
-		['y', 'n', 'y', 'n', 'n', 'y'],
-		['y', 'n', 'y', 'p', 'n', 'y'],
-		['y', 'n', 'y', 'n', 'n', 'y'],
-		['y', 'n', 'p', 'p', 'n', 'y'],
-		['y', 'p', 'n', 'n', 'n', 'y'],
-		['y', 'y', 'p', 'p', 'p', 'n'],
-		['y', 'y', 'y', 'y', null, 'n'],
+		['y', 'n', 'n', 'y', 'y', 'y'],
+		['y', 'n', 'y', 'y', 'y', 'n'],
+		['y', 'n', 'y', 'y', 'y', 'n'],
+		['y', 'n', 'y', 'y', 'y', 'n'],
+		['y', 'n', 'y', 'y', 'y', 'y'],
+		['y', 'n', 'y', 'y', 'y', 'y'],
+		['y', 'n', 'p', 'y', 'p', 'p'],
+		['y', 'p', 'n', 'y', 'y', 'p'],
+		['y', 'y', 'p', 'n', 'n', 'n'],
+		['y', 'y', 'y', 'n', 'n', 'n'],
 		[null, null, null, null, null, null]
 	];
 
@@ -44,7 +45,6 @@
 
 <Chapter
 	id="compare"
-	band
 	title={t.compare.title}
 	lede={t.compare.lede}
 >
@@ -107,9 +107,7 @@
 <style>
 	.scroller {
 		overflow-x: auto;
-		border-radius: var(--r3);
 		background: var(--bg);
-		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.scroller:focus-visible {
 		outline: 2px solid var(--mode);
@@ -123,14 +121,9 @@
 		font-size: var(--t-small);
 	}
 	caption {
-		padding: var(--s4) var(--s5);
+		padding: 0 0 var(--s5);
 		text-align: left;
-		font-size: var(--t-label);
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--muted);
-		border-bottom: 1px solid var(--line);
+
 	}
 	.date {
 		white-space: nowrap;
@@ -157,7 +150,8 @@
 		text-decoration: none;
 	}
 	thead a span {
-		font: 12px var(--font-mono);
+		font-size: 0.8125rem;
+		font-weight: 500;
 		color: var(--muted);
 	}
 	thead a:focus-visible {
@@ -221,7 +215,6 @@
 		max-width: 72ch;
 		margin-top: var(--s4);
 		font-size: var(--t-small);
-		color: var(--muted);
 	}
 	.foot :global(a) {
 		color: var(--accent);
@@ -285,6 +278,13 @@
 		}
 		thead .us {
 			background: color-mix(in oklab, var(--text) 4%, var(--bg));
+		}
+	}
+	/* The longest words (de, nl, ru) need the side padding on the narrowest phones. */
+	@media (max-width: 389px) {
+		th,
+		td {
+			padding-inline: 3px;
 		}
 	}
 	@media (min-width: 760px) {

@@ -15,11 +15,10 @@
 <Topbar />
 <main id="main" tabindex="-1" class="wrap">
 	<div class="copy">
-		<p class="label">{missing ? 'Page not found' : `Error ${status}`}</p>
-		<h1>{missing ? 'Nothing here to capture.' : 'This page failed to load.'}</h1>
+		<h1>{missing ? 'Page not found.' : 'This page failed to load.'}</h1>
 		<p class="lede">
 			{missing
-				? 'The page you were after has moved, been renamed, or never existed.'
+				? 'Nothing here to capture: this page has moved, been renamed, or never existed.'
 				: 'Something broke on the way. Reload it, or start again from the home page.'}
 		</p>
 		<div class="go">
@@ -39,7 +38,7 @@
 			<span class="size">{status} × {status}</span>
 			{#each ['nw', 'ne', 'se', 'sw'] as corner (corner)}<i class={corner}></i>{/each}
 			<b>{status}</b>
-			<img class="uni" src="/img/uni.webp" alt="" width="376" height="568" />
+			<img class="uni" src="/img/uni.webp?v=2" alt="" width="376" height="568" />
 		</div>
 	</figure>
 </main>
@@ -58,9 +57,6 @@
 		justify-items: start;
 		gap: var(--s4);
 	}
-	.label {
-		color: var(--accent);
-	}
 	h1 {
 		max-width: 14ch;
 		font-size: var(--t-title);
@@ -69,7 +65,6 @@
 		max-width: 40ch;
 		font-size: var(--t-lede);
 		line-height: 1.45;
-		color: var(--muted);
 		text-wrap: pretty;
 	}
 	.go {

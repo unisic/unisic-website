@@ -5,7 +5,7 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	// Keeps the System pick in step when the desktop flips between light and dark.
+	// Keeps the colors in step when the desktop flips between light and dark.
 	$effect(() => {
 		document.documentElement.dataset.theme = ui.shown;
 	});

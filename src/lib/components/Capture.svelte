@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Chapter from './Chapter.svelte';
+	import Frame from './Frame.svelte';
+	import { shot } from '#lib/release.js';
 	import { ui, inview } from '#lib/ui.svelte.js';
 	import type { Dictionary } from '#lib/i18n/en.js';
 
@@ -27,19 +29,25 @@
 	lede={t.capture.lede}
 >
 	<div class="grid wrap">
+		<div class="top">
 		<ul class="modes">
 			{#each t.capture.modes as m, i (KEYS[i])}
-				<li>
+				<li class="rise">
 					<strong>{m.name}</strong>
-					<span>{m.say}</span>
 					<kbd class="cap">{KEYS[i]}</kbd>
+					<span>{m.say}</span>
 				</li>
 			{/each}
 		</ul>
+		<Frame src={shot('capture')} width={1400} height={925} alt={t.capture.alt} />
+		</div>
 
 		<div class="scroll panel" data-run={run && !ui.paused} {@attach inview((v) => (run = v))}>
-			<p class="label">{t.capture.scroll}</p>
-			<div class="stage" aria-hidden="true">
+			<div class="rise">
+				<h3>{t.capture.scroll}</h3>
+				<p class="caption">{@html t.capture.captionHtml}</p>
+			</div>
+			<div class="stage" data-ui aria-hidden="true">
 				<div class="viewport">
 					{@render doc()}
 					<div class="banner">
@@ -47,55 +55,52 @@
 						<span class="finish">{t.capture.finish}</span>
 					</div>
 				</div>
-				<div class="arrow"></div>
+				<svg class="icon arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
 				<div class="result">{@render doc()}</div>
 			</div>
-			<p class="caption">{@html t.capture.captionHtml}</p>
 		</div>
-
 	</div>
 </Chapter>
 
 <style>
 	.grid {
 		display: grid;
-		gap: var(--s7) var(--s6);
+		gap: clamp(3rem, 6vw, 6rem);
+	}
+	.top {
+		display: grid;
+		gap: clamp(2.5rem, 5vw, 5rem);
 	}
 	.modes {
 		display: grid;
-		align-content: start;
+		align-content: center;
+		gap: clamp(1.5rem, 3vw, 3rem);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.modes li {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: var(--s1) var(--s4);
-		padding-block: var(--s4);
-		border-bottom: 1px solid var(--line);
-	}
-	.modes li:first-child {
-		padding-top: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--s2) var(--s4);
 	}
 	.modes strong {
-		font-size: var(--t-h3);
-	}
-	.modes span {
-		grid-column: 1;
-		color: var(--muted);
-		text-wrap: pretty;
+		font: 800 clamp(2rem, 1.2rem + 2.4vw, 3.75rem) / 1 var(--font-display);
+		letter-spacing: -0.035em;
 	}
 	.modes kbd {
-		grid-column: 2;
-		grid-row: 1 / span 2;
-		align-self: center;
+		margin-left: auto;
+	}
+	.modes span {
+		flex: 0 0 100%;
+		font-size: var(--t-lede);
 	}
 	.scroll {
 		display: grid;
-		align-content: start;
-		gap: var(--s4);
-		padding: var(--s5);
+		align-items: center;
+		gap: var(--s6) var(--s8);
+		padding: clamp(1.25rem, 3.4vw, 3.5rem);
 	}
 	.stage {
 		display: grid;
@@ -106,15 +111,13 @@
 	.viewport,
 	.result {
 		position: relative;
-		height: 260px;
+		height: clamp(260px, 30vw, 440px);
 		overflow: hidden;
 		border-radius: var(--r2);
 		background: var(--bg);
-		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.viewport {
-		outline: 1.5px solid var(--mode);
-		outline-offset: 4px;
+		outline: 3px solid var(--mode);
 	}
 	.doc {
 		display: grid;
@@ -153,9 +156,9 @@
 		gap: var(--s2);
 		padding: 6px 6px 6px 12px;
 		border-radius: var(--r2);
-		background: color-mix(in oklab, var(--surface) 92%, transparent);
-		box-shadow: 0 0 0 1px var(--line);
-		font: 12px/1.3 var(--font-mono);
+		background: var(--surface-hi);
+		font-size: 0.875rem;
+		line-height: 1.3;
 	}
 	.banner span:first-child {
 		min-width: 0;
@@ -169,14 +172,12 @@
 		color: var(--mode-ink);
 	}
 	.arrow {
-		width: 22px;
-		height: 2px;
-		background: var(--muted);
-		mask: linear-gradient(90deg, #000 60%, transparent 60%) 0 0 / 6px 2px;
+		width: 28px;
+		height: 28px;
 	}
 	.caption {
-		font-size: var(--t-small);
-		color: var(--muted);
+		max-width: 40ch;
+		margin-top: var(--s4);
 	}
 	.caption :global(code) {
 		font-size: 0.92em;
@@ -184,9 +185,11 @@
 	}
 
 	@media (min-width: 960px) {
-		.grid {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			align-items: start;
+		.top {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+		}
+		.scroll {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 		}
 	}
 

@@ -94,18 +94,17 @@
 	--s10: 144px;
 
 	--r1: 6px;
-	--r2: 10px;
-	--r3: 16px;
-	--r4: 26px;
+	--r2: 0px;
+	--r3: 0px;
+	--r4: 0px;
 
-	--t-label: 0.75rem;
-	--t-small: 0.875rem;
+	--t-label: 0.9375rem;
+	--t-small: 0.9375rem;
 	--t-body: 1.0625rem;
 	--t-lede: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
 	--t-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-	--t-title: clamp(2.25rem, 1.5rem + 3vw, 4rem);
-	--t-h2: clamp(2.5rem, 1.5rem + 3.4vw, 4.75rem);
-	--t-hero: clamp(3.25rem, 1.4rem + 8.4vw, 10rem);
+	--t-title: clamp(2.5rem, 1.25rem + 5vw, 6rem);
+	--t-h2: clamp(2.25rem, 1rem + 4.8vw, 6rem);
 
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -118,7 +117,10 @@
 	--z-bar: 10;
 	--z-toast: 12;
 
-	--wrap: min(100% - 2 * var(--s4), 1240px);
+	/* One pair of outer margins for every section; past 1600px of content they grow instead. */
+	--gutter: max(clamp(1rem, 2.4vw, 2.25rem), (100% - 1600px) / 2);
+	--wrap: calc(100% - 2 * var(--gutter));
+	--gap: clamp(4.5rem, 8.5vw, 8.5rem);
 	color-scheme: dark;
 }
 
@@ -138,65 +140,6 @@
 	--mute-mix: 89%;
 	--scrim: rgb(76 79 105 / 0.42);
 	color-scheme: light;
-}
-:root[data-theme='mocha'] {
-	--primary: #1e1e2e;
-	--secondary: #181825;
-	--tertiary: #45475a;
-	--accent: #cba6f7;
-	--bg: #1e1e2e;
-	--deep: #11111b;
-	--surface: #313244;
-	--surface-hi: #45475a;
-	--text: #cdd6f4;
-	--on-accent: #1e1e2e;
-	--danger: #f38ba8;
-	--success: #a6e3a1;
-	--mute-mix: 72%;
-}
-:root[data-theme='dracula'] {
-	--primary: #282a36;
-	--secondary: #343746;
-	--tertiary: #44475a;
-	--accent: #bd93f9;
-	--bg: #282a36;
-	--deep: #1e202a;
-	--surface: #343746;
-	--surface-hi: #44475a;
-	--text: #f8f8f2;
-	--on-accent: #282a36;
-	--danger: #ff5555;
-	--success: #50fa7b;
-}
-:root[data-theme='gruvbox'] {
-	--primary: #282828;
-	--secondary: #3c3836;
-	--tertiary: #504945;
-	--accent: #fabd2f;
-	--bg: #282828;
-	--deep: #1d2021;
-	--surface: #3c3836;
-	--surface-hi: #504945;
-	--text: #ebdbb2;
-	--on-accent: #282828;
-	--danger: #fb4934;
-	--success: #b8bb26;
-	--mute-mix: 72%;
-}
-:root[data-theme='nord'] {
-	--primary: #2e3440;
-	--secondary: #3b4252;
-	--tertiary: #434c5e;
-	--accent: #88c0d0;
-	--bg: #2e3440;
-	--deep: #272c36;
-	--surface: #3b4252;
-	--surface-hi: #434c5e;
-	--text: #eceff4;
-	--on-accent: #2e3440;
-	--danger: #bf616a;
-	--success: #a3be8c;
-	--mute-mix: 70%;
 }
 
 [data-mode] {
@@ -310,9 +253,6 @@ main:focus {
 .label {
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--muted);
 }
 
 .sr-only {
@@ -333,9 +273,9 @@ main:focus {
 	justify-content: center;
 	gap: var(--s2);
 	min-height: 44px;
-	padding: 0 var(--s4);
+	padding: 0 1.25rem;
 	border: 0;
-	border-radius: var(--r2);
+	border-radius: 99px;
 	background: var(--surface-hi);
 	color: var(--text);
 	font: inherit;
@@ -343,9 +283,6 @@ main:focus {
 	font-size: var(--t-small);
 	text-decoration: none;
 	cursor: pointer;
-	box-shadow:
-		inset 0 0 0 1px var(--line),
-		0 1px 2px rgb(0 0 0 / 0.18);
 	transition:
 		transform 160ms var(--ease-out),
 		background-color 160ms ease,
@@ -357,7 +294,6 @@ main:focus {
 .btn.primary {
 	background: var(--accent);
 	color: var(--on-accent);
-	box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
 }
 @media (hover: hover) and (pointer: fine) {
 	.btn:hover {
@@ -387,10 +323,44 @@ main:focus {
 
 .panel {
 	background: var(--surface);
-	border-radius: var(--r3);
-	box-shadow:
-		inset 0 0 0 1px var(--line),
-		0 24px 48px -28px rgb(0 0 0 / 0.55);
+}
+
+/* A whole section in the accent. --muted fails contrast here, so everything takes the one ink. */
+.field {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+.field .btn {
+	background: var(--on-accent);
+	color: var(--accent);
+}
+.field .btn.plain {
+	background: color-mix(in oklab, var(--on-accent) 14%, var(--accent));
+	color: var(--on-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+	.field .btn:hover {
+		background: color-mix(in oklab, var(--on-accent) 86%, var(--accent));
+	}
+	.field .btn.plain:hover {
+		background: color-mix(in oklab, var(--on-accent) 22%, var(--accent));
+	}
+}
+
+/* Parts of a section rise as they scroll in; they are never hidden. Browsers without scroll timelines just show them. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.rise {
+			animation: rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry min(70%, 260px);
+		}
+	}
+}
+@keyframes rise {
+	from {
+		transform: translateY(40px);
+	}
 }
 
 kbd.cap {
@@ -401,9 +371,6 @@ kbd.cap {
 	padding: 0 0.45em;
 	border-radius: var(--r1);
 	background: var(--surface-hi);
-	box-shadow:
-		inset 0 -2px 0 rgb(0 0 0 / 0.28),
-		inset 0 0 0 1px var(--line);
 	font-size: 0.8125rem;
 	line-height: 1;
 	color: var(--text);

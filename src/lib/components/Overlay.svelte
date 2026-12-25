@@ -51,7 +51,6 @@
 		{ id: 'erase', key: 'E', d: 'M4 15l9-9 6 6-7 7H8zM14 20h6' }
 	];
 	const COLORS = ['#FF4757', '#FFD84D', '#2ED573', '#1E90FF', '#C8ACD6', '#FFFFFF'];
-	const TASKBAR = 40;
 	const MAX_SHAPES = 60;
 	const MAX_POINTS = 2000;
 	const MAX_HISTORY = 40;
@@ -63,8 +62,8 @@
 	let stage: HTMLDivElement;
 	let overlay = $state<HTMLDivElement>();
 	let shot: HTMLDivElement;
-	let desk: HTMLDivElement;
-	let headline: HTMLParagraphElement;
+	let wave: HTMLImageElement;
+	let subject: HTMLSpanElement;
 	let mark: HTMLSpanElement;
 	let vline = $state<HTMLDivElement>();
 	let hline = $state<HTMLDivElement>();
@@ -81,7 +80,6 @@
 	let draft = $state.raw<Shape | null>(null);
 	let flash = $state(0);
 	let hovering = $state(false);
-	let now = $state<Date | null>(null);
 	let drag: Drag | null = null;
 	let origin = { left: 0, top: 0 };
 	let touched = false;
@@ -111,24 +109,15 @@
 		return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
 	}
 
-	// The capture as the eraser sees it: every surface on the desk, without its text and icons.
-	// The app samples the real pixels and outvotes the text with medians. A page can't read its
-	// own pixels, so the surfaces are painted into a canvas instead and the text stays out.
-	function surfaces(): ImageData | null {
+	/** The picture under the overlay as pixels, for the smart eraser. */
+	function pixels(): ImageData | null {
 		const c = document.createElement('canvas');
 		c.width = Math.max(1, Math.round(W));
 		c.height = Math.max(1, Math.round(H));
 		const g = c.getContext('2d', { willReadFrequently: true });
 		if (!g) return null;
-		for (const el of [desk, ...desk.querySelectorAll('*')]) {
-			const css = getComputedStyle(el);
-			const r = relative(el);
-			if (css.backgroundColor === 'rgba(0, 0, 0, 0)' || !r.w || !r.h) continue;
-			g.fillStyle = css.backgroundColor;
-			g.beginPath();
-			g.roundRect(r.x, r.y, r.w, r.h, Math.min(parseFloat(css.borderTopLeftRadius) || 0, r.w / 2, r.h / 2));
-			g.fill();
-		}
+		const r = relative(wave);
+		g.drawImage(wave, r.x, r.y, r.w, r.h);
 		return g.getImageData(0, 0, c.width, c.height);
 	}
 
@@ -231,22 +220,18 @@
 		return canvas.toDataURL();
 	}
 
-	function home(): Rect {
-		const r = relative(headline);
-		const pad = 32;
-		return fit({ x: r.x - pad, y: r.y - pad, w: r.w + pad * 2, h: r.h + pad * 2 });
-	}
+	const home = () => fit(relative(subject));
 
 	function demo(draw: boolean): Shape[] {
 		const m = relative(mark);
-		const tipX = m.x + m.w + 10;
-		const tipY = m.y + m.h * 0.7;
-		// The step marker sits under the highlight, inside the frame's padding, so it covers no letters.
-		const stepY = m.y + m.h * 0.92 + 16;
+		const tipX = m.x + m.w * 0.6;
+		const tipY = m.y - 8;
+		const tailX = tipX + W * 0.03;
+		const tailY = Math.max(24, tipY - H * 0.2);
 		return [
-			{ id: ++uid, kind: 'highlight', color: '#FFD84D', x1: m.x - 6, y1: m.y + m.h * 0.2, x2: m.x + m.w + 4, y2: m.y + m.h * 0.92, draw },
-			{ id: ++uid, kind: 'arrow', color: '#FF4757', x1: clamp(tipX + 120, 0, W - 12), y1: clamp(tipY + 84, 0, H - 72), x2: tipX, y2: tipY, draw },
-			{ id: ++uid, kind: 'step', color: '#FF4757', x1: m.x + 14, y1: stepY, x2: m.x + 14, y2: stepY, n: 1, draw }
+			{ id: ++uid, kind: 'highlight', color: '#FFD84D', x1: m.x, y1: m.y, x2: m.x + m.w, y2: m.y + m.h, draw },
+			{ id: ++uid, kind: 'arrow', color: '#FF4757', x1: tailX, y1: tailY, x2: tipX, y2: tipY, draw },
+			{ id: ++uid, kind: 'step', color: '#FF4757', x1: tailX, y1: tailY, x2: tailX, y2: tailY, n: 1, draw }
 		];
 	}
 
@@ -281,7 +266,6 @@
 	function down(e: PointerEvent) {
 		if (drag || e.button !== 0 || !overlay) return;
 		const target = e.target as HTMLElement;
-		if (target.closest('.tools')) return;
 		e.preventDefault();
 		overlay.focus({ preventScroll: true });
 		const r = stage.getBoundingClientRect();
@@ -299,7 +283,7 @@
 			commit([...shapes, { id: ++uid, kind: 'step', color, x1: p.x, y1: p.y, x2: p.x, y2: p.y, n }]);
 			return;
 		} else {
-			if (tool === 'erase') clean = surfaces();
+			if (tool === 'erase') clean = pixels();
 			drag = { type: 'draw' };
 			draft = { id: ++uid, kind: tool, color, x1: p.x, y1: p.y, x2: p.x, y2: p.y, d: `M${p.x} ${p.y}`, n: 1 };
 		}
@@ -394,9 +378,9 @@
 		const r = stage.getBoundingClientRect();
 		const x = Math.round(cx - r.left);
 		const y = Math.round(cy - r.top);
-		// The label flips to the other side of the cursor near the right edge and above the taskbar.
+		// The label flips to the other side of the cursor near the right edge and the bottom one.
 		const lx = x + 14 + coord.offsetWidth > r.width ? x - 14 - coord.offsetWidth : x + 14;
-		const ly = y + 14 + coord.offsetHeight > r.height - TASKBAR ? y - 14 - coord.offsetHeight : y + 14;
+		const ly = y + 14 + coord.offsetHeight > r.height ? y - 14 - coord.offsetHeight : y + 14;
 		vline.style.transform = `translateX(${x}px)`;
 		hline.style.transform = `translateY(${y}px)`;
 		coord.style.transform = `translate(${lx}px, ${ly}px)`;
@@ -412,6 +396,22 @@
 		);
 	}
 
+	// A patch is baked from the pixels around it, so a resized picture bakes every one again.
+	function rebake() {
+		if (![...past, shapes].some((list) => list.some((s) => s.kind === 'erase'))) return;
+		const img = pixels();
+		if (!img) return;
+		const fills = new Map<number, string>();
+		const again = (list: Shape[]) =>
+			list.map((s) => {
+				if (s.kind !== 'erase') return s;
+				if (!fills.has(s.id)) fills.set(s.id, patch(img, box(s), false));
+				return { ...s, fill: fills.get(s.id) };
+			});
+		shapes = again(shapes);
+		past = past.map(again);
+	}
+
 	onMount(() => {
 		let frame = 0;
 		let gone = false;
@@ -421,7 +421,10 @@
 			W = stage.clientWidth;
 			H = stage.clientHeight;
 			if (!ready) return;
-			if (touched) sel = fit(sel);
+			if (touched) {
+				sel = fit(sel);
+				rebake();
+			}
 			else {
 				sel = home();
 				shapes = demo(false);
@@ -429,26 +432,7 @@
 			}
 		});
 
-		// A patch is baked from the colours around it, so a theme switch bakes every one again.
-		const themes = new MutationObserver(() => {
-			const img = surfaces();
-			if (!img) return;
-			const fills = new Map<number, string>();
-			const again = (list: Shape[]) =>
-				list.map((s) => {
-					if (s.kind !== 'erase') return s;
-					if (!fills.has(s.id)) fills.set(s.id, patch(img, box(s), false));
-					return { ...s, fill: fills.get(s.id) };
-				});
-			shapes = again(shapes);
-			past = past.map(again);
-		});
-		themes.observe(document.documentElement, { attributeFilter: ['data-theme'] });
-
-		now = new Date();
-		const clock = setInterval(() => (now = new Date()), 10_000);
-
-		document.fonts.ready.then(() => {
+		wave.decode().catch(() => {}).then(() => {
 			if (gone) return;
 			W = stage.clientWidth;
 			H = stage.clientHeight;
@@ -480,40 +464,31 @@
 		return () => {
 			gone = true;
 			ro.disconnect();
-			themes.disconnect();
-			clearInterval(clock);
 			cancelAnimationFrame(frame);
 			cancelAnimationFrame(crossFrame);
 			timers.forEach(clearTimeout);
 		};
 	});
 
-	const time = $derived(now?.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) ?? '');
 	const shown = $derived(draft ? [...shapes, draft] : shapes);
 </script>
 
-<p id="overlay-hint" class="hint">
-	{words.hint}
-	<span class="keys">{words.keys}</span>
-	<span class="now">{words.tool} <strong>{words.tools[tool]}</strong></span>
-</p>
-
-<div class="stage" bind:this={stage}>
+<div id="demo" class="stage" data-ui bind:this={stage}>
 	<div class="shot" bind:this={shot}>
-		<div class="desk" bind:this={desk}>
-			<p class="headline" bind:this={headline}>{words.headline} <span class="mark" bind:this={mark}>{words.headlineMark}</span></p>
-
-			<div class="taskbar" aria-hidden="true">
-				<span class="app">
-					<svg viewBox="0 0 24 24" class="logo"><rect x="2" y="2" width="20" height="20" rx="6" /><circle cx="12" cy="12" r="5.5" /></svg>
-					Unisic
-				</span>
-				<span class="tray">
-					<svg class="icon" viewBox="0 0 24 24"><path d="M4 10h3l5-4v12l-5-4H4zM16 9a4 4 0 0 1 0 6" /></svg>
-					<svg class="icon" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01" /></svg>
-					<span class="time">{time}</span>
-				</span>
-			</div>
+		<!-- "Under the Wave off Kanagawa", Hokusai, public domain. The two spans place the demo on it. -->
+		<div class="picture">
+			<img
+				src="/img/great-wave.webp"
+				srcset="/img/great-wave-small.webp 1200w, /img/great-wave.webp 2200w"
+				sizes="max(100vw, 740px)"
+				width="2200"
+				height="1478"
+				alt=""
+				draggable="false"
+				bind:this={wave}
+			/>
+			<span class="subject" bind:this={subject}></span>
+			<span class="fuji" bind:this={mark}></span>
 		</div>
 
 		<div class="blurs">
@@ -605,121 +580,83 @@
 					{#if flash}<span class="flash"></span>{/if}
 				{/key}
 			</div>
-
-			<div class="tools">
-				<div class="group" role="group" aria-label={words.toolsLabel}>
-					{#each TOOLS as t (t.id)}
-						<button type="button" class="tool" aria-pressed={tool === t.id} title="{words.tools[t.id]} ({t.key})" onclick={() => (tool = t.id)}>
-							<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} /></svg>
-							<span class="sr-only">{words.tools[t.id]}</span>
-						</button>
-					{/each}
-				</div>
-				<div class="group" role="group" aria-label={words.colorLabel}>
-					{#each COLORS as c, i (c)}
-						<button type="button" class="swatch" aria-pressed={color === c} aria-label={words.colors[i]} style:--c={c} onclick={() => (color = c)}></button>
-					{/each}
-				</div>
-				<div class="group">
-					<button type="button" class="tool" title={words.undoTitle} disabled={!past.length} onclick={undo}>
-						<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg>
-						<span class="sr-only">{words.undo}</span>
-					</button>
-					<button type="button" class="shoot" onclick={capture}>
-						{words.capture} <kbd>Enter</kbd>
-					</button>
-				</div>
-			</div>
 		</div>
 	{/if}
+</div>
+
+<div class="dock" data-ui>
+	<p id="overlay-hint" class="hint">
+		{words.hint}
+		<span class="keys">{words.keys}</span>
+		<span class="sr-only" aria-live="polite">{words.tool} {words.tools[tool]}</span>
+	</p>
+	<!-- svelte-ignore a11y_no_static_element_interactions -->
+	<div class="tools" class:off={!ready} onkeydown={key}>
+		<div class="group" role="group" aria-label={words.toolsLabel}>
+			{#each TOOLS as t (t.id)}
+				<button type="button" class="tool" aria-pressed={tool === t.id} title="{words.tools[t.id]} ({t.key})" onclick={() => (tool = t.id)}>
+					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} /></svg>
+					<span class="sr-only">{words.tools[t.id]}</span>
+				</button>
+			{/each}
+		</div>
+		<div class="group" role="group" aria-label={words.colorLabel}>
+			{#each COLORS as c, i (c)}
+				<button type="button" class="swatch" aria-pressed={color === c} aria-label={words.colors[i]} style:--c={c} onclick={() => (color = c)}></button>
+			{/each}
+		</div>
+		<div class="group">
+			<button type="button" class="tool" title={words.undoTitle} disabled={!past.length} onclick={undo}>
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg>
+				<span class="sr-only">{words.undo}</span>
+			</button>
+			<button type="button" class="shoot" onclick={capture}>
+				{words.capture} <kbd>Enter</kbd>
+			</button>
+		</div>
+	</div>
 </div>
 
 <style>
 	.stage {
 		position: relative;
-		height: clamp(460px, 52vw, min(680px, 100svh - 96px));
+		height: clamp(440px, 48vw, min(760px, 100svh - 130px));
 		overflow: hidden;
 		isolation: isolate;
 		contain: layout paint;
-		container-type: inline-size;
-		border-radius: var(--r3);
-		box-shadow:
-			0 0 0 1px var(--line),
-			0 24px 60px -30px rgb(0 0 0 / 0.6);
+		background: #e9dfc9;
 	}
 
-	.shot,
-	.desk {
+	/* The capture keeps its own size container, so its copy in the history lays out the same. */
+	.shot {
 		position: absolute;
 		inset: 0;
+		overflow: hidden;
+		container-type: size;
 	}
-
-	.desk {
-		display: grid;
-		align-content: center;
-		padding: var(--s6) clamp(var(--s4), 6cqi, var(--s9)) var(--s10);
-		background: var(--deep);
-	}
-
-	.headline {
-		justify-self: start;
-		max-width: 12ch;
-		font: 800 clamp(2.25rem, 7cqi, 5.5rem) / 0.98 var(--font-display);
-		letter-spacing: -0.03em;
-		text-wrap: balance;
-	}
-	.mark {
-		color: var(--accent);
-		white-space: nowrap;
-	}
-
-	.taskbar {
+	/* object-fit: cover done by hand: the frame and the notes need the picture's real box. */
+	.picture {
+		--w: max(100cqw, 148.85cqh);
 		position: absolute;
-		inset: auto 0 0;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		height: 40px;
-		padding: 0 var(--s4);
-		background: color-mix(in oklab, var(--deep) 78%, transparent);
-		border-top: 1px solid var(--line);
-		font-size: var(--t-small);
+		left: calc((100cqw - var(--w)) * 0.63);
+		top: calc((100cqh - var(--w) / 1.4885) * 0.5);
+		width: var(--w);
+		aspect-ratio: 2200 / 1478;
 	}
-	.app,
-	.tray {
-		display: flex;
-		align-items: center;
-		gap: var(--s2);
+	.picture img {
+		display: block;
+		width: 100%;
+		height: 100%;
 	}
-	.app {
-		padding: 4px var(--s3) 4px 6px;
-		border-radius: var(--r1);
-		background: color-mix(in oklab, var(--text) 8%, transparent);
+	.subject,
+	.fuji {
+		position: absolute;
 	}
-	.logo {
-		width: 18px;
-		height: 18px;
+	.subject {
+		inset: 28% 26% 25.5% 38%;
 	}
-	.logo rect {
-		fill: var(--tertiary);
-	}
-	.logo circle {
-		fill: none;
-		stroke: var(--accent);
-		stroke-width: 2.5;
-	}
-	.tray {
-		gap: var(--s3);
-		color: var(--muted);
-	}
-	.tray .icon {
-		width: 16px;
-		height: 16px;
-	}
-	.time {
-		min-width: 5ch;
-		color: var(--text);
-		font-variant-numeric: tabular-nums;
+	.fuji {
+		inset: 63.5% 29.5% 26.5% 58.5%;
 	}
 
 	.blurs,
@@ -924,36 +861,28 @@
 		}
 	}
 
-	.tools {
-		position: absolute;
-		left: 50%;
-		bottom: 56px;
-		translate: -50% 0;
+	.dock {
 		display: flex;
-		gap: var(--s1);
-		max-width: calc(100% - 2 * var(--s4));
-		padding: var(--s1);
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		scrollbar-width: none;
-		border-radius: var(--r3);
-		background: color-mix(in oklab, var(--surface) 94%, transparent);
-		box-shadow:
-			0 0 0 1px var(--line),
-			0 16px 40px -12px rgb(0 0 0 / 0.55);
-		cursor: default;
-		touch-action: pan-x;
-		z-index: var(--z-tools);
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--s3) var(--s6);
+		padding: var(--s3) var(--gutter);
+		background: var(--surface);
+	}
+	.tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s2) var(--s5);
+	}
+	.tools.off {
+		visibility: hidden;
 	}
 	.group {
 		display: flex;
 		align-items: center;
 		gap: 2px;
 		flex: none;
-	}
-	.group + .group {
-		padding-left: var(--s1);
-		border-left: 1px solid var(--line);
 	}
 	.tool {
 		display: grid;
@@ -962,9 +891,9 @@
 		height: 40px;
 		padding: 0;
 		border: 0;
-		border-radius: var(--r2);
+		border-radius: 50%;
 		background: transparent;
-		color: var(--muted);
+		color: var(--text);
 		cursor: pointer;
 		transition:
 			transform 160ms var(--ease-out),
@@ -1019,9 +948,9 @@
 		align-items: center;
 		gap: var(--s2);
 		height: 40px;
-		padding: 0 var(--s3);
+		padding: 0 var(--s4);
 		border: 0;
-		border-radius: var(--r2);
+		border-radius: 99px;
 		background: var(--accent);
 		color: var(--on-accent);
 		font: 600 var(--t-small) var(--font-display);
@@ -1050,60 +979,36 @@
 	}
 
 	.hint {
-		max-width: 72ch;
-		margin-bottom: var(--s4);
+		flex: 1 1 30ch;
+		max-width: 60ch;
 		font-size: var(--t-small);
-		color: var(--muted);
 		text-wrap: pretty;
-	}
-	.now {
-		white-space: nowrap;
-	}
-	.now strong {
-		color: var(--text);
 	}
 	@media (pointer: coarse) {
 		.keys {
 			display: none;
 		}
 	}
-	/* Phones: every tool, color and the Capture button stay on screen in three rows, and the stage
-	   grows so the toolbar clears the headline. */
 	@media (max-width: 759px) {
-		.stage {
-			height: 540px;
-		}
-	}
-	@container (max-width: 719px) {
-		.taskbar .app {
-			display: none;
-		}
-		.desk {
-			padding-bottom: 220px;
-		}
-		.tools {
-			flex-wrap: wrap;
-			justify-content: center;
-			width: calc(100% - 2 * var(--s4));
-			overflow: visible;
-		}
-		.group {
-			flex-wrap: wrap;
-			justify-content: center;
-			flex: 0 1 auto;
-		}
-		.group:first-child {
-			flex-basis: 100%;
-		}
-		.group:nth-child(2) {
-			padding-left: 0;
-			border-left: 0;
-		}
-		.shoot {
-			padding: 0 var(--s3);
-		}
 		.shoot kbd {
 			display: none;
+		}
+		.tools,
+		.group {
+			min-width: 0;
+		}
+		.tools {
+			width: 100%;
+		}
+		.group:first-child .tool {
+			flex: 0 1 44px;
+			min-width: 0;
+		}
+		.group:first-child {
+			flex: 1 1 100%;
+			justify-content: space-between;
+			gap: 0;
+			margin-inline: -8px;
 		}
 	}
 </style>

@@ -11,14 +11,16 @@
 
 <Chapter
 	id="share"
-	split
+	ground="accent"
 	title={t.share.title}
 	lede={t.share.lede}
 >
 	<div class="wrap stack">
 		<ol class="flow">
 			{#each t.share.steps as step, i (i)}
-				<li><span class="dot" aria-hidden="true"></span>{step}</li>
+				<li>
+					{step}{#if i < t.share.steps.length - 1}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>{/if}
+				</li>
 			{/each}
 		</ol>
 
@@ -30,7 +32,7 @@
 				</ul>
 			</div>
 
-			<section class="live panel" aria-labelledby="live-title">
+			<section class="live" data-ui aria-labelledby="live-title">
 				<div class="head">
 					<h3 id="live-title">{t.share.history}</h3>
 					<span class="label">{ui.captures.length} / 8</span>
@@ -54,100 +56,52 @@
 <style>
 	.stack {
 		display: grid;
-		gap: var(--s8);
+		gap: clamp(3rem, 6vw, 6rem);
 	}
 	.flow {
-		position: relative;
-		display: grid;
-		gap: var(--s4);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.7em;
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		font: 800 clamp(1.75rem, 1rem + 2.6vw, 3.75rem) / 1.15 var(--font-display);
+		letter-spacing: -0.035em;
 	}
-	.flow li {
-		display: flex;
-		align-items: center;
-		gap: var(--s3);
-		font-weight: 650;
-		font-size: clamp(1rem, 0.8rem + 0.6vw, 1.25rem);
-		line-height: 1.2;
+	.flow svg {
+		width: 0.7em;
+		height: 0.7em;
+		margin-left: 0.5em;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3.5;
 	}
-	.dot {
-		position: relative;
-		z-index: 1;
-		width: 16px;
-		height: 16px;
-		border-radius: 50%;
-		background: var(--mode);
-		box-shadow: 0 0 0 4px var(--bg);
-	}
-	.flow::before {
-		content: '';
-		position: absolute;
-		left: 7px;
-		top: 8px;
-		bottom: 8px;
-		width: 2px;
-		background: var(--mode);
-	}
-	@media (min-width: 600px) {
-		.flow {
-			grid-template-columns: repeat(4, 1fr);
-			gap: var(--s3);
-		}
-		.flow li {
-			display: grid;
-			justify-items: start;
-			padding-top: var(--s2);
-		}
-		.flow::before {
-			left: 8px;
-			right: calc(25% - 8px);
-			top: calc(var(--s2) + 7px);
-			bottom: auto;
-			width: auto;
-			height: 2px;
-		}
-	}
-
 	.cols {
 		display: grid;
 		gap: var(--s7);
 	}
-	.hosts {
-		display: grid;
-		align-content: start;
-		gap: var(--s4);
-	}
 	.hosts ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--s2);
-		margin: 0;
+		columns: 2;
+		margin: var(--s4) 0 0;
 		padding: 0;
 		list-style: none;
+		font-size: var(--t-lede);
+		line-height: 1.7;
 	}
-	.hosts li {
-		padding: var(--s2) var(--s3);
-		border-radius: var(--r2);
-		box-shadow: inset 0 0 0 1px var(--line);
-	}
-
 	.live {
 		display: grid;
 		align-content: start;
 		gap: var(--s4);
-		min-height: 220px;
-		padding: var(--s5);
+		min-height: 320px;
+		padding: clamp(1.25rem, 2.4vw, 2.25rem);
+		background: var(--bg);
+		color: var(--text);
 	}
 	.head {
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--s3);
-	}
-	.head h3 {
-		font-size: 1.25rem;
 	}
 	.head .label {
 		white-space: nowrap;
@@ -163,29 +117,20 @@
 	.thumbs li {
 		display: grid;
 		gap: var(--s1);
-		font: 12px var(--font-mono);
+		font-size: 0.8125rem;
 		font-variant-numeric: tabular-nums;
-		color: var(--muted);
 	}
 	.empty {
 		display: grid;
 		place-items: center;
-		min-height: 140px;
 		padding: var(--s4);
-		border-radius: var(--r2);
-		outline: 1.5px dashed var(--line-strong);
-		outline-offset: -1.5px;
 		text-align: center;
-		color: var(--muted);
-		font-size: var(--t-small);
-	}
-	.empty :global(a) {
-		color: var(--accent);
+		font-size: var(--t-lede);
 	}
 
 	@media (min-width: 900px) {
 		.cols {
-			grid-template-columns: 1fr 1.2fr;
+			grid-template-columns: 1fr 1.6fr;
 		}
 	}
 

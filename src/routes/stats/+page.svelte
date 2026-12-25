@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Embed from '#lib/components/Embed.svelte';
 	import Topbar from '#lib/components/Topbar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import { MAX_BYTES, MAX_FILES, merge, parseStats, review, sample, utc, weeks, years, type Counter, type Days } from '#lib/stats.js';
@@ -97,12 +98,13 @@
 	<meta property="og:description" content={description} />
 </svelte:head>
 
+<Embed title="Unisic screenshot statistics" description={description} url="https://unisic.app/stats/" />
+
 <svelte:window onscroll={() => (tip = null)} />
 
 <Topbar />
 <main id="main" tabindex="-1" class="wrap">
 	<header class="intro">
-		<p class="label">Statistics</p>
 		<h1>Your screenshots, day by day.</h1>
 		<p class="lede">
 			Unisic counts the screenshots you take in a small file named <code>unisic.stats</code>: dates and numbers, no file
@@ -293,6 +295,7 @@
 <style>
 	main {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--s7);
 		padding-top: calc(60px + var(--s7));
 		padding-bottom: var(--s9);
@@ -309,12 +312,12 @@
 		max-width: 60ch;
 		font-size: var(--t-lede);
 		line-height: 1.45;
-		color: var(--muted);
 		text-wrap: pretty;
 	}
 	code {
 		font-family: var(--font-mono);
 		font-size: 0.9em;
+		overflow-wrap: anywhere;
 	}
 
 	.drop {
@@ -324,8 +327,7 @@
 		padding: var(--s6);
 		border-radius: var(--r3);
 		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--line);
-		transition: box-shadow 150ms ease;
+		transition: background-color 150ms ease;
 	}
 	.drop.dragging {
 		box-shadow: inset 0 0 0 2px var(--accent);
@@ -388,7 +390,6 @@
 		padding: var(--s1);
 		border-radius: var(--r2);
 		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.years button {
 		min-height: 36px;
@@ -482,7 +483,6 @@
 		padding: var(--s4) var(--s5) var(--s5);
 		border-radius: var(--r3);
 		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.card strong {
 		font-size: var(--t-h3);
@@ -537,7 +537,6 @@
 		border-radius: var(--r2);
 		background: var(--surface-hi);
 		box-shadow:
-			inset 0 0 0 1px var(--line),
 			0 8px 24px -8px rgb(0 0 0 / 0.5);
 		font-size: var(--t-small);
 		color: var(--muted);

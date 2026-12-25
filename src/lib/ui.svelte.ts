@@ -1,7 +1,6 @@
 import type { Attachment } from 'svelte/attachments';
 import { MediaQuery } from 'svelte/reactivity';
 import { flushSync } from 'svelte';
-import { browser } from '$app/env';
 import { vars, type CommunityTheme } from './community.js';
 
 export type Mode = 'shot' | 'measure' | 'ocr' | 'gif' | 'video';
@@ -10,48 +9,19 @@ export type Mode = 'shot' | 'measure' | 'ocr' | 'gif' | 'video';
 export type Capture = { id: number; node: HTMLElement; x: number; y: number; w: number; h: number; sw: number; sh: number };
 
 const MAX_CAPTURES = 8;
-const THEME_KEY = 'unisic-theme';
-
-export type Theme = { id: string; name: string; bg: string; surface: string; accent: string; text: string };
-
-// Colors from resources/themes/*.json; Unisic itself is compiled in.
-export const THEMES: Theme[] = [
-	{ id: 'unisic', name: 'Unisic', bg: '#100E2C', surface: '#1E1B4A', accent: '#C8ACD6', text: '#F3F0FA' },
-	{ id: 'latte', name: 'Catppuccin Latte', bg: '#EFF1F5', surface: '#FFFFFF', accent: '#8839EF', text: '#4C4F69' },
-	{ id: 'mocha', name: 'Catppuccin Mocha', bg: '#1E1E2E', surface: '#313244', accent: '#CBA6F7', text: '#CDD6F4' },
-	{ id: 'dracula', name: 'Dracula', bg: '#282A36', surface: '#343746', accent: '#BD93F9', text: '#F8F8F2' },
-	{ id: 'gruvbox', name: 'Gruvbox', bg: '#282828', surface: '#3C3836', accent: '#FABD2F', text: '#EBDBB2' },
-	{ id: 'nord', name: 'Nord', bg: '#2E3440', surface: '#3B4252', accent: '#88C0D0', text: '#ECEFF4' }
-];
 
 const light = new MediaQuery('prefers-color-scheme: light');
-
-function stored() {
-	// Private windows and blocked storage throw; the page then follows the system.
-	try {
-		return localStorage.getItem(THEME_KEY) ?? 'system';
-	} catch {
-		return 'system';
-	}
-}
 
 class Ui {
 	captures = $state.raw<Capture[]>([]);
 	paused = $state(false);
-	/** What the visitor picked: a theme id, or 'system' to follow the light or dark scheme. */
-	theme = $state(browser ? stored() : 'system');
-
-	/** A community theme the visitor is trying on. It is not stored: a reload brings the picked theme back. */
+	/** A community theme the visitor is trying on. It is not stored: a reload brings the page's own colors back. */
 	trial = $state.raw<CommunityTheme | null>(null);
 
-	/** The theme a pick puts on the page; app.html resolves the same way before the first paint. */
-	resolve(id: string) {
-		return id === 'system' ? (light.current ? 'latte' : 'unisic') : id;
-	}
-
+	/** The light or the dark colors; app.html picks the same way before the first paint. */
 	get shown() {
 		// The rules for light pages hang on the latte theme, so a light try-on borrows it.
-		return this.trial ? (this.trial.isDark ? 'unisic' : 'latte') : this.resolve(this.theme);
+		return (this.trial ? !this.trial.isDark : light.current) ? 'latte' : 'unisic';
 	}
 
 	tryOn(theme: CommunityTheme | null) {
@@ -60,15 +30,6 @@ class Ui {
 		if (theme) for (const [name, color] of Object.entries(vars(theme))) root.style.setProperty(name, color);
 		this.trial = theme;
 		root.dataset.theme = this.shown;
-	}
-
-	setTheme(id: string) {
-		this.theme = id;
-		this.tryOn(null);
-		try {
-			if (id === 'system') localStorage.removeItem(THEME_KEY);
-			else localStorage.setItem(THEME_KEY, id);
-		} catch {}
 	}
 
 	add(capture: Capture) {

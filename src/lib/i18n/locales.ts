@@ -21,3 +21,6 @@ export const home = (lang: Locale) => (lang === 'en' ? '/' : `/${lang}/`);
 
 /** The changelog exists in English and Polish. */
 export const changelog = (lang: Locale) => (lang === 'pl' ? '/pl/changelog/' : '/changelog/');
+
+/** How wide a headline runs, in letters: Chinese characters take two, Cyrillic a little over one. Sizes headlines to fit two lines. */
+export const letters = (text: string) => [...text].reduce((n, c) => n + (c > '\u2e80' ? 2 : c > '\u0400' && c < '\u0500' ? 1.15 : 1), 0);

@@ -11,12 +11,12 @@
 
 <Chapter
 	id="privacy"
-	split
+	ground="deep"
 	title={t.privacy.title}
 	lede={t.privacy.lede}
 >
 	<div class="grid wrap">
-		<div class="wire panel" data-on={updates}>
+		<div class="wire panel" data-ui data-on={updates}>
 			<div class="ends" aria-hidden="true">
 				<span class="node">Unisic</span>
 				<span class="line"></span>
@@ -68,7 +68,7 @@
 	.wire {
 		display: grid;
 		gap: var(--s5);
-		padding: var(--s5);
+		padding: clamp(1.25rem, 3vw, 3rem);
 	}
 	.ends {
 		display: grid;
@@ -80,12 +80,11 @@
 		padding: 8px 12px;
 		border-radius: var(--r2);
 		background: var(--surface-hi);
-		box-shadow: inset 0 0 0 1px var(--line);
-		font: var(--t-small) var(--font-mono);
+		font-weight: 650;
 	}
 	.line {
 		position: relative;
-		height: 2px;
+		height: 4px;
 		background: var(--line-strong);
 		transition: opacity 200ms ease;
 	}
@@ -98,26 +97,22 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-size: 0.8125rem;
+		font-size: var(--t-body);
 	}
 	.log li {
 		display: grid;
-		grid-template-columns: 7.5em 1fr auto;
+		grid-template-columns: 9em 1fr auto;
 		align-items: baseline;
 		gap: var(--s3);
 		padding: var(--s2) var(--s3);
 		border-radius: var(--r1);
-		background: var(--deep);
+		background: var(--surface-hi);
 	}
 	.log code {
 		min-width: 0;
 	}
 	.when {
-		font-size: var(--t-label);
 		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--muted);
 	}
 	.ok {
 		font-family: var(--font-mono);
@@ -149,6 +144,7 @@
 		color: var(--text);
 		font: inherit;
 		font-weight: 600;
+		text-align: left;
 		cursor: pointer;
 	}
 	.switch .track {
@@ -158,7 +154,6 @@
 		height: 26px;
 		border-radius: 99px;
 		background: var(--surface-hi);
-		box-shadow: inset 0 0 0 1px var(--line-strong);
 		transition: background-color 180ms ease;
 	}
 	.switch .track i {
@@ -173,7 +168,6 @@
 	}
 	.switch[aria-checked='true'] .track {
 		background: var(--mode);
-		box-shadow: none;
 	}
 	.switch[aria-checked='true'] .track i {
 		background: var(--mode-ink);
@@ -183,7 +177,6 @@
 		display: block;
 		font-size: var(--t-label);
 		font-weight: 400;
-		color: var(--muted);
 	}
 	.switch:focus-visible {
 		outline: 2px solid var(--mode);
@@ -198,8 +191,9 @@
 		display: grid;
 		align-content: start;
 		justify-items: start;
-		gap: var(--s4);
-		color: var(--muted);
+		gap: var(--s5);
+		font-size: var(--t-lede);
+		line-height: 1.45;
 	}
 	.side a {
 		color: var(--accent);
@@ -208,8 +202,12 @@
 
 	@media (min-width: 960px) {
 		.grid {
-			grid-template-columns: 1.4fr 1fr;
-			align-items: start;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+			gap: clamp(2.5rem, 5vw, 5rem);
+			align-items: center;
+		}
+		.wire {
+			order: 1;
 		}
 	}
 </style>

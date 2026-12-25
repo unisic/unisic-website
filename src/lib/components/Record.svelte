@@ -34,7 +34,7 @@
 <Chapter
 	id="record"
 	mode="video"
-	split
+	ground="surface"
 	title={t.record.title}
 	lede={t.record.lede}
 >
@@ -42,12 +42,12 @@
 		<div class="media" data-run={visible && !ui.paused} {@attach inview((v) => (visible = v))}>
 			<Frame
 				src={shot('record')}
-				width={1060}
-				height={700}
+				width={1400}
+				height={925}
 				alt={t.record.alt}
 			>
 				{#if !reduced.current}
-					<div class="fx" aria-hidden="true">
+					<div class="fx" data-ui aria-hidden="true">
 						<span class="ripple one"></span>
 						<span class="ripple two"></span>
 						<span class="cursor">
@@ -64,6 +64,7 @@
 		</div>
 
 		<div class="side">
+			<p class="fps" aria-live="polite">{fpsWords[0]}<strong>{fps}</strong>{fpsWords[1]}</p>
 			<fieldset class="formats">
 				<legend class="label">{t.record.format}</legend>
 				{#each FORMATS as f (f.id)}
@@ -73,7 +74,6 @@
 					</label>
 				{/each}
 			</fieldset>
-			<p class="fps" aria-live="polite">{fpsWords[0]}<strong>{fps}</strong>{fpsWords[1]}</p>
 			<div class="drawn">
 				<h3 class="label">{t.record.drawn}</h3>
 				<ul>
@@ -154,8 +154,8 @@
 	}
 	.rec {
 		position: absolute;
-		left: 12px;
-		top: 8px;
+		right: 12px;
+		bottom: 12px;
 		display: flex;
 		align-items: center;
 		gap: 6px;
@@ -163,7 +163,8 @@
 		border-radius: var(--r1);
 		background: rgb(0 0 0 / 0.72);
 		color: #fff;
-		font: 12px/1.4 var(--font-mono);
+		font-size: 0.8125rem;
+		line-height: 1.4;
 		font-variant-numeric: tabular-nums;
 	}
 	.rec i {
@@ -206,9 +207,8 @@
 		min-width: 76px;
 		min-height: 44px;
 		padding: 0 var(--s4);
-		border-radius: var(--r2);
-		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--line);
+		border-radius: 99px;
+		background: var(--surface-hi);
 		font-weight: 650;
 		transition:
 			background-color 160ms ease,
@@ -219,7 +219,6 @@
 	.formats input:checked + span {
 		background: var(--accent);
 		color: var(--on-accent);
-		box-shadow: none;
 	}
 	.formats input:focus-visible + span {
 		outline: 2px solid var(--accent);
@@ -229,38 +228,39 @@
 		transform: scale(0.96);
 	}
 	.fps {
-		color: var(--muted);
+		text-wrap: balance;
+		font-size: var(--t-lede);
 	}
 	.fps strong {
-		font-size: var(--t-h3);
+		margin-inline: 0.08em 0.14em;
+		font: 800 clamp(3.5rem, 5.4vw, 6rem) / 1 var(--font-display);
+		letter-spacing: -0.05em;
 		font-variant-numeric: tabular-nums;
-		color: var(--text);
 	}
 	.drawn {
 		display: grid;
-		gap: var(--s3);
-		padding-top: var(--s5);
-		border-top: 1px solid var(--line);
+		gap: var(--s4);
 	}
 	.drawn ul {
 		display: grid;
-		gap: var(--s3);
+		gap: var(--s4);
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-size: var(--t-small);
-		color: var(--muted);
 	}
 	.drawn li strong {
 		display: block;
-		color: var(--text);
-		font-size: var(--t-body);
+		font-size: var(--t-h3);
 	}
 
 	@media (min-width: 960px) {
 		.grid {
-			grid-template-columns: 1.45fr 1fr;
-			align-items: start;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+			align-items: center;
+			gap: clamp(2.5rem, 5vw, 5rem);
+		}
+		.media {
+			order: 1;
 		}
 	}
 
@@ -286,7 +286,7 @@
 			animation-play-state: running;
 		}
 	}
-	/* In the 1060 × 700 record.webp: the pointer clicks the Region tile, then Start replay, resting in the empty space under Recent. */
+	/* In the 1400 × 925 record.webp: the pointer clicks the Region tile, then Start replay, resting in the empty space under Recent. */
 	@keyframes path {
 		0% {
 			transform: translate(30cqw, 88cqh);

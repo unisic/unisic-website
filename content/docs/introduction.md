@@ -72,7 +72,7 @@ The editor's sticker art is [Twemoji](https://github.com/jdecked/twemoji) by Twi
 
 Unisic is developed with agentic AI assistance. Those agents follow the contributor guide in [`AGENTS.md`](https://github.com/unisic/unisic/blob/main/AGENTS.md). The maintainer reads and reviews every generated change line by line before it lands; nothing merges unread. If something slipped through, please [file an issue](https://github.com/unisic/unisic/issues).
 
-Unisic is built by [@DeBondor](https://github.com/DeBondor) and [@D3anDark](https://github.com/D3anDark), and inspired by [ShareX](https://getsharex.com/) and [Spectacle](https://apps.kde.org/spectacle/).
+Unisic is built by [the Unisic team](https://github.com/orgs/unisic/people), and inspired by [ShareX](https://getsharex.com/) and [Spectacle](https://apps.kde.org/spectacle/).
 
 ## Reporting issues
 

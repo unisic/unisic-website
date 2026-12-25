@@ -115,7 +115,6 @@
 		border: 0;
 		border-radius: var(--r2);
 		background: var(--surface);
-		box-shadow: inset 0 0 0 1px var(--line);
 		color: var(--text);
 		font: inherit;
 		font-weight: 600;
@@ -146,7 +145,6 @@
 		border: 0;
 		border-radius: var(--r2);
 		background: var(--deep);
-		box-shadow: inset 0 0 0 1px var(--line);
 		color: var(--text);
 		font: inherit;
 		font-size: var(--t-small);
