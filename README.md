@@ -29,6 +29,10 @@ Each page is a Markdown file in `content/docs/`, with front matter for its title
 
 Pages live at `/docs/<file name>/`, with the trailing slash the old site used. A new file shows up in the sidebar and the overview on the next build.
 
+## Changelog
+
+`content/changelog.md` is the full changelog, shown at `/changelog/` and `/pl/changelog/`. The newest version goes on top as `## <version>`, with a `### English` and a `### Polski` block that list the same changes in the same order under `**New**`, `**Improved**` and `**Fixed**` (`**Nowe**`, `**Ulepszone**`, `**Naprawione**`). `**Fixed**` takes only bugs the last release had; a fix to something new in this version belongs to that thing's own entry. A line `  #123 @name` indented under an entry adds its note: the issue it came from and who reported or wrote it. Either part can stand alone. The app and the GitHub release show only the short list in `CHANGELOG.md` of the app repository.
+
 ## Layout
 
 - `src/routes/+page.svelte` puts the chapters in order

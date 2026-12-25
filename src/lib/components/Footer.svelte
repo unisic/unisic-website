@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { home } from '#lib/i18n/locales.js';
+	import { changelog, home } from '#lib/i18n/locales.js';
 
 	const words = $derived(page.data.chrome.footer);
 	const root = $derived(home(page.data.lang));
@@ -20,6 +20,7 @@
 			links: [
 				{ href: 'https://github.com/unisic/unisic', text: words.source },
 				{ href: 'https://github.com/unisic/unisic/releases/latest', text: words.releases },
+				{ href: changelog(page.data.lang), text: words.changelog },
 				{ href: 'https://github.com/unisic/unisic/issues', text: words.bug },
 				{ href: '/docs/', text: words.docs },
 				{ href: '/docs/installation/#code-signing-policy', text: words.signing },

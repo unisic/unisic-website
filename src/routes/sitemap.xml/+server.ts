@@ -15,6 +15,7 @@ export const GET: RequestHandler = () => {
 	const urls = [
 		...LOCALES.map((l) => `<url><loc>${SITE_URL}${home(l.code)}</loc>${alternates}</url>`),
 		...['', ...getAllDocs().map((d) => `${d.slug}/`)].map((path) => `<url><loc>${SITE_URL}/docs/${path}</loc></url>`),
+		...['/changelog/', '/pl/changelog/'].map((path) => `<url><loc>${SITE_URL}${path}</loc></url>`),
 		`<url><loc>${SITE_URL}/stats/</loc></url>`,
 		`<url><loc>${SITE_URL}/privacy/</loc></url>`
 	];

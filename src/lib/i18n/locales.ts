@@ -17,3 +17,6 @@ export type Locale = (typeof LOCALES)[number]['code'];
 
 /** English lives at the root, every other language under its own prefix. */
 export const home = (lang: Locale) => (lang === 'en' ? '/' : `/${lang}/`);
+
+/** The changelog exists in English and Polish. */
+export const changelog = (lang: Locale) => (lang === 'pl' ? '/pl/changelog/' : '/changelog/');

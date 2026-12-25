@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { ui } from '#lib/ui.svelte.js';
-	import { LOCALES, home } from '#lib/i18n/locales.js';
+	import { LOCALES, changelog, home } from '#lib/i18n/locales.js';
 
 	const docs = $derived(page.url.pathname.startsWith('/docs'));
+	const news = $derived(page.url.pathname.endsWith('/changelog/'));
 	const words = $derived(page.data.chrome);
 	const root = $derived(home(page.data.lang));
 	// Only the landing page is translated, so only it offers the other languages.
@@ -28,6 +29,7 @@
 			<a href="{root}#themes" onclick={close}>{words.themes}</a>
 			<a href="{root}#compare" onclick={close}>{words.compare}</a>
 			<a href="/docs/" onclick={close} aria-current={docs ? 'page' : undefined}>{words.docs}</a>
+			<a href={changelog(page.data.lang)} onclick={close} aria-current={news ? 'page' : undefined}>{words.changelog}</a>
 		</nav>
 		<div class="end">
 			<button class="pause" type="button" title={words.pause} aria-pressed={ui.paused} onclick={() => (ui.paused = !ui.paused)}>
@@ -253,8 +255,8 @@
 			}
 		}
 	}
-	/* From 760px the nav sits in the bar, so only the phone sheet fades. */
-	@media (prefers-reduced-motion: no-preference) and (max-width: 759px) {
+	/* From 840px the nav sits in the bar, so only the phone sheet fades. */
+	@media (prefers-reduced-motion: no-preference) and (max-width: 839px) {
 		nav:not(:popover-open) {
 			opacity: 0;
 			transform: translateY(-8px);
@@ -271,7 +273,7 @@
 			display: none;
 		}
 	}
-	@media (min-width: 760px) {
+	@media (min-width: 840px) {
 		.inner {
 			gap: var(--s5);
 		}
