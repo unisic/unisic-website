@@ -192,6 +192,7 @@
 		border-radius: var(--r1);
 		color: var(--muted);
 		font-size: var(--t-small);
+		line-height: var(--lh-ui);
 		font-weight: 600;
 		text-decoration: none;
 		transition: color 150ms ease;
@@ -251,6 +252,7 @@
 		background: var(--surface);
 		color: var(--text);
 		font-size: var(--t-small);
+		line-height: var(--lh-ui);
 		font-weight: 600;
 		text-decoration: none;
 		transition: background-color 150ms ease;
@@ -316,7 +318,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
-		gap: var(--s2) var(--s5);
+		gap: var(--s2) var(--s4);
 		padding: var(--s4) var(--pad);
 		background: var(--surface);
 		cursor: pointer;

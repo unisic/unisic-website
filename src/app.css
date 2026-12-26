@@ -106,6 +106,9 @@
 	--t-title: clamp(2.5rem, 1.25rem + 5vw, 6rem);
 	--t-h2: clamp(2.25rem, 1rem + 4.8vw, 6rem);
 
+	/* Whole pixels: a fractional line box puts a label a pixel too high in its button. */
+	--lh-ui: 24px;
+
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	--ease-icon: cubic-bezier(0.2, 0, 0, 1);
@@ -279,6 +282,7 @@ main:focus {
 	background: var(--surface-hi);
 	color: var(--text);
 	font: inherit;
+	line-height: var(--lh-ui);
 	font-weight: 600;
 	font-size: var(--t-small);
 	text-decoration: none;

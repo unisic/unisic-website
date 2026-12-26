@@ -135,6 +135,7 @@
 		background: none;
 		color: var(--muted);
 		font: inherit;
+		line-height: var(--lh-ui);
 		font-weight: 600;
 		cursor: pointer;
 		transition:

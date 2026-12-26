@@ -70,6 +70,7 @@
 		background: var(--surface);
 		color: var(--text);
 		font: inherit;
+		line-height: var(--lh-ui);
 		text-align: left;
 		cursor: pointer;
 		transition:

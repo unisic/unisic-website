@@ -67,7 +67,7 @@
 	}
 	.wire {
 		display: grid;
-		gap: var(--s5);
+		gap: clamp(1.25rem, 2vw, 1.5rem);
 		padding: clamp(1.25rem, 3vw, 3rem);
 	}
 	.ends {
@@ -143,6 +143,7 @@
 		background: transparent;
 		color: var(--text);
 		font: inherit;
+		line-height: var(--lh-ui);
 		font-weight: 600;
 		text-align: left;
 		cursor: pointer;

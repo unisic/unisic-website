@@ -82,7 +82,7 @@
 	}
 	.page {
 		display: grid;
-		gap: var(--s1) var(--s6);
+		gap: var(--s1) var(--s5);
 		padding: var(--s4) var(--s5);
 		background: var(--surface);
 		color: var(--text);

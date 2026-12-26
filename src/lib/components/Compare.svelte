@@ -236,6 +236,7 @@
 		background: var(--surface);
 		color: var(--text);
 		font: inherit;
+		line-height: var(--lh-ui);
 	}
 	select:focus-visible {
 		outline: 2px solid var(--mode);

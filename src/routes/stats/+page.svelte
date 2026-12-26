@@ -399,6 +399,7 @@
 		background: transparent;
 		color: var(--muted);
 		font: inherit;
+		line-height: var(--lh-ui);
 		font-weight: 600;
 		font-size: var(--t-small);
 		font-variant-numeric: tabular-nums;

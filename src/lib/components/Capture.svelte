@@ -99,7 +99,7 @@
 	.scroll {
 		display: grid;
 		align-items: center;
-		gap: var(--s6) var(--s8);
+		gap: clamp(1.25rem, 3.4vw, 3.5rem);
 		padding: clamp(1.25rem, 3.4vw, 3.5rem);
 	}
 	.stage {

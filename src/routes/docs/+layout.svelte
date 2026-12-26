@@ -117,6 +117,7 @@
 		background: var(--surface);
 		color: var(--text);
 		font: inherit;
+		line-height: var(--lh-ui);
 		font-weight: 600;
 		cursor: pointer;
 		transition: transform 160ms var(--ease-out);
@@ -147,6 +148,7 @@
 		background: var(--deep);
 		color: var(--text);
 		font: inherit;
+		line-height: var(--lh-ui);
 		font-size: var(--t-small);
 		transition: box-shadow 150ms ease;
 	}
@@ -181,6 +183,7 @@
 		border-radius: var(--r1);
 		color: var(--muted);
 		font-size: var(--t-small);
+		line-height: var(--lh-ui);
 		text-decoration: none;
 		text-wrap: pretty;
 		transition:

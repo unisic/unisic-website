@@ -43,6 +43,7 @@
 		background: color-mix(in oklab, var(--text) 10%, transparent);
 		color: var(--text);
 		font: inherit;
+		line-height: var(--lh-ui);
 		font-size: var(--t-small);
 		font-weight: 600;
 		cursor: pointer;
