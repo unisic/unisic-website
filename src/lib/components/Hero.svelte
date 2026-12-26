@@ -179,8 +179,11 @@
 		padding: var(--s4);
 		background: var(--surface);
 	}
+	/* A pane with less in it fills the same height: its note stays at the bottom, the rest sits in the middle. */
 	.pane {
 		grid-area: 1 / 1;
+		display: flex;
+		flex-direction: column;
 		transition:
 			opacity 240ms var(--ease-out),
 			translate 240ms var(--ease-out),
@@ -199,8 +202,10 @@
 		}
 	}
 	.body {
+		flex: 1;
 		display: flex;
 		flex-wrap: wrap;
+		align-content: center;
 		align-items: center;
 		gap: var(--s3) var(--s5);
 	}
