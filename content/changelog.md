@@ -272,7 +272,6 @@
 - **Mniej pracy po schowaniu do zasobnika**: lista dźwięku aplikacji odpytywała PipeWire co 3 sekundy przy oknie schowanym do zasobnika, test mikrofonu grał dalej, a sprawdzenie systemu uruchamiało się przy każdym starcie. Wszystkie trzy teraz się zatrzymują albo czekają, aż będą widoczne.
 - **Mniejsze poprawki**: karta zrzutu nie zamyka się już w trakcie wysyłania; dziennik aktywności stoi w miejscu po przewinięciu kółkiem w górę; skróty okna przycinania działają znowu po Escape w nazwie klipu; Historia pokazuje właściwy nagłówek daty i zakres Shift+klik po zmianie filtra oraz właściwy rozmiar po nadpisaniu; konfiguracja skrótów na COSMIC i labwc nigdy nie zastępuje pliku, którego nie dało się odczytać, ani nie usuwa skrótu innego programu; drugi zrzut odrzucony z zasobnika nie anuluje już `--output` pierwszego.
 
-
 ## 0.8.10
 
 ### English
@@ -483,7 +482,6 @@
 - **Lista Auto-redakcji zostaje tam, gdzie się otworzyła**: w układzie Panele lista kształtów stała nad przyciskiem Auto-redakcja i rosła z każdym paskiem, więc włączenie rodzaju przesuwało listę w dół pod kursorem. Działania na całym obrazie są teraz przed listą kształtów.
 - **Przycinanie**: podgląd pokazywał czarną klatkę, dopóki nie nacisnęło się odtwarzania; zaznaczenie sięgające końca pliku odtwarza się teraz w pętli zamiast się zatrzymywać; własna ścieżka miksu nagrania jest rozpoznawana po chińsku i w plikach zapisanych przez ffmpeg 8, więc nie pojawia się już obok ścieżek, z których jest odtwarzana. Na Windowsie okno przycinania nie miało w ogóle podglądu wideo, bo wersja dla Windows nie zawierała Qt Multimedia; teraz zawiera.
 
-
 ## 0.8.9
 
 ### English
@@ -576,7 +574,6 @@
 - **Dwa uruchomienia naraz na Windows otwierają jeden Unisic**: dwa starty w tej samej chwili, np. autostart i kliknięcie skrótu, mogły oba uruchomić się w całości, z dwiema ikonami w zasobniku. Drugi przekazuje teraz polecenie pierwszemu.
 - **Dziennik diagnostyczny zapisuje się przy nazwie użytkownika Windows spoza ASCII**: dziennik był otwierany przez stronę kodową systemu, więc gdy folder użytkownika miał litery spoza niej, nigdy nie trafiał na dysk, a razem z nim znikał przebieg przed awarią albo zawieszeniem. Teraz jest otwierany pełną ścieżką Unicode. Awaria z przepełnienia stosu też zapisuje teraz raport, zamiast skończyć stos w trakcie jego zapisu.
 
-
 ## 0.8.8
 
 ### English
@@ -658,7 +655,6 @@
 - **Gotowy GIF lub film trafia do schowka**: z włączonym „Kopiuj obraz do schowka” zrzut ekranu trafiał do schowka, a nagranie nie, więc po GIF-ie nie było czego wkleić. Nagranie trafia teraz do schowka jako plik, tak jak kopiuje go menedżer plików: wklejone w czacie lub w folderze daje plik, a w polu tekstowym jego ścieżkę. Karta powiadomienia i Historia mają teraz dla nagrania przycisk Kopiuj plik, a Historia kopiowała wcześniej tylko ścieżkę.
 - **Edytor otwiera się na widoku**: po przechwyceniu okno edytora pojawiało się najpierw w najmniejszym rozmiarze, a potem rosło do rozmiaru obrazu z lewym górnym rogiem w miejscu, więc zwisało w stronę prawego dolnego rogu ekranu i za każdym razem trzeba było je przesuwać. Teraz pojawia się od razu w pełnym rozmiarze: w Windows i X11 na środku ekranu, na którym jest wskaźnik myszy, a w Wayland tam, gdzie pulpit umieszcza nowe okna.
 - **Nagranie z dźwiękiem zapisuje się od początku**: gdy nagranie miało dźwięk, ffmpeg 7 lub nowszy mógł nie dopuszczać do zapisu obrazu. Krótki test dostawał pierwszą klatkę dopiero na końcu, a nagranie na żywo zostawało pustym plikiem, razem z utraconym dźwiękiem. Koder obrazu oddaje teraz pierwszą klatkę od razu, a czekanie na dźwięk trwa najwyżej pół sekundy. Wykryte w Windows z ffmpeg 9.0.2; nagrania w Linuksie używają tych samych ustawień kodera i dostają tę samą zmianę.
-
 
 ## 0.8.7
 
@@ -756,7 +752,6 @@
 - **`unisic --output -` znów działa, gdy Unisic jest uruchomiony**: przy kopii już działającej w zasobniku polecenie kończyło się od razu kodem 1 i nic nie wypisywało, więc zrzut nigdy nie trafiał do potoku, a powód odmowy drugiego przechwytywania nie docierał do terminala. Obraz trafia teraz na stdout, a odmowa jest wypisywana na stderr.
 - **Wysyłka przez curl trzyma adres w tajemnicy i zostaje w sieci**: adres docelowy, który może zawierać klucz API, był w wierszu poleceń curl, gdzie odczyta go każdy inny użytkownik komputera; teraz idzie standardowym wejściem razem z danymi logowania. Cel zaimportowany z pliku nie może już skłonić curl do odczytu ani zapisu lokalnego adresu file://, a wpisany folder zawierający [ ] lub { } nie kończy się już błędem „bad range in URL”.
 
-
 ## 0.8.6
 
 ### English
@@ -780,7 +775,6 @@
 - **Instalator na Fedorze aktualizuje zamiast kończyć się błędem, gdy Unisic jest już zainstalowany**: uruchomienie instalatora na Fedorze z już zainstalowanym Unisicem próbowało `dnf install` na paczce, która już była, a dnf tego odmawiał. Teraz używa `dnf upgrade --refresh`, gdy wykryje istniejącą instalację, więc aktualizacja przechodzi.
 - **Paczki Debian i RPM mają właściwy opis**: `.deb` i `.rpm` zbudowane przez CPack miały puste albo ogólnikowe pole opisu; menedżery pakietów pokazują teraz, czym Unisic naprawdę jest.
   #116
-
 
 ## 0.8.5
 
@@ -824,7 +818,6 @@
 - **Instalacje przenośne przynoszą swoje narzędzia zamiast pożyczać je z systemu**: AppImage i jego rozpakowywane archiwum zawierały podlinkowane biblioteki, ale zostawiały poza paczką ffmpeg, wl-copy, curl, zip, grim, narzędzia PipeWire i QtMultimedia, więc świeża instalacja przenośna otwierała się normalnie, a każdy brak wychodził dopiero przy nagrywaniu, przycinaniu, wysyłaniu, eksporcie diagnostyki albo przechwytywaniu na niri. Teraz trafiają do środka, a build odmawia opublikowania paczki, jeśli któregoś brakuje. Paczki natywne deklarują ten sam zestaw jako twarde zależności, a Flatpak zawiera teraz również grim.
 - **Znak wodny ustawiony na najmniejszy rozmiar nadal jest znakiem, który widać**: najniższy krok ustawienia Rozmiar skalował stempel do 4 pikseli, co nie tylko jest zbyt małe, żeby przeczytać - na systemie z samym minimalnym zestawem fontów nie rysowało zupełnie nic, więc znak wodny po cichu znikał. Najmniejszy stempel ma teraz 8 pikseli, a znak wodny zostawiony w dowolnym normalnym rozmiarze jest niezmieniony, co do piksela.
 
-
 ## 0.8.4
 
 ### English
@@ -854,7 +847,6 @@
 - **Skróty, z których Unisic zrezygnował, nie straszą już na liście skrótów systemu**: skróty usunięte we wcześniejszych wersjach (dawne przechwycenie Ctrl+C, wybór szybkiego zadania, ekran pod kursorem, powtórzenie ostatniego obszaru) miały znikać z listy skrótów KDE przy następnym uruchomieniu, a usunięcie nigdy się nie odbywało - żądanie było przyjmowane i ignorowane, więc martwe pozycje zostawały w Ustawieniach systemowych, Skróty, a wybór szybkiego zadania trzymał zarezerwowane Meta+Shift+Space na nic. Teraz znikają naprawdę, przy pierwszym uruchomieniu po tej aktualizacji, razem z pozostawionym wpisem testowym z kompilacji deweloperskiej.
 - **Unisic nie znika już, gdy sam się restartuje po aktualizacji**: aktualizacja zakończona przy schowanym oknie restartowała program samodzielnie, a na pulpicie uruchamiającym programy przez systemd - czyli na każdej dzisiejszej sesji KDE i GNOME - program się zamykał i nic nie wracało: ikona w zasobniku znikała, skróty przestawały działać, a jedynym wyjściem było ręczne uruchomienie Unisica. Następca był uruchamiany jako dziecko zamykającej się kopii, więc system usuwał go razem z rodzicem sekundę przed tym, jak miał przejąć pracę. Teraz startuje jako własny program, poza kopią, która odchodzi, a jeśli nie da się go uruchomić w ogóle, stara kopia zostaje na miejscu i zachowuje wpis w zasobniku proponujący restart, zamiast zamknąć się w pustkę. Dziennik zapisuje też, co poprosiło program o zamknięcie, więc zniknięcie z innego powodu daje się odróżnić od zwykłego wyjścia zamiast być zgadywane, i z tego samego powodu trzyma o jeden przebieg historii więcej.
 - **Plakietka naciśniętych klawiszy i fala po kliknięciu działają w paczkach, a nie tylko w kompilacji zrobionej samodzielnie**: obie opcje w Ustawieniach, Nagrywanie były wyszarzone na każdej instalacji z komunikatem „ta kompilacja nie ma obsługi libinput", co było prawdą wskazującą nie na to miejsce - paczki budowano na maszynach bez plików deweloperskich libinput, więc obsługa nigdy nie trafiała do kompilacji, choćby Twój system miał wszystko. Każdy przepis budowania ma je teraz (Fedora, Debian, Ubuntu, AppImage, Arch, openSUSE), więc oba przełączniki odpowiadają na świeżej instalacji. Wyjątkiem jest Flatpak: jego środowisko uruchomieniowe nie zawiera libinput w ogóle i mówi to wprost, zamiast udawać. Gdy wiersza nadal nie da się włączyć, pisze teraz, który z dwóch powodów zachodzi, a jeśli brakującym elementem jest dostęp Twojego konta do urządzeń wejściowych - przynależność do grupy, o którą żadne okno nie może zapytać - wiersz podaje dokładne polecenie i przycisk, który je kopiuje.
-
 
 ## 0.8.3
 
@@ -910,7 +902,6 @@
 - **Rysowanie nie wymazuje już tego, co narysowałeś wcześniej**: gdy przeciągałeś nowy kształt po edytorze, odręczne kreski i ślady zakreślacza leżące już na obrazie były wycinane wszędzie tam, gdzie przeszedł nad nimi kształt, i wracały dopiero wtedy, gdy coś wymusiło przerysowanie całego obrazu. Dla szybkości przerysowywana jest tylko ta część obrazu, która się zmienia, a obszar zajmowany przez skończoną kreskę był mierzony błędnie: wychodził jako mały kwadrat wokół jej ostatniego punktu zamiast całej kreski, więc wszędzie indziej kreska była traktowana jak puste miejsce i zamazywana. Obszar jest teraz mierzony po wszystkich punktach kreski, więc rysunek zostaje cały, cokolwiek byś po nim rysował.
 - **Instalator daje Ci teraz najnowszą wersję, zamiast tłumaczyć, czemu nie możesz jej mieć**: po instalacji pisał „najnowszy Unisic to 0.8.2, ale paczka zbudowana dla Twojego systemu to na razie 0.8.1" i na tym kończył. Gorzej, tę drugą liczbę odczytywał z tego, co już leżało na Twoim komputerze, a nie ze źródła oprogramowania, z którego to przyszło, a te dwie rzeczy zgadzają się tylko przypadkiem: kopia, której instalacja nie podmieniła, była zgłaszana jako zaległość źródła, choć źródło zaległości nie miało. Teraz pytane jest samo źródło - COPR Fedory, źródło apt dla Debiana i Ubuntu, źródło openSUSE, Flathub dla Flatpaka, strona wydań dla wersji przenośnej - a gdy naprawdę jest o wersję w tyle, co trwa do doby po wydaniu, w czasie której się przebudowuje, instalator pobiera tę wersję ze strony wydań i ją instaluje, więc tak czy inaczej kończysz na najnowszej. Źródło oprogramowania pozostaje kanałem aktualizacji i przejmuje z powrotem, gdy tylko nadrobi. Na Ubuntu to pobranie jest celowo pomijane: jedyne wydanie pasujące do Ubuntu leży w źródle oprogramowania, a paczka Debiana wepchnięta na siłę zostałaby po prostu odrzucona. Zostaje jedna z trzech prostych odpowiedzi, ta która jest prawdziwa: masz najnowszą, albo najnowszej nie dało się pobrać dla Twojego systemu i oto kiedy dotrze, albo Twój system ma ją w zaległych aktualizacjach. Sprawdzenie działa też teraz przy każdym sposobie instalacji, a wcześniej odzywało się wyłącznie przy apt i dnf.
 
-
 ## 0.8.2
 
 ### English
@@ -939,7 +930,6 @@
 - **Instalator uruchamiany z aplikacji jest teraz sprawdzany przed uruchomieniem**: „Zainstaluj teraz" w Ustawieniach, Aktualizacje pobiera mały skrypt i uruchamia go z Twoim hasłem, żeby zainstalować nową wersję. Do tej pory sprawdzane było tylko to, czy plik wygląda na instalator Unisica. Każde wydanie publikuje teraz ten skrypt jako swoją część, razem z jego odciskiem, a Unisic porównuje jedno z drugim, zanim cokolwiek się uruchomi. Gdy się różnią, nic nie zostaje uruchomione i dostajesz o tym komunikat. Wyłapuje to pobranie, które przyszło niekompletne, i takie podane z pamięci podręcznej trzymającej starą kopię. Wydania sprzed tej zmiany nie mają odcisku do porównania, więc instalują się dokładnie tak jak dotychczas.
 - **Rząd przycisków na kafelku w Historii nie znika już przy otwartym własnym menu**: wskazanie przechwycenia w Historii wysuwa rząd przycisków nad jego dolną krawędzią, a ostatni z nich otwiera menu z resztą akcji. To menu jest rysowane na wierzchu okna, a nie w środku kafelka, więc najechanie na nie liczyło się jako zejście z kafelka: cały rząd znikał razem z tym właśnie przyciskiem, pod którym menu wisiało. Kafelek zostaje teraz podświetlony tak długo, jak długo jego menu jest otwarte.
 
-
 ## 0.8.1
 
 ### English
@@ -959,7 +949,6 @@
 - **NixOS: instalacja prosto z repozytorium znów działa**: `nix run github:unisic/unisic` zatrzymywało się na pierwszym kroku, bo ta postać adresu kopiuje wyłącznie pliki trzymane w tym repozytorium, a wspólny zestaw interfejsu Unisica mieszka w drugim - i trafiał na miejsce pusty. Jest teraz pobierany obok, a oba sposoby budowania są sprawdzane przy każdej zmianie, więc żaden nie zepsuje się już niezauważony.
 - **`unisic --output` oddaje terminal**: zrzut zapisywany z wiersza poleceń prosto do pliku, jak w `unisic --region --output shot.png`, zapisywał plik i zostawał uruchomiony, więc powłoka stała tak do naciśnięcia Ctrl+C. Kończy się teraz w chwili zapisania pliku i zgłasza niepowodzenie, gdy nie dało się go zapisać albo zaznaczenie zostało anulowane - skrypt może wreszcie sprawdzić, czy zrzut powstał. Przekierowanie na standardowe wyjście działało tak od początku. To samo polecenie wydane przy otwartym Unisicu nadal trafia do otwartego okna, które zostaje otwarte.
 - **Notatki wydania 0.8 wymieniały złe systemy**: pisały, że Debian i Ubuntu zostają bez bezokienkowej ścieżki nagrywania na KDE. Oba pakiety były w rzeczywistości z nią zbudowane, a zdanie zostało poprawione.
-
 
 ## 0.8
 
@@ -1049,7 +1038,6 @@
 - **Strona Serwery znów mieści się w oknie**: „Dodaj własny serwer" i „Importuj .sxcu" przeniosły się na górę, obok tytułu strony, i tam zostają. Pod listą serwerów, gdzie siedziały dotąd, dostarczany zestaw serwerów wypychał je już poza dolną krawędź domyślnego okna. Przewija się teraz tylko lista.
 - **Pasek właściwości w edytorze zajmuje dokładnie tyle, ile rysuje**: po zawinięciu kontrolek do drugiej linii rezerwował nadal całą przydzieloną mu szerokość, więc pływający pasek nakładki przechwytywania budował się wokół prostokąta szerszego niż kontrolki w środku, a przy najmniejszym oknie edytora własna krawędź paska wypadała poza belkę, w której siedzi.
 
-
 ## 0.7.5
 
 ### English
@@ -1071,7 +1059,6 @@
 - **„Kodowanie…" nie może już zawisnąć, gdy nawet wymuszone zakończenie enkodera zawodzi**: na martwym dysku sieciowym system potrafi odmówić sprzątnięcia ubitego enkodera, co przywracało zawieszenie. Nagranie i tak zostaje teraz uratowane.
 - **Dodawanie skrótów na Singularity nie może już zacinać okna**: przeładowanie kompozytora po zapisaniu skrótów działa teraz niezależnie od interfejsu, a automatyczne przywracanie wpisów kończy się komunikatem w logu, zamiast walczyć w nieskończoność, gdyby pulpit zaczął nadpisywać plik w odpowiedzi.
 - **Mniej pracy w tle interfejsu**: migająca strzałka „Zobacz nowości" nie animuje się już niewidocznie za przewodnikiem pierwszego uruchomienia, a przewodnik jest zwalniany z pamięci po zamknięciu, zamiast pozostawać załadowany przez całą sesję. Ustawienia dostały to samo: wyszukiwanie skanuje panele dopiero po krótkiej przerwie w pisaniu, wpisywanie nadpisania ikony edytora nie odczytuje już całej listy przy każdym znaku, a wybór ikony zasobnika nie przebudowuje już wszystkich kafelków.
-
 
 ## 0.7.4
 
@@ -1117,7 +1104,6 @@
 - **Zrzuty i nagrania nie zamykają już aplikacji na COSMIC**: na pulpicie COSMIC (System76) karta po przechwyceniu, nakładka wyboru obszaru i ramka nagrywania rozłączały Unisica z ekranem w chwili zamknięcia - to cecha tego kompozytora w sposobie usuwania takich nakładek na wierzchu - więc każdy zrzut i każde nagranie kładło całą aplikację. Unisic rysuje teraz te nakładki tak samo jak na GNOME i przechwytywanie oraz nagrywanie działają do końca.
 - **Nagranie nie może już wisieć w nieskończoność na „Enkodowanie…"**: gdy źródło dźwięku padło w trakcie nagrywania (awaria linku PipeWire), enkoder wewnątrz ffmpeg potrafił się zakleszczyć, czekając na dźwięk, który nigdy nie nadejdzie - nagranie nigdy się nie kończyło, a pamięć rosła bez ograniczeń, aż aplikacja została ubita razem z nagraniem. Unisic pilnuje teraz realnego postępu przy zatrzymaniu, wymusza zakończenie zaklinowanego enkodera po ~25 sekundach i ratuje wszystko nagrane do momentu zacięcia jako normalnie ukończone wideo, zamiast je odrzucać.
 
-
 ## 0.7.3
 
 ### English
@@ -1157,7 +1143,6 @@
 **Naprawione**
 - **Ramka nagrywania nie blokuje już kliknięć podczas odliczania**: gdy przed nagraniem obszaru tykało 3-2-1 (oraz gdy plakietka nie miała się gdzie pokazać), niewidzialna pełnoekranowa ramka połykała każde kliknięcie, więc nie dało się przygotować nagrywanej aplikacji. Wszystko poza małą plakietką REC jest teraz zawsze przepuszczalne dla kliknięć.
 - **Pozostałości po nagraniu przerwanym awarią są sprzątane dokładniej**: kolejne nagranie już wcześniej usuwało osierocony tymczasowy plik wideo z folderu cache; teraz usuwa też osierocony potok audio i niedokończony folder migawki instant replay. Strona Historia zwalnia też mały podręczny rozmiar wpisu przy jego usunięciu, więc długo działająca sesja nie rośnie z każdym przychodzącym i znikającym zrzutem.
-
 
 ## 0.7.2
 
@@ -1204,7 +1189,6 @@
 **Naprawione**
 - **Zrzuty ekranu trafiają teraz do historii schowka KDE Plasma (Klipper)**: skopiowany zrzut dało się wkleić, ale nie pojawiał się w aplecie schowka, więc znikał, gdy tylko skopiowałeś cokolwiek innego. Unisic oznacza teraz obraz tak, jak oczekuje tego KDE, dzięki czemu Klipper zachowuje go w historii, tak jak robi to Spectacle.
   #51 @Augusto-Lescano
-
 
 ## 0.7.1
 
@@ -1265,7 +1249,6 @@
 - **Wyjście z aplikacji w trakcie przycinania GIF-a zostawiało zabłąkany plik palety obok nagrania**: paleta jest teraz plikiem roboczym, mieszka w cache i sama się sprząta.
 - **Okno przycinania zamarzało na długich klipach z bardzo częstymi klatkami kluczowymi (pliki all-intra / z krótkim GOP)**: oś czasu rysuje teraz tylko tyle kresek klatek kluczowych, ile mieści się w jej pikselach; przyciąganie nadal używa pełnej listy.
 - **Przy minimalnej szerokości okna przycinania opis trybu cięcia wchodził pod przyciski Anuluj/Zapisz**: teraz się zawija.
-
 
 ## 0.7
 
@@ -1353,7 +1336,6 @@
 - **Znaczniki pomocy w Ustawieniach**: Znaczniki pomocy **„?”** w Ustawieniach nie nachodzą już na szerokie pola, a zduplikowany kursor ze znakiem zapytania zniknął.
 - **Prawdziwy komunikat o braku portalu**: Na pulpitach bez backendu portalu ScreenCast (Cinnamon, MATE, XFCE) strony nagrywania twierdziły, że Unisic „zbudowano bez obsługi PipeWire” - nieprawda, i mylące, gdy proces PipeWire jawnie działa. Teraz nazywają to, czego naprawdę brakuje: portalu, który pyta o zgodę i otwiera strumień.
 
-
 ## 0.7b
 
 ### English
@@ -1371,7 +1353,6 @@
 - **Kanał aktualizacji**: do wyboru w Ustawieniach, z automatycznymi aktualizacjami w tle i wydaniami wstępnymi na kanale beta.
 - **Inteligentniejszy zapis zrzutów**: odliczanie przed nagraniem, pytanie gdzie zapisać, podfoldery z datą, usuwanie metadanych i okno zapisu jako.
 - **Zaznaczanie tekstu (OCR)** przeciąganiem jest precyzyjne co do znaku - jak w narzędziu Wycinanie w Windows.
-
 
 ## 0.6.4
 
@@ -1391,7 +1372,6 @@
 **Naprawione**
 - **Zrzuty na GNOME**: ścieżka przechwytywania na GNOME znów działa.
 
-
 ## 0.6.3
 
 ### English
@@ -1406,7 +1386,6 @@
 - **Ramka nagrywanego obszaru na GNOME**: nagrywany obszar jest zaznaczony także tam.
 - **Pakiety openSUSE**: dostępne przez COPR.
 
-
 ## 0.6.2
 
 ### English
@@ -1417,7 +1396,6 @@
 **Nowe**
 - **Motyw System podąża za KDE**: odzwierciedla teraz kolorystykę KDE na żywo.
 
-
 ## 0.6.1
 
 ### English
@@ -1427,7 +1405,6 @@
 ### Polski
 **Naprawione**
 - **Skróty globalne na GNOME**: znów działają.
-
 
 ## 0.6.0
 

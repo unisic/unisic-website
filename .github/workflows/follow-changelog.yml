@@ -1,5 +1,5 @@
-# Copies the full changelog from the app's repository, docs/changelog.md, where it is
-# written. The push this makes redeploys unisic.app. Run it by hand to publish at once:
+# Copies the full changelog from the app's repository, where it is written:
+# docs/changelog.md of main and of every branch that changed it later than main did. The push this makes redeploys unisic.app. Run it by hand to publish at once:
 # gh workflow run follow-changelog.yml -R unisic/unisic-website
 name: Follow the changelog
 
@@ -19,24 +19,22 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Take the changelog from the app
         id: copy
         env:
-          SOURCE: https://raw.githubusercontent.com/unisic/unisic
+          APP: https://github.com/unisic/unisic
         run: |
-          # main has the file once the Rust version replaces the C++ one there; until then rust does.
-          curl -fsSL --retry 3 --max-time 60 -o changelog.new "$SOURCE/main/docs/changelog.md" ||
-            curl -fsSL --retry 3 --max-time 60 -o changelog.new "$SOURCE/rust/docs/changelog.md"
-          mv changelog.new content/changelog.md
+          git clone -q --bare --filter=blob:none "$APP" "$RUNNER_TEMP/app.git"
+          node scripts/follow-changelog.ts "$RUNNER_TEMP/app.git" >"$RUNNER_TEMP/changelog.md"
+          mv "$RUNNER_TEMP/changelog.md" content/changelog.md
           if git diff --quiet; then
             echo "Already up to date"
           else
             echo "changed=true" >>"$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-node@v4
-        if: steps.copy.outputs.changed
-        with:
-          node-version: 22
       - name: Build the site, which fails on an entry it cannot read
         if: steps.copy.outputs.changed
         run: npm ci && npm run build
