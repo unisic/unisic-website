@@ -7,6 +7,9 @@ export const trailingSlash = 'always';
 
 // Written in English and Polish only; the other languages link to the English page.
 const BLOCKS = { en: '### English', pl: '### Polski' };
+// The heading over changes no release has yet, on top of the file until it gets a version.
+const UNRELEASED = 'Not in any release yet';
+const UNRELEASED_PL = 'Jeszcze w żadnym wydaniu';
 const KINDS: Record<string, 'new' | 'improved' | 'fixed'> = {
 	New: 'new',
 	Nowe: 'new',
@@ -63,10 +66,12 @@ function parse(lang: keyof typeof BLOCKS): Version[] {
 	if (!versions.length) throw new Error('content/changelog.md: no "## " version');
 	return versions.map((v) => {
 		const [head, ...blocks] = v.split(/^(?=### )/m);
-		const title = head.slice(3).trim();
-		const id = `v${title}`;
+		const name = head.slice(3).trim();
+		const unreleased = name === UNRELEASED;
+		const title = unreleased && lang === 'pl' ? UNRELEASED_PL : name;
+		const id = unreleased ? 'unreleased' : `v${name}`;
 		const block = blocks.find((b) => b.startsWith(BLOCKS[lang]));
-		if (!block) throw new Error(`content/changelog.md: ${title} has no "${BLOCKS[lang]}"`);
+		if (!block) throw new Error(`content/changelog.md: ${name} has no "${BLOCKS[lang]}"`);
 		return { id, title, groups: parseGroups(block.slice(BLOCKS[lang].length), id) };
 	});
 }

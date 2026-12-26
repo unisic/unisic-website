@@ -34,7 +34,9 @@
 		}
 	};
 	const t = $derived(data.lang === 'pl' ? WORDS.pl : WORDS.en);
-	const newest = $derived(data.versions[0]);
+	/** The newest release stays open, and so does what comes after it. */
+	const open = $derived(data.versions.slice(0, data.versions[0].id === 'unreleased' ? 2 : 1));
+	const older = $derived(data.versions.slice(open.length));
 
 	type Group = PageData['versions'][number]['groups'][number];
 
@@ -88,30 +90,34 @@
 
 	<div class="shell">
 		<nav class="side" aria-label={t.sections}>
-			<a class="to-version" href="#{newest.id}">{newest.title}</a>
-			<ul>
-				{#each newest.groups as group (group.id)}
-					<li>
-						<a href="#{group.id}" data-kind={group.kind} aria-current={here === group.id ? 'true' : undefined}>
-							<span class="dot"></span>{group.title}<span class="count">{group.items.length}</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
+			{#each open as version (version.id)}
+				<a class="to-version" href="#{version.id}">{version.title}</a>
+				<ul>
+					{#each version.groups as group (group.id)}
+						<li>
+							<a href="#{group.id}" data-kind={group.kind} aria-current={here === group.id ? 'true' : undefined}>
+								<span class="dot"></span>{group.title}<span class="count">{group.items.length}</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{/each}
 			<p id="older-versions">{t.older}</p>
 			<ul class="older" aria-labelledby="older-versions">
-				{#each data.versions.slice(1) as version (version.id)}
+				{#each older as version (version.id)}
 					<li><a href="#{version.id}" onclick={() => reveal(version.id)}>{version.title}</a></li>
 				{/each}
 			</ul>
 		</nav>
 
 		<div class="versions">
-			<article aria-labelledby={newest.id}>
-				<h2 id={newest.id}>{newest.title}</h2>
-				{@render sections(newest.groups)}
-			</article>
-			{#each data.versions.slice(1) as version (version.id)}
+			{#each open as version (version.id)}
+				<article aria-labelledby={version.id}>
+					<h2 id={version.id}>{version.title}</h2>
+					{@render sections(version.groups)}
+				</article>
+			{/each}
+			{#each older as version (version.id)}
 				<details class="rise">
 					<summary>
 						<h2 id={version.id}>{version.title}</h2>
@@ -284,7 +290,14 @@
 		overflow-x: auto;
 	}
 	.to-version {
-		display: none;
+		display: block;
+		padding: var(--s2) var(--s3);
+		font-family: var(--font-display);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	ul + .to-version {
+		margin-top: var(--s3);
 	}
 
 	.versions {
@@ -464,13 +477,6 @@
 			align-self: start;
 			max-height: calc(100dvh - 60px - var(--s6));
 			overflow-y: auto;
-		}
-		.to-version {
-			display: block;
-			padding: var(--s2) var(--s3);
-			font-family: var(--font-display);
-			font-weight: 700;
-			text-decoration: none;
 		}
 		.side ul,
 		.side .older {
