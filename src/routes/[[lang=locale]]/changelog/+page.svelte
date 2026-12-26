@@ -1,10 +1,11 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import Embed from '#lib/components/Embed.svelte';
 	import Topbar from '#lib/components/Topbar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Prose from '#lib/components/Prose.svelte';
 	import { SITE_URL } from '#lib/i18n/locales.js';
-	import type { PageProps } from './$types';
+	import type { PageData, PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
@@ -33,7 +34,22 @@
 	};
 	const t = $derived(data.lang === 'pl' ? WORDS.pl : WORDS.en);
 	const newest = $derived(data.versions[0]);
+
+	type Group = PageData['versions'][number]['groups'][number];
+
+	/** Opens the closed version a link points at; the browser scrolls only to what is open. */
+	function reveal(id: string) {
+		const target = document.getElementById(id);
+		const version = target?.closest('details');
+		if (!target || !version || version.open) return;
+		version.open = true;
+		target.scrollIntoView();
+	}
+	const revealHash = () => reveal(location.hash.slice(1));
+	onMount(revealHash);
 </script>
+
+<svelte:window onhashchange={revealHash} />
 
 <svelte:head>
 	<title>{t.title} - Unisic</title>
@@ -78,46 +94,62 @@
 			<p id="older-versions">{t.older}</p>
 			<ul class="older" aria-labelledby="older-versions">
 				{#each data.versions.slice(1) as version (version.id)}
-					<li><a href="#{version.id}">{version.title}</a></li>
+					<li><a href="#{version.id}" onclick={() => reveal(version.id)}>{version.title}</a></li>
 				{/each}
 			</ul>
 		</nav>
 
 		<div class="versions">
-			{#each data.versions as version (version.id)}
-				<article aria-labelledby={version.id}>
-					<h2 id={version.id}>{version.title}</h2>
-					{#each version.groups as group (group.id)}
-						<section aria-labelledby={group.id}>
-							<h3 id={group.id} data-kind={group.kind}>
-								<span class="dot"></span>{group.title}<span class="count">{group.items.length}</span>
-							</h3>
-							<ul class="items">
-								{#each group.items as item (item.title)}
-									<li>
-										<h4>{item.title}</h4>
-										<div class="text">
-											<Prose html={item.html} />
-											{#if item.issue || item.who}
-												<p class="note">
-													{#if item.issue}<a href="{REPO}/issues/{item.issue}">#{item.issue}</a>{/if}
-													{#if item.who}
-														<span>{item.issue ? t.reported : t.by} <a href="https://github.com/{item.who}">{item.who}</a></span>
-													{/if}
-												</p>
-											{/if}
-										</div>
-									</li>
-								{/each}
-							</ul>
-						</section>
-					{/each}
-				</article>
+			<article aria-labelledby={newest.id}>
+				<h2 id={newest.id}>{newest.title}</h2>
+				{@render sections(newest.groups)}
+			</article>
+			{#each data.versions.slice(1) as version (version.id)}
+				<details>
+					<summary>
+						<h2 id={version.id}>{version.title}</h2>
+						<span class="counts">
+							{#each version.groups as group (group.id)}
+								<span data-kind={group.kind}><span class="dot"></span>{group.title} {group.items.length}</span>
+							{/each}
+						</span>
+						<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+					</summary>
+					{@render sections(version.groups)}
+				</details>
 			{/each}
 		</div>
 	</div>
 </main>
 <Footer />
+
+{#snippet sections(groups: Group[])}
+	{#each groups as group (group.id)}
+		<section aria-labelledby={group.id} data-kind={group.kind}>
+			<h3 id={group.id}>
+				<span class="dot"></span>{group.title}<span class="count">{group.items.length}</span>
+			</h3>
+			<ul class="items">
+				{#each group.items as item (item.title)}
+					<li>
+						<h4>{item.title}</h4>
+						<div class="text">
+							<Prose html={item.html} />
+							{#if item.issue || item.who}
+								<p class="note">
+									{#if item.issue}<a href="{REPO}/issues/{item.issue}">#{item.issue}</a>{/if}
+									{#if item.who}
+										<span>{item.issue ? t.reported : t.by} <a href="https://github.com/{item.who}">{item.who}</a></span>
+									{/if}
+								</p>
+							{/if}
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/each}
+{/snippet}
 
 <style>
 	main {
@@ -236,28 +268,90 @@
 		display: none;
 	}
 
-	.versions,
-	article {
+	.versions {
+		--pad: var(--s4);
 		display: grid;
-		gap: var(--s8);
+		gap: var(--s4);
 		min-width: 0;
 	}
 	article {
-		gap: var(--s7);
+		margin-bottom: var(--s7);
 	}
 	h2 {
-		font-size: var(--t-h3);
+		font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+		line-height: 1.1;
 	}
+	section {
+		margin-top: var(--s5);
+		background: var(--surface);
+	}
+	/* Stays under the top bar, so a long list always says which section it is. */
 	h3 {
+		position: sticky;
+		top: 60px;
 		display: flex;
 		align-items: center;
 		gap: var(--s3);
+		padding: var(--s4) var(--pad);
+		background: color-mix(in oklab, var(--kind) 26%, var(--surface));
 		font-size: 1.5rem;
+	}
+	h3 .count {
+		color: inherit;
+	}
+	h3 .dot {
+		width: 14px;
+		height: 14px;
+	}
+	.items {
+		padding: var(--s3) var(--pad);
 	}
 	.items li {
 		display: grid;
 		gap: var(--s2);
 		padding-block: var(--s4);
+	}
+
+	summary {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--s2) var(--s5);
+		padding: var(--s4) var(--pad);
+		background: var(--surface);
+		cursor: pointer;
+		list-style: none;
+		transition: background-color 150ms ease;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary h2 {
+		font-size: var(--t-h3);
+	}
+	summary svg {
+		grid-area: 1 / -2;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		transition: transform 150ms ease;
+	}
+	details[open] summary svg {
+		transform: rotate(180deg);
+	}
+	details[open] {
+		margin-bottom: var(--s7);
+	}
+	.counts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--s1) var(--s4);
+		font-size: var(--t-small);
+	}
+	.counts > span {
+		display: flex;
+		align-items: center;
+		gap: var(--s2);
 	}
 	h4 {
 		margin: 0;
@@ -293,11 +387,18 @@
 		.langs a:not([aria-current]):hover {
 			color: var(--text);
 		}
+		summary:hover,
 		.side li a:hover {
 			background: var(--surface-hi);
 		}
 	}
 	@media (min-width: 900px) {
+		.versions {
+			--pad: var(--s5);
+		}
+		summary {
+			grid-template-columns: 110px minmax(0, 1fr) auto;
+		}
 		.shell {
 			grid-template-columns: 200px minmax(0, 1fr);
 			gap: var(--s8);
