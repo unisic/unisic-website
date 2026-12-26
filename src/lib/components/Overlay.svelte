@@ -592,7 +592,7 @@
 	</p>
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="tools" class:off={!ready} onkeydown={key}>
-		<div class="group" role="group" aria-label={words.toolsLabel}>
+		<div class="group slide" role="group" aria-label={words.toolsLabel}>
 			{#each TOOLS as t (t.id)}
 				<button type="button" class="tool" aria-pressed={tool === t.id} title="{words.tools[t.id]} ({t.key})" onclick={() => (tool = t.id)}>
 					<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} /></svg>
@@ -904,8 +904,15 @@
 		transform: scale(0.96);
 	}
 	.tool[aria-pressed='true'] {
-		background: var(--mode);
 		color: var(--mode-ink);
+	}
+	.slide {
+		--slide-bg: var(--mode);
+	}
+	@supports not (anchor-scope: --picked) {
+		.tool[aria-pressed='true'] {
+			background: var(--mode);
+		}
 	}
 	.tool:disabled {
 		opacity: 0.4;
@@ -936,12 +943,25 @@
 		border-radius: 50%;
 		background: var(--c);
 		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
-		transition: box-shadow 150ms ease;
+		transition:
+			box-shadow 150ms ease,
+			scale 160ms var(--ease-out);
 	}
 	.swatch[aria-pressed='true']::after {
 		box-shadow:
 			0 0 0 2px var(--surface),
 			0 0 0 4px var(--c);
+	}
+	.swatch:active::after {
+		scale: 0.85;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.swatch:not([aria-pressed='true']):hover::after {
+			scale: 1.25;
+		}
+		.shoot:not(:active):hover {
+			transform: scale(1.04);
+		}
 	}
 	.shoot {
 		display: flex;

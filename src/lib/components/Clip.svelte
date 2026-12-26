@@ -72,14 +72,16 @@
 			</div>
 		</Frame>
 
-		<div class="side" role="group" aria-label={t.clip.label}>
+		<div class="side rise" role="group" aria-label={t.clip.label}>
 			<fieldset>
 				<legend class="label">{t.clip.frame}</legend>
-				{#each FRAMES as f (f.id)}
-					<button class="btn" type="button" aria-pressed={frame === f.id} onclick={() => (frame = f.id)}>
-						{f.ratio ? f.id : t.clip.original}
-					</button>
-				{/each}
+				<div class="seg slide">
+					{#each FRAMES as f (f.id)}
+						<button class="btn" type="button" aria-pressed={frame === f.id} onclick={() => (frame = f.id)}>
+							{f.ratio ? f.id : t.clip.original}
+						</button>
+					{/each}
+				</div>
 			</fieldset>
 			<fieldset>
 				<legend class="label">{t.clip.turn}</legend>
@@ -110,8 +112,8 @@
 			{/each}
 		</ul>
 		<div class="medal">
-			<h3>{t.clip.medal.title}</h3>
-			<p>{t.clip.medal.lede}</p>
+			<h3 class="rise">{t.clip.medal.title}</h3>
+			<p class="rise">{t.clip.medal.lede}</p>
 			<table>
 				<caption class="sr-only">{t.clip.medal.caption}</caption>
 				<thead>
@@ -119,14 +121,14 @@
 				</thead>
 				<tbody>
 					{#each t.clip.medal.rows as row (row.feature)}
-						<tr><th scope="row">{row.feature}</th><td>{row.unisic}</td><td>{row.medal}</td></tr>
+						<tr class="rise"><th scope="row">{row.feature}</th><td>{row.unisic}</td><td>{row.medal}</td></tr>
 					{/each}
 				</tbody>
 			</table>
 			<p class="foot">{@html t.clip.medal.footHtml}</p>
 		</div>
 		{#if BETA}
-			<div class="beta">
+			<div class="beta rise">
 				<p>{t.clip.beta}</p>
 				<a class="btn" href={BETA}>{t.fresh.beta}</a>
 			</div>
@@ -161,9 +163,11 @@
 	}
 	.crop {
 		position: relative;
+		outline: 2px solid transparent;
+		box-shadow: 0 0 0 100vmax transparent;
 	}
 	.crop.on {
-		outline: 2px solid var(--accent);
+		outline-color: var(--accent);
 		box-shadow: 0 0 0 100vmax var(--scrim);
 	}
 	.moments {
@@ -247,8 +251,20 @@
 		margin-bottom: var(--s2);
 	}
 	.btn[aria-pressed='true'] {
-		background: var(--accent);
 		color: var(--on-accent);
+	}
+	@supports not (anchor-scope: --picked) {
+		.btn[aria-pressed='true'] {
+			background: var(--accent);
+		}
+	}
+	tbody tr {
+		transition: background-color 150ms ease;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		tbody tr:hover {
+			background: var(--surface-hi);
+		}
 	}
 	.tool {
 		width: 48px;
@@ -287,6 +303,31 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.box img {
 			transition: transform 350ms var(--ease-out);
+		}
+		.crop {
+			transition:
+				width 350ms var(--ease-out),
+				height 350ms var(--ease-out),
+				outline-color 200ms ease,
+				box-shadow 200ms ease;
+		}
+		/* Under the pointer each tool shows what it does to the picture. */
+		.tool .icon {
+			transition: transform 280ms var(--ease-out);
+		}
+		@media (hover: hover) and (pointer: fine) {
+			.tool:nth-of-type(1):hover .icon {
+				transform: rotate(-45deg);
+			}
+			.tool:nth-of-type(2):hover .icon {
+				transform: rotate(45deg);
+			}
+			.tool:nth-of-type(3):hover .icon {
+				transform: scaleX(-1);
+			}
+			.tool:nth-of-type(4):hover .icon {
+				transform: scaleY(-1);
+			}
 		}
 	}
 	@media (min-width: 960px) {

@@ -25,11 +25,11 @@
 			<span class="name">Unisic</span>
 		</a>
 		<nav id="site-nav" aria-label={words.nav} popover bind:this={menu}>
-			<a href="{root}#capture" onclick={close}>{words.features}</a>
-			<a href="{root}#themes" onclick={close}>{words.footer.themes}</a>
-			<a href="{root}#compare" onclick={close}>{words.compare}</a>
-			<a href="/docs/" onclick={close} aria-current={docs ? 'page' : undefined}>{words.docs}</a>
-			<a href={changelog(page.data.lang)} onclick={close} aria-current={news ? 'page' : undefined}>{words.changelog}</a>
+			<a class="draw" style:--i={0} href="{root}#capture" onclick={close}>{words.features}</a>
+			<a class="draw" style:--i={1} href="{root}#themes" onclick={close}>{words.footer.themes}</a>
+			<a class="draw" style:--i={2} href="{root}#compare" onclick={close}>{words.compare}</a>
+			<a class="draw" style:--i={3} href="/docs/" onclick={close} aria-current={docs ? 'page' : undefined}>{words.docs}</a>
+			<a class="draw" style:--i={4} href={changelog(page.data.lang)} onclick={close} aria-current={news ? 'page' : undefined}>{words.changelog}</a>
 		</nav>
 		<div class="end">
 			<button class="pause" type="button" title={words.pause} aria-pressed={ui.paused} onclick={() => (ui.paused = !ui.paused)}>
@@ -54,7 +54,7 @@
 			{/if}
 			<a class="btn primary" href="/docs/installation/">{words.install}</a>
 			<button class="toggle" type="button" popovertarget="site-nav">
-				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></svg>
 				<span class="sr-only">{words.menu}</span>
 			</button>
 		</div>
@@ -131,13 +131,13 @@
 	}
 	nav a[aria-current='page'] {
 		color: var(--text);
-		box-shadow: inset 0 -3px 0 var(--accent);
-		border-radius: 0;
 	}
-	@media (hover: hover) and (pointer: fine) {
-		nav a:hover {
-			color: var(--text);
-		}
+	nav a {
+		--draw-y: 6px;
+	}
+	nav a::after {
+		inset-inline: var(--s3);
+		background: var(--accent);
 	}
 	/* Phones fit five controls in 360px, so the gaps stay tight until the nav moves into the bar. */
 	.end {
@@ -191,7 +191,7 @@
 		.pause:hover,
 		.lang:hover,
 		.toggle:hover {
-			color: var(--text);
+			background: var(--surface-hi);
 		}
 	}
 	/* Hangs under the bar at the right edge of the page column. */
@@ -225,7 +225,7 @@
 	}
 	@media (hover: hover) and (pointer: fine) {
 		#lang-menu a:hover {
-			color: var(--text);
+			background: var(--surface-hi);
 		}
 	}
 	/* Both menus drop in from the bar; display and overlay keep them in the top layer until the fade out ends. */
@@ -233,27 +233,43 @@
 		#lang-menu,
 		nav {
 			transition:
-				opacity 140ms var(--ease-out),
-				transform 140ms var(--ease-out),
-				overlay 140ms allow-discrete,
-				display 140ms allow-discrete;
+				opacity 200ms var(--ease-out),
+				transform 200ms var(--ease-out),
+				overlay 200ms allow-discrete,
+				display 200ms allow-discrete;
 		}
 		#lang-menu {
 			transform-origin: top right;
 		}
+		/* The three lines close into a cross while the phone menu is open. */
+		.toggle path {
+			transform-origin: 12px 12px;
+			transition:
+				transform 240ms var(--ease-out),
+				opacity 160ms ease;
+		}
+		.lang .icon {
+			transition: rotate 320ms var(--ease-out);
+		}
+		.end:has(#lang-menu:popover-open) .lang .icon {
+			rotate: 90deg;
+		}
 		#lang-menu:not(:popover-open) {
 			opacity: 0;
-			transform: translateY(-4px) scale(0.97);
+			transform: translateY(-8px) scale(0.95);
 		}
 		@starting-style {
 			#lang-menu:popover-open {
 				opacity: 0;
-				transform: translateY(-4px) scale(0.97);
+				transform: translateY(-8px) scale(0.95);
 			}
 		}
 	}
 	/* From 1024px (the first width every language fits on one line) the nav sits in the bar, so only the phone sheet fades. */
 	@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+		nav:popover-open a {
+			animation: enter 320ms var(--ease-out) calc(var(--i) * 40ms) backwards;
+		}
 		nav:not(:popover-open) {
 			opacity: 0;
 			transform: translateY(-8px);
@@ -264,6 +280,15 @@
 				transform: translateY(-8px);
 			}
 		}
+	}
+	nav:popover-open ~ .end .toggle path:nth-child(1) {
+		transform: translateY(5px) rotate(45deg);
+	}
+	nav:popover-open ~ .end .toggle path:nth-child(2) {
+		opacity: 0;
+	}
+	nav:popover-open ~ .end .toggle path:nth-child(3) {
+		transform: translateY(-5px) rotate(-45deg);
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.pause {

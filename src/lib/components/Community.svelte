@@ -30,7 +30,7 @@
 		<ul class="cards" aria-label={t.community.label}>
 			{#each themes as theme (theme.id)}
 				{@const on = ui.trial?.id === theme.id}
-				<li>
+				<li class="rise">
 					<button type="button" aria-pressed={on} onclick={(e) => reveal(e, () => ui.tryOn(on ? null : theme))}>
 						<ThemePreview {theme} />
 						<span class="name">{theme.name}</span>
@@ -39,7 +39,7 @@
 				</li>
 			{/each}
 		</ul>
-		<div class="actions">
+		<div class="actions rise">
 			<a class="btn primary" href="/themes/">{t.community.browse}</a>
 			<a class="btn" href={REPO}>{t.community.share}</a>
 			<button class="btn" type="button" disabled={!ui.trial} onclick={(e) => reveal(e, () => ui.tryOn(null))}>{t.clip.reset}</button>
@@ -108,8 +108,17 @@
 		flex-wrap: wrap;
 		gap: var(--s3);
 	}
+	.actions button {
+		transition:
+			transform 160ms var(--ease-out),
+			background-color 160ms ease,
+			opacity 160ms ease,
+			visibility 160ms;
+	}
 	.actions button:disabled {
 		visibility: hidden;
+		opacity: 0;
+		transform: scale(0.9);
 	}
 	@media (min-width: 960px) {
 		.cards {

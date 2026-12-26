@@ -1,9 +1,18 @@
 <script lang="ts">
 	import '../app.css';
-	import { ui } from '#lib/ui.svelte.js';
+	import { afterNavigate } from '$app/navigation';
+	import { rises, ui } from '#lib/ui.svelte.js';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+
+	let stop: (() => void) | undefined;
+	afterNavigate(({ from, to }) => {
+		// A jump inside the page keeps what has already moved in.
+		if (from?.url.pathname === to?.url.pathname) return;
+		stop?.();
+		stop = rises(document);
+	});
 
 	// Keeps the colors in step when the desktop flips between light and dark.
 	$effect(() => {

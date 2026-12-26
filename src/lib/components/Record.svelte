@@ -64,20 +64,22 @@
 		</div>
 
 		<div class="side">
-			<p class="fps" aria-live="polite">{fpsWords[0]}<strong>{fps}</strong>{fpsWords[1]}</p>
+			<p class="fps" aria-live="polite">{fpsWords[0]}{#key fps}<strong class="enter">{fps}</strong>{/key}{fpsWords[1]}</p>
 			<fieldset class="formats">
 				<legend class="label">{t.record.format}</legend>
-				{#each FORMATS as f (f.id)}
-					<label>
-						<input type="radio" name="format" value={f.id} bind:group={format} />
-						<span>{f.label}</span>
-					</label>
-				{/each}
+				<div class="seg slide">
+					{#each FORMATS as f (f.id)}
+						<label>
+							<input type="radio" name="format" value={f.id} bind:group={format} />
+							<span>{f.label}</span>
+						</label>
+					{/each}
+				</div>
 			</fieldset>
 			<div class="drawn">
 				<h3 class="label">{t.record.drawn}</h3>
 				<ul>
-					{#each t.record.effects as e (e.name)}<li><strong>{e.name}</strong>{e.say}</li>{/each}
+					{#each t.record.effects as e (e.name)}<li class="rise"><strong>{e.name}</strong>{e.say}</li>{/each}
 				</ul>
 			</div>
 		</div>
@@ -208,7 +210,6 @@
 		min-height: 44px;
 		padding: 0 var(--s4);
 		border-radius: 99px;
-		background: var(--surface-hi);
 		font-weight: 650;
 		transition:
 			background-color 160ms ease,
@@ -217,8 +218,17 @@
 	}
 	/* Page controls take the site accent; the mode color stays inside the demo, where the app uses it. */
 	.formats input:checked + span {
-		background: var(--accent);
 		color: var(--on-accent);
+	}
+	@supports not (anchor-scope: --picked) {
+		.formats input:checked + span {
+			background: var(--accent);
+		}
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.formats label:hover input:not(:checked) + span {
+			background: color-mix(in oklab, var(--text) 10%, transparent);
+		}
 	}
 	.formats input:focus-visible + span {
 		outline: 2px solid var(--accent);
@@ -232,6 +242,7 @@
 		font-size: var(--t-lede);
 	}
 	.fps strong {
+		display: inline-block;
 		margin-inline: 0.08em 0.14em;
 		font: 800 clamp(3.5rem, 5.4vw, 6rem) / 1 var(--font-display);
 		letter-spacing: -0.05em;

@@ -38,6 +38,19 @@
 	i {
 		display: block;
 	}
+	.win,
+	.tiles i,
+	.side i {
+		transition: scale 280ms var(--ease-out);
+	}
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		:global(:is(button, li):hover) > .win {
+			scale: 1.03;
+		}
+		:global(:is(button, li):hover) > .win :is(.tiles, .side) .on {
+			scale: 1.15;
+		}
+	}
 	.side {
 		display: grid;
 		align-content: start;

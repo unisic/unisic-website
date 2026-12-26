@@ -73,6 +73,29 @@ export const calm = {
 	}
 };
 
+/**
+ * Moves each .rise part up as it scrolls into view, once; parts that arrive together follow each other.
+ * They are only hidden while they move, so nothing depends on this to be seen.
+ */
+export function rises(root: ParentNode, visible = false) {
+	const io = new IntersectionObserver((entries) => {
+		let i = 0;
+		for (const { isIntersecting, boundingClientRect, target } of entries) {
+			if (!isIntersecting) continue;
+			io.unobserve(target);
+			if (calm.current || boundingClientRect.top < 0) continue;
+			target.animate(
+				{ opacity: [0, 1], translate: ['0 32px', '0 0'] },
+				{ duration: 640, delay: Math.min(i++, 8) * 70, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }
+			);
+		}
+	});
+	for (const el of root.querySelectorAll('.rise')) {
+		if (visible || el.getBoundingClientRect().top >= innerHeight) io.observe(el);
+	}
+	return () => io.disconnect();
+}
+
 /** Reports whether the element is on screen, so loops can stop when it is not. */
 export function inview(cb: (visible: boolean) => void, margin = '0px'): Attachment<HTMLElement> {
 	return (el) => {

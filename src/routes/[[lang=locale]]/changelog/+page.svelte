@@ -4,6 +4,7 @@
 	import Topbar from '#lib/components/Topbar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Prose from '#lib/components/Prose.svelte';
+	import { inview } from '#lib/ui.svelte.js';
 	import { SITE_URL } from '#lib/i18n/locales.js';
 	import type { PageData, PageProps } from './$types';
 
@@ -37,12 +38,18 @@
 
 	type Group = PageData['versions'][number]['groups'][number];
 
+	/** The section being read; the list beside it marks the same one. */
+	let here = $state('');
+
 	/** Opens the closed version a link points at; the browser scrolls only to what is open. */
 	function reveal(id: string) {
 		const target = document.getElementById(id);
 		const version = target?.closest('details');
 		if (!target || !version || version.open) return;
+		// No unfolding here: the page must have its full height before it scrolls.
+		version.dataset.now = '';
 		version.open = true;
+		requestAnimationFrame(() => delete version.dataset.now);
 		target.scrollIntoView();
 	}
 	const revealHash = () => reveal(location.hash.slice(1));
@@ -70,13 +77,13 @@
 <main id="main" tabindex="-1" class="wrap">
 	<header class="intro">
 		<div class="top">
-			<h1>{t.title}</h1>
+			<h1 class="enter">{t.title}</h1>
 			<nav class="langs" aria-label={t.language}>
 				<a href={WORDS.en.path} lang="en" hreflang="en" aria-current={t === WORDS.en ? 'page' : undefined}>English</a>
 				<a href={WORDS.pl.path} lang="pl" hreflang="pl" aria-current={t === WORDS.pl ? 'page' : undefined}>Polski</a>
 			</nav>
 		</div>
-		<p class="lede">{t.description}</p>
+		<p class="lede enter" style:--i={1}>{t.description}</p>
 	</header>
 
 	<div class="shell">
@@ -85,7 +92,7 @@
 			<ul>
 				{#each newest.groups as group (group.id)}
 					<li>
-						<a href="#{group.id}" data-kind={group.kind}>
+						<a href="#{group.id}" data-kind={group.kind} aria-current={here === group.id ? 'true' : undefined}>
 							<span class="dot"></span>{group.title}<span class="count">{group.items.length}</span>
 						</a>
 					</li>
@@ -105,7 +112,7 @@
 				{@render sections(newest.groups)}
 			</article>
 			{#each data.versions.slice(1) as version (version.id)}
-				<details>
+				<details class="rise">
 					<summary>
 						<h2 id={version.id}>{version.title}</h2>
 						<span class="counts">
@@ -125,7 +132,7 @@
 
 {#snippet sections(groups: Group[])}
 	{#each groups as group (group.id)}
-		<section aria-labelledby={group.id} data-kind={group.kind}>
+		<section aria-labelledby={group.id} data-kind={group.kind} {@attach inview((v) => v && (here = group.id), '-64px 0px -70% 0px')}>
 			<h3 id={group.id}>
 				<span class="dot"></span>{group.title}<span class="count">{group.items.length}</span>
 			</h3>
@@ -257,6 +264,16 @@
 		text-decoration: none;
 		transition: background-color 150ms ease;
 	}
+	.side .dot {
+		transition: scale 200ms var(--ease-out);
+	}
+	.side a[aria-current] {
+		background: var(--surface-hi);
+	}
+	.side a[aria-current] .dot,
+	.side a:hover .dot {
+		scale: 1.5;
+	}
 	.side p {
 		margin: var(--s4) 0 var(--s2);
 		color: var(--muted);
@@ -336,13 +353,49 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 2;
-		transition: transform 150ms ease;
+		transition: transform 280ms var(--ease-out);
 	}
 	details[open] summary svg {
 		transform: rotate(180deg);
 	}
 	details[open] {
 		margin-bottom: var(--s7);
+	}
+	summary:active {
+		background: var(--surface-hi);
+	}
+	/* Browsers that cannot animate to an automatic height only fade the notes in. */
+	details::details-content {
+		opacity: 0;
+	}
+	details[open]::details-content {
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		details {
+			interpolate-size: allow-keywords;
+			transition: margin-bottom 360ms var(--ease-out);
+		}
+		details::details-content {
+			height: 0;
+			overflow: clip;
+			transition:
+				height 360ms var(--ease-out),
+				opacity 280ms ease,
+				content-visibility 360ms allow-discrete;
+		}
+		details[open]::details-content {
+			height: auto;
+		}
+		details:global([data-now])::details-content {
+			transition: none;
+		}
+		summary:hover svg {
+			translate: 0 3px;
+		}
+		details[open] summary:hover svg {
+			translate: 0 -3px;
+		}
 	}
 	.counts {
 		display: flex;

@@ -18,7 +18,7 @@
 	<div class="wrap stack">
 		<ol class="flow">
 			{#each t.share.steps as step, i (i)}
-				<li>
+				<li class="rise">
 					{step}{#if i < t.share.steps.length - 1}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>{/if}
 				</li>
 			{/each}
@@ -28,11 +28,11 @@
 			<div class="hosts">
 				<h3>{t.share.hosts}</h3>
 				<ul>
-					{#each hosts as host (host)}<li>{host}</li>{/each}
+					{#each hosts as host (host)}<li class="rise">{host}</li>{/each}
 				</ul>
 			</div>
 
-			<section class="live" data-ui aria-labelledby="live-title">
+			<section class="live rise" data-ui aria-labelledby="live-title">
 				<div class="head">
 					<h3 id="live-title">{t.share.history}</h3>
 					<span class="label">{ui.captures.length} / 8</span>

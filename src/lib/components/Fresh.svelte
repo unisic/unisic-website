@@ -2,7 +2,9 @@
 	import Chapter from './Chapter.svelte';
 	import { changelog } from '#lib/i18n/locales.js';
 	import { BETA } from '#lib/release.js';
-	import { inview } from '#lib/ui.svelte.js';
+	import { calm, inview } from '#lib/ui.svelte.js';
+	import { Tween } from 'svelte/motion';
+	import { quintOut } from 'svelte/easing';
 	import type { Dictionary } from '#lib/i18n/en.js';
 	import { page } from '$app/state';
 
@@ -16,6 +18,20 @@
 	];
 
 	let seen = $state(false);
+	/** 0 is the old app, 1 the new one. It starts at 1, so the page is right without the count. */
+	const fall = new Tween(1, { duration: 1400, easing: quintOut });
+	let counted = false;
+	function count(visible: boolean) {
+		if (!visible || counted) return;
+		counted = true;
+		if (calm.current) return;
+		fall.set(0, { duration: 0 });
+		fall.target = 1;
+	}
+	const at = (m: (typeof MEASURED)[number]) => {
+		const n = m.old + (m.now - m.old) * fall.current;
+		return m.unit === 's' ? Math.round(n * 100) / 100 : Math.round(n);
+	};
 	const say = (n: number, unit: string) => `${n.toLocaleString(page.data.lang)}\u00a0${unit}`;
 </script>
 
@@ -25,7 +41,7 @@
 			{#each MEASURED as m, i (i)}
 				<div class="item">
 					<dt>{t.fresh.measured[i]}</dt>
-					<dd class="now rise"><strong>{say(m.now, m.unit)}</strong></dd>
+					<dd class="now rise" {@attach i ? undefined : inview(count)}><strong>{say(at(m), m.unit)}</strong></dd>
 					<dd class="then">
 						<span>0.9.0</span><i class="new" style:--w={m.now / m.old}></i>
 						<span>0.8.11</span><i></i>
@@ -34,7 +50,7 @@
 				</div>
 			{/each}
 		</dl>
-		<div class="foot">
+		<div class="foot rise">
 			<div class="links">
 				{#if BETA}<a class="btn" href={BETA}>{t.fresh.beta}</a>{/if}
 				<a class="btn" class:plain={BETA} href={changelog(page.data.lang)}>{t.fresh.changes}</a>

@@ -41,6 +41,12 @@
 		width: 14px;
 		height: 14px;
 		background: var(--mode);
+		transition: scale 200ms var(--ease-out);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.frame:hover i {
+			scale: 1.5;
+		}
 	}
 	.nw { left: -8px; top: -8px; }
 	.ne { right: -8px; top: -8px; }

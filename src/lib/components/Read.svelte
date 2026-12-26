@@ -59,7 +59,7 @@
 			</div>
 		</div>
 
-		<div class="qr" data-shown={shown}>
+		<div class="qr rise" data-shown={shown}>
 			<div class="code">
 				<svg viewBox="4 4 25 25" shape-rendering="crispEdges" role="img" aria-label={t.read.qr}>
 					<path d={QR} stroke="currentColor" stroke-width="1" fill="none" />

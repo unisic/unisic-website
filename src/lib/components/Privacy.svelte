@@ -16,7 +16,7 @@
 	lede={t.privacy.lede}
 >
 	<div class="grid wrap">
-		<div class="wire panel" data-ui data-on={updates}>
+		<div class="wire panel rise" data-ui data-on={updates}>
 			<div class="ends" aria-hidden="true">
 				<span class="node">Unisic</span>
 				<span class="line"></span>
@@ -25,15 +25,15 @@
 
 			<ol class="log" aria-label={t.privacy.log}>
 				{#if updates}
-					{#each t.privacy.when as when (when)}
-						<li>
+					{#each t.privacy.when as when, i (when)}
+						<li class="enter" style:--i={i}>
 							<span class="when">{when}</span>
 							<code>GET {#each PATH as seg, i (i)}/{seg}<wbr />{/each}</code>
 							<span class="ok">200</span>
 						</li>
 					{/each}
 				{:else}
-					<li class="none">{t.privacy.none}</li>
+					<li class="none enter">{t.privacy.none}</li>
 				{/if}
 			</ol>
 
@@ -54,7 +54,7 @@
 		</div>
 
 		<div class="side">
-			<p>{t.privacy.uploads}</p>
+			<p class="rise">{t.privacy.uploads}</p>
 			<a href="/docs/introduction/#privacy">{t.privacy.sent}</a>
 		</div>
 	</div>
@@ -86,10 +86,18 @@
 		position: relative;
 		height: 4px;
 		background: var(--line-strong);
-		transition: opacity 200ms ease;
 	}
-	[data-on='false'] .line {
-		opacity: 0.35;
+	/* The connection reaches the server only while the check is on. */
+	.line::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--mode);
+		transform-origin: left;
+		transition: transform 420ms var(--ease-out);
+	}
+	[data-on='false'] .line::after {
+		transform: scaleX(0);
 	}
 	.log {
 		display: grid;
@@ -155,7 +163,9 @@
 		height: 26px;
 		border-radius: 99px;
 		background: var(--surface-hi);
-		transition: background-color 180ms ease;
+		transition:
+			background-color 180ms ease,
+			box-shadow 180ms ease;
 	}
 	.switch .track i {
 		position: absolute;
@@ -165,7 +175,9 @@
 		height: 20px;
 		border-radius: 50%;
 		background: var(--text);
-		transition: transform 180ms var(--ease-out);
+		transition:
+			transform 220ms var(--ease-out),
+			scale 160ms var(--ease-out);
 	}
 	.switch[aria-checked='true'] .track {
 		background: var(--mode);
@@ -185,7 +197,12 @@
 		border-radius: var(--r1);
 	}
 	.switch:active .track i {
-		scale: 0.96;
+		scale: 0.85;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.switch:hover .track {
+			box-shadow: 0 0 0 4px color-mix(in oklab, var(--text) 12%, transparent);
+		}
 	}
 
 	.side {

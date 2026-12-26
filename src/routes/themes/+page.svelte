@@ -4,7 +4,7 @@
 	import Footer from '#lib/components/Footer.svelte';
 	import ThemePreview from '#lib/components/ThemePreview.svelte';
 	import { RAW, REPO, load, type CommunityTheme } from '#lib/community.js';
-	import { reveal, ui } from '#lib/ui.svelte.js';
+	import { reveal, rises, ui } from '#lib/ui.svelte.js';
 	import { onMount } from 'svelte';
 
 	const description = 'Color themes for Unisic made and shared by its users. Install one in a click, or submit your own.';
@@ -38,8 +38,8 @@
 <Topbar />
 <main id="main" tabindex="-1" class="wrap">
 	<header class="intro">
-		<h1>Community themes</h1>
-		<p class="lede">
+		<h1 class="enter">Community themes</h1>
+		<p class="lede enter" style:--i={1}>
 			Themes other Unisic users made and shared. Install opens Unisic and asks before it adds the theme. Made one in
 			Settings, Appearance, Make a theme? <a href={REPO}>Submit it</a>.
 		</p>
@@ -53,10 +53,10 @@
 	{:else if themes.length === 0}
 		<p class="note">No themes yet. <a href={REPO}>Be the first to submit one.</a></p>
 	{:else}
-		<ul class="grid">
+		<ul class="grid" {@attach (el) => rises(el, true)}>
 			{#each themes as t (t.id)}
 				{@const on = ui.trial?.id === t.id}
-				<li class="panel card">
+				<li class="panel card rise">
 					<ThemePreview theme={t} />
 					<div class="meta">
 						<h2>{t.name}</h2>

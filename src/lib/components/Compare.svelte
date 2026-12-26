@@ -49,7 +49,7 @@
 	lede={t.compare.lede}
 >
 	<div class="wrap">
-		<label class="vs">
+		<label class="vs rise">
 			{t.compare.vs}
 			<select bind:value={vs}>
 				{#each TOOLS.slice(1) as tool, i (tool.name)}<option value={i + 1}>{tool.name}</option>{/each}
@@ -100,7 +100,7 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="foot">{@html t.compare.footHtml}</p>
+		<p class="foot rise">{@html t.compare.footHtml}</p>
 	</div>
 </Chapter>
 
@@ -237,6 +237,13 @@
 		color: var(--text);
 		font: inherit;
 		line-height: var(--lh-ui);
+	}
+	select {
+		cursor: pointer;
+		transition: background-color 150ms ease;
+	}
+	select:hover {
+		background: var(--surface-hi);
 	}
 	select:focus-visible {
 		outline: 2px solid var(--mode);

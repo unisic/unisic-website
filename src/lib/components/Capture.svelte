@@ -42,8 +42,8 @@
 		<Frame src={shot('capture')} width={1400} height={925} alt={t.capture.alt} />
 		</div>
 
-		<div class="scroll panel" data-run={run && !ui.paused} {@attach inview((v) => (run = v))}>
-			<div class="rise">
+		<div class="scroll panel rise" data-run={run && !ui.paused} {@attach inview((v) => (run = v))}>
+			<div>
 				<h3>{t.capture.scroll}</h3>
 				<p class="caption">{@html t.capture.captionHtml}</p>
 			</div>
@@ -91,6 +91,13 @@
 	}
 	.modes kbd {
 		margin-left: auto;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.modes li:hover kbd {
+			background: var(--accent);
+			color: var(--on-accent);
+			transform: translateY(3px);
+		}
 	}
 	.modes span {
 		flex: 0 0 100%;

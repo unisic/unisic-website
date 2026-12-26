@@ -29,12 +29,12 @@
 <section class="hero" aria-labelledby="hero-title">
 	<div class="wrap">
 		<h1 id="hero-title" style:--n={widest}>
-			{#each t.hero.title as line, i (i)}<span>{line}{' '}</span>{/each}
+			{#each t.hero.title as line, i (i)}<span class="enter" style:--i={i}>{line}{' '}</span>{/each}
 		</h1>
 		<div class="pitch">
-			<p class="lede"><strong>{t.hero.what}</strong> {t.hero.lede}</p>
-			<div class="term">
-				<div class="bar" role="group" aria-label={t.hero.platform}>
+			<p class="lede enter" style:--i={2}><strong>{t.hero.what}</strong> {t.hero.lede}</p>
+			<div class="term enter" style:--i={3}>
+				<div class="bar slide" role="group" aria-label={t.hero.platform}>
 					<button type="button" aria-pressed={os === 'linux'} onclick={() => (os = 'linux')}>{@render linuxLogo()}Linux</button>
 					<button type="button" aria-pressed={os === 'macos'} onclick={() => (os = 'macos')}>{@render appleLogo()}macOS</button>
 					<button type="button" aria-pressed={os === 'windows'} onclick={() => (os = 'windows')}>{@render windowsLogo()}Windows</button>
@@ -67,11 +67,11 @@
 	<Overlay words={t.overlay} />
 
 	<div class="runs wrap">
-		<p class="desks">
+		<p class="desks rise">
 			{t.hero.runsOn}
 			{DESKTOPS.join(', ')}, <a href="/docs/compositors/">{t.hero.more}</a>.
 		</p>
-		<div class="foot">
+		<div class="foot rise">
 			<ul class="facts">
 				{#each t.hero.facts as fact (fact)}<li>{fact}</li>{/each}
 				<li>v{VERSION}, {RELEASED}</li>
@@ -123,6 +123,8 @@
 	}
 
 	.bar {
+		--slide-r: 0;
+		--slide-bg: var(--surface);
 		display: flex;
 	}
 	.bar button {
@@ -151,8 +153,19 @@
 	.bar button[aria-pressed='true'] {
 		color: var(--text);
 	}
-	.bar button[aria-pressed='true'] {
-		background: var(--surface);
+	@supports not (anchor-scope: --picked) {
+		.bar button[aria-pressed='true'] {
+			background: var(--surface);
+		}
+	}
+	.bar .win {
+		transition: scale 200ms var(--ease-out);
+	}
+	.bar button:hover .win {
+		scale: 1.15;
+	}
+	.bar button:active .win {
+		scale: 0.9;
 	}
 	.win {
 		width: 18px;
@@ -168,9 +181,22 @@
 	}
 	.pane {
 		grid-area: 1 / 1;
+		transition:
+			opacity 240ms var(--ease-out),
+			translate 240ms var(--ease-out),
+			visibility 240ms;
 	}
+	/* The old pane goes at once, so two texts never lie on top of each other. */
 	.pane.off {
 		visibility: hidden;
+		opacity: 0;
+		translate: 0 12px;
+		transition: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.pane {
+			translate: none;
+		}
 	}
 	.body {
 		display: flex;

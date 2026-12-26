@@ -41,14 +41,14 @@
 <footer class="foot field">
 	<div class="wrap">
 		<div class="close">
-			<img class="uni" src="/img/uni.webp?v=2" alt={words.mascot} width="376" height="568" loading="lazy" decoding="async" />
+			<img class="uni rise" src="/img/uni.webp?v=2" alt={words.mascot} width="376" height="568" loading="lazy" decoding="async" />
 			<nav class="groups" aria-label={words.label}>
 				{#each groups as g (g.title)}
-					<div>
+					<div class="rise">
 						<h3>{g.title}</h3>
 						<ul>
 							{#each g.links as l (l.href)}
-								<li><a href={l.href}>{l.text}</a></li>
+								<li><a class="draw" href={l.href}>{l.text}</a></li>
 							{/each}
 						</ul>
 					</div>
@@ -62,7 +62,9 @@
 			{/if}
 		</p>
 	</div>
-	<a class="name" href="{root}#main" aria-label="Unisic">Unisic</a>
+	<a class="name" href="{root}#main" aria-label="Unisic"
+		>{#each 'Unisic' as letter, i (i)}<span class="rise">{letter}</span>{/each}</a
+	>
 </footer>
 
 <style>
@@ -77,6 +79,8 @@
 	}
 	.uni {
 		width: clamp(150px, 22vw, 320px);
+		transform-origin: 50% 100%;
+		transition: transform 420ms var(--ease-out);
 	}
 	.groups {
 		display: grid;
@@ -99,8 +103,26 @@
 		outline-color: var(--on-accent);
 	}
 	@media (hover: hover) and (pointer: fine) {
-		.groups a:hover {
-			text-decoration: underline;
+		.uni:hover {
+			transform: rotate(-4deg) scale(1.03);
+		}
+		.name span:hover {
+			transform: translateY(-6%);
+		}
+	}
+	.uni:active {
+		transform: scale(1.04, 0.94);
+	}
+	.name span {
+		display: inline-block;
+		text-indent: 0;
+		transition: transform 320ms var(--ease-out);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.uni,
+		.name span {
+			transition: none;
+			transform: none;
 		}
 	}
 	.legal {
