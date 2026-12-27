@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Chapter from './Chapter.svelte';
-	import { inview } from '#lib/ui.svelte.js';
 	import { VERSION } from '#lib/release.js';
 	import type { Dictionary } from '#lib/i18n/en.js';
 
@@ -36,7 +35,6 @@
 
 	let { t }: { t: Dictionary } = $props();
 
-	let shown = $state(false);
 	// Phones show Unisic beside one other tool, picked here, so the table fits without a sideways scroll.
 	let vs = $state(1);
 	// The check date never breaks at its hyphens.
@@ -57,12 +55,10 @@
 		</label>
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex: a scrolling region must take focus so keyboard users can scroll it -->
 		<div
-			class="scroller"
+			class="scroller rise"
 			role="region"
 			aria-labelledby="compare-caption"
 			tabindex="0"
-			data-shown={shown}
-			{@attach inview((v) => v && (shown = true), '0px 0px -15% 0px')}
 		>
 			<table>
 				<caption id="compare-caption">{caption[0]}<span class="date">{caption[1]}</span>{caption[2]}</caption>
@@ -78,7 +74,7 @@
 				</thead>
 				<tbody>
 					{#each t.compare.rows as row, r (r)}
-						<tr style:--r={r}>
+						<tr>
 							<th scope="row">{row.feature}</th>
 							{#each MARKS[r] as mark, i (i)}
 								<td class:us={i === 0} class:off={i > 0 && i !== vs}>
@@ -133,10 +129,17 @@
 		padding: var(--s3) var(--s4);
 		text-align: left;
 		vertical-align: top;
-		border-bottom: 1px solid var(--line);
+		background: var(--row);
 	}
-	tbody tr:last-child > * {
-		border-bottom: 0;
+	/* Every cell paints its row's color, so the feature column stays opaque when it sticks. */
+	tr {
+		--row: var(--bg);
+	}
+	tbody tr:nth-child(odd) {
+		--row: var(--surface);
+	}
+	tbody > tr > * {
+		transition: background-color 150ms ease;
 	}
 	thead th {
 		vertical-align: bottom;
@@ -164,19 +167,15 @@
 		left: 0;
 		z-index: 1;
 		min-width: clamp(120px, 30vw, 184px);
-		background: var(--bg);
 		font-weight: 600;
-		box-shadow: 1px 0 0 var(--line);
 	}
 	thead td {
 		position: sticky;
 		left: 0;
 		z-index: 1;
-		background: var(--bg);
-		box-shadow: 1px 0 0 var(--line);
 	}
 	.us {
-		background: color-mix(in oklab, var(--text) 4%, var(--bg));
+		background: color-mix(in oklab, var(--text) 4%, var(--row));
 	}
 	.mark {
 		display: inline-flex;
@@ -281,11 +280,7 @@
 			position: sticky;
 			top: 60px;
 			z-index: 2;
-			background: var(--bg);
 			box-shadow: 0 1px 0 var(--line);
-		}
-		thead .us {
-			background: color-mix(in oklab, var(--text) 4%, var(--bg));
 		}
 	}
 	/* The longest words (de, nl, ru) need the side padding on the narrowest phones. */
@@ -293,6 +288,16 @@
 		th,
 		td {
 			padding-inline: 3px;
+		}
+	}
+	/* Below that they split where the browser has no hyphenation for the language. */
+	@media (max-width: 359px) {
+		table {
+			table-layout: fixed;
+			overflow-wrap: break-word;
+		}
+		thead td {
+			width: 40%;
 		}
 	}
 	@media (min-width: 760px) {
@@ -308,27 +313,11 @@
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		tbody tr:hover > * {
-			background-color: var(--surface);
+		tbody tr:hover {
+			--row: color-mix(in oklab, var(--text) 4%, var(--surface-hi));
 		}
 		thead a:hover span {
 			color: var(--text);
-		}
-	}
-
-	@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-		tbody td {
-			opacity: 0;
-			transform: translateY(4px);
-			transition:
-				opacity 280ms var(--ease-out),
-				transform 280ms var(--ease-out),
-				background-color 150ms ease;
-			transition-delay: calc(var(--r) * 45ms + 150ms), calc(var(--r) * 45ms + 150ms), 0ms;
-		}
-		[data-shown='true'] tbody td {
-			opacity: 1;
-			transform: none;
 		}
 	}
 </style>

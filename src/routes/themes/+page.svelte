@@ -59,13 +59,15 @@
 				<li class="panel card rise">
 					<ThemePreview theme={t} />
 					<div class="meta">
-						<h2>{t.name}</h2>
-						<p>by {t.author} · {t.isDark ? 'Dark' : 'Light'}</p>
+						<div>
+							<h2>{t.name}</h2>
+							<p>by {t.author} · {t.isDark ? 'Dark' : 'Light'}</p>
+						</div>
+						<a href="{RAW}/themes/{t.id}.json">View file</a>
 					</div>
 					<div class="actions">
 						<a class="btn primary" href="unisic://theme/{t.id}">Install</a>
 						<button class="btn" type="button" aria-pressed={on} onclick={(e) => reveal(e, () => ui.tryOn(on ? null : t))}>{on ? 'Stop trying' : 'Try it here'}</button>
-						<a class="btn" href="{RAW}/themes/{t.id}.json">View file</a>
 					</div>
 				</li>
 			{/each}
@@ -115,6 +117,20 @@
 		display: grid;
 		gap: var(--s4);
 		padding: var(--s4);
+	}
+	.meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--s3);
+	}
+	.meta a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--text);
+		font-size: var(--t-small);
+		white-space: nowrap;
 	}
 	.meta h2 {
 		font-size: inherit;

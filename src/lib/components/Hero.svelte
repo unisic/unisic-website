@@ -113,6 +113,7 @@
 	}
 	.pitch {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--s6) var(--s8);
 		margin-block: clamp(1.5rem, 2.4vw, 2.25rem);
 	}
@@ -147,6 +148,12 @@
 	@media (max-width: 400px) {
 		.bar button {
 			padding: 0 var(--s3);
+		}
+	}
+	/* Three tabs with their icons are wider than the narrowest phones. */
+	@media (max-width: 360px) {
+		.bar .win {
+			display: none;
 		}
 	}
 	.bar button:hover,
@@ -292,6 +299,8 @@
 		.pitch,
 		.runs {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+		.runs {
 			align-items: end;
 		}
 		.foot {

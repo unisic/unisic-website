@@ -90,9 +90,9 @@
 	}
 	.live {
 		display: grid;
-		align-content: start;
+		grid-template-rows: auto 1fr;
 		gap: var(--s4);
-		min-height: 320px;
+		min-height: 220px;
 		padding: clamp(1.25rem, 2.4vw, 2.25rem);
 		background: var(--bg);
 		color: var(--text);
@@ -109,6 +109,7 @@
 	.thumbs {
 		display: flex;
 		flex-wrap: wrap;
+		align-content: start;
 		gap: var(--s3);
 		margin: 0;
 		padding: 0;
@@ -131,6 +132,9 @@
 	@media (min-width: 900px) {
 		.cols {
 			grid-template-columns: 1fr 1.6fr;
+		}
+		.live {
+			min-height: 320px;
 		}
 	}
 

@@ -87,6 +87,19 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
 		gap: var(--s6);
 	}
+	/* Phones: the longest group stands beside the two short ones. */
+	@media (max-width: 620px) {
+		.groups {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--s6) var(--s4);
+			hyphens: auto;
+			hyphenate-limit-chars: 12 4 4;
+			overflow-wrap: anywhere;
+		}
+		.groups > :nth-child(2) {
+			grid-row: span 2;
+		}
+	}
 	.groups ul {
 		display: grid;
 		margin: var(--s3) 0 0;

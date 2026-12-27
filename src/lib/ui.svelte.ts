@@ -86,7 +86,7 @@ export function rises(root: ParentNode, visible = false) {
 			if (calm.current || boundingClientRect.top < 0) continue;
 			target.animate(
 				{ opacity: [0, 1], translate: ['0 32px', '0 0'] },
-				{ duration: 640, delay: Math.min(i++, 8) * 70, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }
+				{ duration: 480, delay: Math.min(i++, 4) * 50, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }
 			);
 		}
 	});

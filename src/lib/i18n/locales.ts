@@ -24,3 +24,6 @@ export const changelog = (lang: Locale) => (lang === 'pl' ? '/pl/changelog/' : '
 
 /** How wide a headline runs, in letters: Chinese characters take two, Cyrillic a little over one. Sizes headlines to fit two lines. */
 export const letters = (text: string) => [...text].reduce((n, c) => n + (c > '\u2e80' ? 2 : c > '\u0400' && c < '\u0500' ? 1.15 : 1), 0);
+
+/** The longest run of letters that cannot break: lines break at spaces, hyphens and between Chinese characters. */
+export const longest = (text: string) => Math.max(1, ...text.split(/[\s\-\u2e80-\uffff]+/).map(letters));
