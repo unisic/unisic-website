@@ -27,7 +27,9 @@ The install commands fetch `/install.sh`, the script from the Unisic repository.
 
 Each page is a Markdown file in `content/docs/`, with front matter for its title, description, group and order. `src/lib/server/docs.ts` reads them at build time, renders them with `marked`, highlights the code blocks and collects the table of contents and the filter index. The browser gets the rendered HTML and the filter index (titles and headings), not `marked` or the highlighter.
 
-Pages live at `/docs/<file name>/`, with the trailing slash the old site used. A new file shows up in the sidebar and the overview on the next build.
+Pages live at `/docs/<file name>/`, with the trailing slash the old site used. A new file shows up in the sidebar, the overview, the sitemap and `/llms.txt` on the next build.
+
+`/llms.txt` sums up the site for AI assistants. `src/routes/llms.txt/+server.ts` writes it at build time; its docs list and version follow the site, the rest of the text is edited there.
 
 ## Changelog
 
