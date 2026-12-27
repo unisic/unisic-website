@@ -4,11 +4,41 @@
 **New**
 - **Automatic marks in Dota 2, Rocket League and War Thunder**: the clip settings now mark your kills and deaths in Dota 2 and War Thunder and your team's goals in Rocket League, next to Counter-Strike 2 and League of Legends. Dota 2 needs `-gamestateintegration` in its launch options in Steam, War Thunder your name in the game typed in the clip settings. Not tried in a real match yet.
 - **Clips in a small window on top**: picture in picture for clips and recordings, opened from the Clips page or the History menu. It plays in a loop with play, seek and mute and stays above the other windows. On GNOME with Wayland it is an ordinary window.
+- **Compression in the editor and the trim window**: pick None, Low, Medium, High or Highest before you save. In the editor it is in the Save menu and counts for saving, Save as and Upload; a PNG then gets fewer colors. In the trim window it is under Saving and lowers the picture and the sound, for MP4, WebM and GIF. At High a clip usually ends up at a third of its size or less.
+- **Smaller files from Settings**: video quality goes down to 5%, image quality down to 1%, and screenshots can be saved as PNG with 256 colors, often about half the size of a full PNG. It needs `ffmpeg`, and a picture with soft transparent edges stays a full PNG.
+- **Shift makes a square area**: hold it while you drag an area, or while you pull one by a corner, for screenshots, recordings and reading text. The square stops at the edge of the screen; let Shift go and the area is free again.
+- **GIF recordings as animated WebP**: on the Record page, under GIF, Format picks GIF or WebP. In our test a WebP of the same clip was 2.5 to 7 times smaller, depending on the quality, and it keeps all the colors. GIF stays the default, because some programs show only the first picture of a WebP. A WebP cannot be trimmed in Unisic, and it opens in the system's viewer.
+
+**Improved**
+- **From a test build to the release**: a test build now moves to a beta or a stable release as soon as that is newer than the build, and stays on the Test builds channel. Before, a beta counted as older than every test build of the same version. Works from the first build that has this change.
+- **Screen readers get more**: the buttons, switches, sliders, lists and text fields have names, sliders and lists say their value, and a text field gives its text and cursor. A password field never gives its text. Not tried with a screen reader yet, only by reading what the app hands to it on Linux.
+
+**Fixed**
+- **A chosen application was recorded twice**: with the system sound and a chosen application both on, the application was in the mix twice, louder or hollow. It is there once now.
+- **LT and RT on Linux**: the triggers of an Xbox controller can be part of a shortcut. Not tried on a real controller yet.
+- **Sound in the trim preview on macOS**: the preview was silent there. Not tried on a Mac yet.
+- **Auto-redact missed values named like `DB_PASSWORD` or `SECRET_KEY`**: a password or token whose name has something in front of it, as in `DB_PASSWORD=`, `GITHUB_TOKEN=` or `STRIPE_API_KEY=` in an .env file, could be missing from the list and stay readable, and so could a short `SECRET_KEY=`. They are found now.
+- **Ctrl+C did not end a screenshot from the terminal**: `unisic --region --output file.png` and the other captures with `--output` ignored Ctrl+C and `kill` until the capture was over. They end at once now, and no file is written.
 
 ### Polski
 **Nowe**
 - **Automatyczne znaczniki w Dota 2, Rocket League i War Thunder**: ustawienia klipów oznaczają teraz także Twoje zabójstwa i śmierci w Dota 2 i War Thunder oraz gole Twojej drużyny w Rocket League, obok Counter-Strike 2 i League of Legends. Dota 2 wymaga `-gamestateintegration` w opcjach uruchamiania na Steamie, a War Thunder Twojej nazwy z gry wpisanej w ustawieniach klipów. Jeszcze niesprawdzone w prawdziwym meczu.
 - **Klipy w małym okienku na wierzchu**: obraz w obrazie dla klipów i nagrań, otwierany ze strony Klipy albo z menu w Historii. Odtwarza w pętli, ma pauzę, przewijanie i wyciszenie i zostaje nad innymi oknami. W GNOME na Waylandzie to zwykłe okno.
+- **Kompresja w edytorze i w oknie przycinania**: przed zapisem wybierz Brak, Mała, Średnia, Duża albo Największa. W edytorze jest w menu zapisu i działa przy zapisie, Zapisz jako i wysyłaniu; PNG dostaje wtedy mniej kolorów. W oknie przycinania jest w części Zapis i obniża jakość obrazu i dźwięku, dla MP4, WebM i GIF. Przy Dużej klip ma zwykle jedną trzecią rozmiaru albo mniej.
+- **Mniejsze pliki z ustawień**: jakość wideo schodzi do 5%, jakość obrazu do 1%, a zrzuty można zapisywać jako PNG z 256 kolorami, często około połowy pełnego PNG. Wymaga to `ffmpeg`, a obraz z miękkimi przezroczystymi krawędziami zostaje pełnym PNG.
+- **Shift robi kwadrat**: przytrzymaj go, gdy zaznaczasz obszar albo ciągniesz go za róg, przy zrzutach, nagraniach i odczycie tekstu. Kwadrat zatrzymuje się na krawędzi ekranu, a po puszczeniu Shift obszar jest znowu dowolny.
+- **Nagrania GIF jako animowany WebP**: na stronie Nagrywaj, w trybie GIF, Format pozwala wybrać GIF albo WebP. W naszym teście WebP z tego samego klipu był od 2,5 do 7 razy mniejszy, zależnie od jakości, i zachowuje wszystkie kolory. Domyślny zostaje GIF, bo niektóre programy pokazują tylko pierwszą klatkę WebP. WebP nie da się przyciąć w Unisic i otwiera się w systemowej przeglądarce obrazów.
+
+**Ulepszone**
+- **Z wydania testowego na betę i wersję stabilną**: wydanie testowe przechodzi teraz na betę albo wersję stabilną, gdy tylko jest od niego nowsza, i zostaje w kanale wydań testowych. Wcześniej beta uchodziła za starszą od każdego wydania testowego tej samej wersji. Działa od pierwszego wydania z tą zmianą.
+- **Więcej dla czytników ekranu**: przyciski, przełączniki, suwaki, listy i pola tekstowe mają nazwy, suwaki i listy podają wartość, a pole tekstowe swój tekst i kursor. Pole hasła nigdy nie podaje tekstu. Jeszcze niesprawdzone z czytnikiem ekranu, tylko przez odczyt tego, co aplikacja mu przekazuje na Linuksie.
+
+**Naprawione**
+- **Wybrana aplikacja nagrywała się dwa razy**: przy włączonym dźwięku systemu i wybranej aplikacji była ona w miksie podwójnie, głośniejsza albo głucha. Teraz jest raz.
+- **LT i RT na Linuksie**: spusty pada Xbox mogą być częścią skrótu. Jeszcze niesprawdzone na prawdziwym padzie.
+- **Dźwięk w podglądzie przycinania na macOS**: podgląd był tam niemy. Jeszcze niesprawdzone na Macu.
+- **„Zamaż automatycznie" pomijało wartości o nazwach jak `DB_PASSWORD` czy `SECRET_KEY`**: hasło albo token z czymś przed nazwą, jak `DB_PASSWORD=`, `GITHUB_TOKEN=` czy `STRIPE_API_KEY=` w pliku .env, mogło nie trafić na listę i zostać widoczne, tak samo krótki `SECRET_KEY=`. Teraz są wykrywane.
+- **Ctrl+C nie kończyło zrzutu z terminala**: `unisic --region --output plik.png` i inne zrzuty z `--output` ignorowały Ctrl+C i `kill`, dopóki zrzut trwał. Teraz kończą się od razu i nie zapisują pliku.
 
 ## 0.9.0-beta
 
