@@ -41,6 +41,7 @@ export const en = {
 			bug: 'Report a bug',
 			docs: 'Documentation',
 			kofi: 'Support on Ko-fi',
+			card: 'Support by card',
 			themes: 'Community themes',
 			signing: 'Code signing policy',
 			privacy: 'Privacy policy'

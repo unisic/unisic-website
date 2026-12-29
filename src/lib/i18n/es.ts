@@ -36,6 +36,7 @@ export default {
 			bug: 'Informar de un error',
 			docs: 'Documentación',
 			kofi: 'Apóyanos en Ko-fi',
+			card: 'Apóyanos con tarjeta',
 			themes: 'Temas de la comunidad',
 			signing: 'Política de firma de código',
 			privacy: 'Política de privacidad'

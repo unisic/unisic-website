@@ -36,6 +36,7 @@ export default {
 			bug: 'Fehler melden',
 			docs: 'Dokumentation',
 			kofi: 'Auf Ko-fi unterstützen',
+			card: 'Per Karte unterstützen',
 			themes: 'Community-Farbschemata',
 			signing: 'Richtlinie zur Codesignierung',
 			privacy: 'Datenschutzerklärung'

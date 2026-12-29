@@ -36,6 +36,7 @@ export default {
 			bug: '回報錯誤',
 			docs: '說明文件',
 			kofi: '在 Ko-fi 上贊助',
+			card: '信用卡贊助',
 			themes: '社群主題',
 			signing: '程式碼簽署政策',
 			privacy: '隱私權政策'

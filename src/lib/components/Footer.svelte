@@ -32,7 +32,8 @@
 			links: [
 				{ href: 'https://discord.gg/U2Eyw6xQBz', text: 'Discord' },
 				{ href: '/themes/', text: words.themes },
-				{ href: 'https://ko-fi.com/unisic', text: words.kofi }
+				{ href: 'https://ko-fi.com/unisic', text: words.kofi },
+				{ href: 'https://buy.stripe.com/8x228revfeTdbEDcbx3cc00', text: words.card }
 			]
 		}
 	]);
