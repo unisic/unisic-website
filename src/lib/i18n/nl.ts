@@ -37,6 +37,7 @@ export default {
 			docs: 'Documentatie',
 			support: 'Steun Unisic',
 			sponsor: 'Steun via GitHub Sponsors',
+			stripe: 'Steun via Stripe',
 			themes: 'Communitythema’s',
 			signing: 'Beleid voor codeondertekening',
 			privacy: 'Privacybeleid'
@@ -47,8 +48,9 @@ export default {
 		lede: 'Unisic is gratis, zonder betaald abonnement, zonder account en zonder telemetrie. Bespaart het je tijd, dan kun je het werk eraan steunen.',
 		notes: [
 			'Jij kiest het bedrag.',
-			'Je betaalt één keer of elke maand. Een maandelijkse betaling zeg je op wanneer je wilt.',
-			'GitHub regelt de betaling, dus je hebt een GitHub-account nodig. Je kaartnummer komt nooit bij ons.',
+			'GitHub Sponsors is de beste manier: persoonlijke accounts betalen geen kosten, dus het hele bedrag komt bij ons aan. Je hebt een GitHub-account nodig en betaalt één keer of elke maand.',
+			'Stripe werkt zonder account, voor een eenmalige betaling, maar houdt kosten in.',
+			'Je kaartnummer komt nooit bij ons.',
 			'Iedereen krijgt dezelfde Unisic, met of zonder steun.'
 		]
 	},

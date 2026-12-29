@@ -37,6 +37,7 @@ export default {
 			docs: 'Documentation',
 			support: 'Soutenir Unisic',
 			sponsor: 'Soutenir sur GitHub Sponsors',
+			stripe: 'Soutenir avec Stripe',
 			themes: 'Thèmes de la communauté',
 			signing: 'Politique de signature du code',
 			privacy: 'Politique de confidentialité'
@@ -47,8 +48,9 @@ export default {
 		lede: "Unisic est gratuit, sans offre payante, sans compte et sans télémétrie. S'il vous fait gagner du temps, vous pouvez soutenir le travail qu'il demande.",
 		notes: [
 			'Vous choisissez le montant.',
-			'Vous payez une fois ou chaque mois. Un paiement mensuel peut être annulé à tout moment.',
-			'GitHub gère le paiement, il vous faut donc un compte GitHub. Votre numéro de carte ne nous parvient jamais.',
+			'GitHub Sponsors est la meilleure solution : aucune commission sur les comptes personnels, nous recevons donc la totalité du montant. Il vous faut un compte GitHub, et vous payez une fois ou chaque mois.',
+			'Stripe fonctionne sans compte, pour un paiement unique, mais prélève une commission.',
+			'Votre numéro de carte ne nous parvient jamais.',
 			'Tout le monde a le même Unisic, avec ou sans soutien.'
 		]
 	},

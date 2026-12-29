@@ -37,6 +37,7 @@ export default {
 			docs: '說明文件',
 			support: '支持 Unisic',
 			sponsor: '透過 GitHub Sponsors 贊助',
+			stripe: '透過 Stripe 贊助',
 			themes: '社群主題',
 			signing: '程式碼簽署政策',
 			privacy: '隱私權政策'
@@ -47,8 +48,9 @@ export default {
 		lede: 'Unisic 完全免費，沒有付費版本，不需要帳號，也沒有遙測。如果它幫你省下時間，歡迎支持它的開發。',
 		notes: [
 			'金額由你決定。',
-			'可以只付一次，也可以每月支付。每月支付可隨時取消。',
-			'付款由 GitHub 處理，因此需要 GitHub 帳號。我們不會收到你的卡號。',
+			'建議使用 GitHub Sponsors：個人帳號付款不收手續費，我們能收到全部金額。需要 GitHub 帳號，可以只付一次，也可以每月支付。',
+			'Stripe 不需要帳號，適合一次性付款，但會收取手續費。',
+			'我們不會收到你的卡號。',
 			'無論是否贊助，每個人用的都是同一個 Unisic。'
 		]
 	},
