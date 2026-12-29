@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { ui } from '#lib/ui.svelte.js';
-	import { LOCALES, changelog, home } from '#lib/i18n/locales.js';
+	import { LOCALES, changelog, home, support } from '#lib/i18n/locales.js';
 
 	const docs = $derived(page.url.pathname.startsWith('/docs'));
 	const news = $derived(page.url.pathname.endsWith('/changelog/'));
+	const helping = $derived(page.url.pathname.endsWith('/support/'));
 	const words = $derived(page.data.chrome);
 	const root = $derived(home(page.data.lang));
 	// Only the landing page is translated, so only it offers the other languages.
@@ -18,6 +19,10 @@
 	}
 </script>
 
+{#snippet heart()}
+	<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6.7a4.5 4.5 0 0 1 8 2.8C20 15.4 12 20 12 20z" /></svg>
+{/snippet}
+
 <header class="bar">
 	<div class="inner">
 		<a class="brand" href="{root}#main">
@@ -30,8 +35,13 @@
 			<a class="draw" style:--i={2} href="{root}#compare" onclick={close}>{words.compare}</a>
 			<a class="draw" style:--i={3} href="/docs/" onclick={close} aria-current={docs ? 'page' : undefined}>{words.docs}</a>
 			<a class="draw" style:--i={4} href={changelog(page.data.lang)} onclick={close} aria-current={news ? 'page' : undefined}>{words.changelog}</a>
+			<a class="draw sheet-only" style:--i={5} href={support(page.data.lang)} onclick={close} aria-current={helping ? 'page' : undefined}>{@render heart()}{words.footer.support}</a>
 		</nav>
 		<div class="end">
+			<a class="heart" href={support(page.data.lang)} title={words.footer.support} aria-current={helping ? 'page' : undefined}>
+				{@render heart()}
+				<span class="sr-only">{words.footer.support}</span>
+			</a>
 			<button class="pause" type="button" title={words.pause} aria-pressed={ui.paused} onclick={() => (ui.paused = !ui.paused)}>
 				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
 					{#if ui.paused}<path d="M8 5.5v13l10-6.5z" />{:else}<path d="M9 5.5v13M15 5.5v13" />{/if}
@@ -157,6 +167,7 @@
 	}
 	.pause,
 	.lang,
+	.heart,
 	.toggle {
 		display: grid;
 		place-items: center;
@@ -172,17 +183,20 @@
 			background-color 150ms ease,
 			transform 160ms var(--ease-out);
 	}
-	.pause[aria-pressed='true'] {
+	.pause[aria-pressed='true'],
+	.heart[aria-current='page'] {
 		background: var(--surface-hi);
 		color: var(--text);
 	}
 	.pause:active,
 	.lang:active,
+	.heart:active,
 	.toggle:active {
 		transform: scale(0.96);
 	}
 	.pause:focus-visible,
 	.lang:focus-visible,
+	.heart:focus-visible,
 	.toggle:focus-visible {
 		outline: 2px solid var(--mode);
 		outline-offset: 2px;
@@ -190,8 +204,16 @@
 	@media (hover: hover) and (pointer: fine) {
 		.pause:hover,
 		.lang:hover,
+		.heart:hover,
 		.toggle:hover {
 			background: var(--surface-hi);
+		}
+	}
+	/* Below 1280px the longest menus (ru, fr) leave no room for the heart. Phones get it as a line in the sheet,
+	   and the footer has the link at every width. */
+	@media (max-width: 1279px) {
+		.heart {
+			display: none;
 		}
 	}
 	/* Hangs under the bar at the right edge of the page column. */
@@ -314,7 +336,8 @@
 			background: transparent;
 			overflow: visible;
 		}
-		.toggle {
+		.toggle,
+		nav .sheet-only {
 			display: none;
 		}
 	}
