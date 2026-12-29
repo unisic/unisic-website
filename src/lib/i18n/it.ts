@@ -35,12 +35,22 @@ export default {
 			changelog: 'Registro delle modifiche',
 			bug: 'Segnala un bug',
 			docs: 'Documentazione',
-			kofi: 'Sostienici su Ko-fi',
-			card: 'Sostienici con carta',
+			support: 'Sostieni Unisic',
+			stripe: 'Sostienici con Stripe',
 			themes: 'Temi della community',
 			signing: 'Politica di firma del codice',
 			privacy: 'Informativa sulla privacy'
 		}
+	},
+
+	support: {
+		lede: "Unisic è gratuito, senza piani a pagamento, senza account e senza telemetria. Se ti fa risparmiare tempo, puoi sostenere il lavoro che c'è dietro.",
+		notes: [
+			"Scegli tu l'importo.",
+			'Paghi una volta sola, niente si rinnova.',
+			'Stripe gestisce il pagamento, quindi il numero della tua carta non ci arriva mai.',
+			'Tutti hanno lo stesso Unisic, con o senza sostegno.'
+		]
 	},
 
 	hero: {

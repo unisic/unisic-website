@@ -35,12 +35,22 @@ export default {
 			changelog: '更新日志',
 			bug: '报告问题',
 			docs: '文档',
-			kofi: '在 Ko-fi 上赞助',
-			card: '银行卡赞助',
+			support: '支持 Unisic',
+			stripe: '通过 Stripe 赞助',
 			themes: '社区主题',
 			signing: '代码签名政策',
 			privacy: '隐私政策'
 		}
+	},
+
+	support: {
+		lede: 'Unisic 完全免费，没有付费版本，不需要账号，也没有遥测。如果它帮你省下时间，欢迎支持它的开发。',
+		notes: [
+			'金额由你决定。',
+			'只付一次，不会自动续费。',
+			'付款由 Stripe 处理，我们不会收到你的卡号。',
+			'无论是否赞助，每个人用的都是同一个 Unisic。'
+		]
 	},
 
 	hero: {

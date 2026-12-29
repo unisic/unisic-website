@@ -35,12 +35,22 @@ export default {
 			changelog: 'Wijzigingslogboek',
 			bug: 'Bug melden',
 			docs: 'Documentatie',
-			kofi: 'Steun op Ko-fi',
-			card: 'Steun met kaart',
+			support: 'Steun Unisic',
+			stripe: 'Steun via Stripe',
 			themes: 'Communitythema’s',
 			signing: 'Beleid voor codeondertekening',
 			privacy: 'Privacybeleid'
 		}
+	},
+
+	support: {
+		lede: 'Unisic is gratis, zonder betaald abonnement, zonder account en zonder telemetrie. Bespaart het je tijd, dan kun je het werk eraan steunen.',
+		notes: [
+			'Jij kiest het bedrag.',
+			'Je betaalt één keer, niets wordt verlengd.',
+			'Stripe regelt de betaling, dus je kaartnummer komt nooit bij ons.',
+			'Iedereen krijgt dezelfde Unisic, met of zonder steun.'
+		]
 	},
 
 	hero: {

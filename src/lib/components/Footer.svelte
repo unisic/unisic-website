@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { changelog, home } from '#lib/i18n/locales.js';
+	import { changelog, home, support } from '#lib/i18n/locales.js';
 
 	const words = $derived(page.data.chrome.footer);
 	const root = $derived(home(page.data.lang));
@@ -32,8 +32,7 @@
 			links: [
 				{ href: 'https://discord.gg/U2Eyw6xQBz', text: 'Discord' },
 				{ href: '/themes/', text: words.themes },
-				{ href: 'https://ko-fi.com/unisic', text: words.kofi },
-				{ href: 'https://buy.stripe.com/8x228revfeTdbEDcbx3cc00', text: words.card }
+				{ href: support(page.data.lang), text: words.support }
 			]
 		}
 	]);

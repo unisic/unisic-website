@@ -38,6 +38,7 @@ ${docs.join('\n')}
 
 - [Community themes](${SITE_URL}/themes/): color themes made and shared by users
 - [Screenshot statistics](${SITE_URL}/stats/): shows a chart of the unisic.stats file, read in the browser and never uploaded
+- [Support Unisic](${SITE_URL}/support/): a one-time payment, you choose the amount, through Stripe
 - [Discord](https://discord.gg/U2Eyw6xQBz): the community server
 `;
 	return new Response(body, { headers: { 'content-type': 'text/plain; charset=utf-8' } });

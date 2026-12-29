@@ -35,12 +35,22 @@ export default {
 			changelog: 'Lista zmian',
 			bug: 'Zgłoś błąd',
 			docs: 'Dokumentacja',
-			kofi: 'Wesprzyj na Ko-fi',
-			card: 'Wesprzyj kartą',
+			support: 'Wesprzyj Unisic',
+			stripe: 'Wesprzyj przez Stripe',
 			themes: 'Motywy społeczności',
 			signing: 'Zasady podpisywania kodu',
 			privacy: 'Polityka prywatności'
 		}
+	},
+
+	support: {
+		lede: 'Unisic jest darmowy, bez płatnej wersji, bez konta i bez telemetrii. Jeśli oszczędza ci czas, możesz wesprzeć pracę nad nim.',
+		notes: [
+			'Kwotę wybierasz ty.',
+			'Płacisz raz, nic się nie odnawia.',
+			'Płatność obsługuje Stripe, więc numer karty nigdy do nas nie trafia.',
+			'Każdy ma ten sam Unisic, ze wsparciem czy bez.'
+		]
 	},
 
 	hero: {

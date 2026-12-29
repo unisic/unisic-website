@@ -40,12 +40,23 @@ export const en = {
 			changelog: 'Changelog',
 			bug: 'Report a bug',
 			docs: 'Documentation',
-			kofi: 'Support on Ko-fi',
-			card: 'Support by card',
+			support: 'Support Unisic',
+			stripe: 'Support with Stripe',
 			themes: 'Community themes',
 			signing: 'Code signing policy',
 			privacy: 'Privacy policy'
 		}
+	},
+
+	// The /support/ page; its title is chrome.footer.support.
+	support: {
+		lede: 'Unisic is free, with no paid plan, no account and no telemetry. If it saves you time, you can support the work on it.',
+		notes: [
+			'You choose the amount.',
+			'You pay once. Nothing renews.',
+			'Stripe handles the payment, so your card number never reaches us.',
+			'Everyone gets the same Unisic, with or without support.'
+		]
 	},
 
 	hero: {
