@@ -48,8 +48,8 @@ export default {
 		lede: 'Unisic jest darmowy, bez płatnej wersji, bez konta i bez telemetrii. Jeśli oszczędza ci czas, możesz wesprzeć pracę nad nim.',
 		notes: [
 			'Kwotę wybierasz ty.',
-			'Najlepiej przez GitHub Sponsors: nie pobiera prowizji od kont osobistych, więc trafia do nas cała kwota. Potrzebujesz konta GitHub, a płacisz raz albo co miesiąc.',
-			'Stripe działa bez konta, dla jednorazowej wpłaty, ale pobiera prowizję.',
+			'Są dwie formy płatności. Na GitHub Sponsors dostajemy 100% kwoty: GitHub nie pobiera prowizji od kont osobistych. Potrzebujesz konta GitHub, a płacisz raz albo co miesiąc.',
+			'Na Stripe płacisz raz i bez konta, a Stripe zabiera od każdej wpłaty od 1,5% do 3,25% plus 1 zł, zależnie od karty, i jeszcze 2%, jeśli przelicza walutę.',
 			'Numer karty nigdy do nas nie trafia.',
 			'Każdy ma ten sam Unisic, ze wsparciem czy bez.'
 		]

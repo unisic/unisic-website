@@ -48,8 +48,8 @@ export default {
 		lede: 'Unisic is gratis, zonder betaald abonnement, zonder account en zonder telemetrie. Bespaart het je tijd, dan kun je het werk eraan steunen.',
 		notes: [
 			'Jij kiest het bedrag.',
-			'GitHub Sponsors is de beste manier: persoonlijke accounts betalen geen kosten, dus het hele bedrag komt bij ons aan. Je hebt een GitHub-account nodig en betaalt één keer of elke maand.',
-			'Stripe werkt zonder account, voor een eenmalige betaling, maar houdt kosten in.',
+			'Je kunt op twee manieren betalen. Via GitHub Sponsors krijgen wij 100% van het bedrag: GitHub rekent geen kosten voor persoonlijke accounts. Je hebt een GitHub-account nodig en betaalt één keer of elke maand.',
+			'Via Stripe betaal je één keer en zonder account. Stripe houdt per betaling 1,5% tot 3,25% plus 1 PLN in, afhankelijk van de kaart, en nog eens 2% als de valuta wordt omgerekend.',
 			'Je kaartnummer komt nooit bij ons.',
 			'Iedereen krijgt dezelfde Unisic, met of zonder steun.'
 		]

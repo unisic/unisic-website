@@ -48,8 +48,8 @@ export default {
 		lede: 'Unisic es gratis, sin plan de pago, sin cuenta y sin telemetría. Si te ahorra tiempo, puedes apoyar el trabajo que hay detrás.',
 		notes: [
 			'Tú eliges el importe.',
-			'GitHub Sponsors es la mejor opción: no cobra comisión a las cuentas personales, así que nos llega todo el importe. Necesitas una cuenta de GitHub y pagas una vez o cada mes.',
-			'Stripe funciona sin cuenta, para un pago único, pero cobra una comisión.',
+			'Hay dos formas de pagar. Con GitHub Sponsors recibimos el 100 % del importe: GitHub no cobra comisión a las cuentas personales. Necesitas una cuenta de GitHub y pagas una vez o cada mes.',
+			'Con Stripe pagas una vez y sin cuenta, y Stripe se queda entre el 1,5 % y el 3,25 % más 1 PLN de cada pago, según la tarjeta, y un 2 % más si convierte la moneda.',
 			'Tu número de tarjeta nunca nos llega.',
 			'Todo el mundo tiene el mismo Unisic, con o sin apoyo.'
 		]

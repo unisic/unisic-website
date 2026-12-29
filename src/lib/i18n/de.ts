@@ -48,8 +48,8 @@ export default {
 		lede: 'Unisic ist kostenlos, ohne Bezahlversion, ohne Konto und ohne Telemetrie. Wenn es dir Zeit spart, kannst du die Arbeit daran unterstützen.',
 		notes: [
 			'Den Betrag bestimmst du.',
-			'Am besten über GitHub Sponsors: Bei persönlichen Konten fällt keine Gebühr an, der ganze Betrag kommt bei uns an. Du brauchst ein GitHub-Konto und zahlst einmal oder monatlich.',
-			'Stripe geht ohne Konto, für eine einmalige Zahlung, behält aber eine Gebühr ein.',
+			'Es gibt zwei Wege zu zahlen. Über GitHub Sponsors bekommen wir 100 % des Betrags: GitHub nimmt bei persönlichen Konten keine Gebühr. Du brauchst ein GitHub-Konto und zahlst einmal oder monatlich.',
+			'Über Stripe zahlst du einmal und ohne Konto. Stripe behält je nach Karte 1,5 % bis 3,25 % plus 1 PLN pro Zahlung ein, bei Währungsumrechnung weitere 2 %.',
 			'Deine Kartennummer erreicht uns nie.',
 			'Alle bekommen dasselbe Unisic, mit oder ohne Unterstützung.'
 		]

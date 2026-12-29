@@ -54,8 +54,8 @@ export const en = {
 		lede: 'Unisic is free, with no paid plan, no account and no telemetry. If it saves you time, you can support the work on it.',
 		notes: [
 			'You choose the amount.',
-			'GitHub Sponsors is the better way: it takes no fee from personal accounts, so the whole amount reaches us. You need a GitHub account and can pay once or every month.',
-			'Stripe works without an account, for a single payment, but keeps a fee.',
+			'There are two ways to pay. On GitHub Sponsors we get 100% of the amount: GitHub takes no fee from personal accounts. You need a GitHub account and can pay once or every month.',
+			'On Stripe you pay once, without an account, and Stripe keeps 1.5% to 3.25% plus 1 PLN of each payment, depending on the card, and 2% more if it converts the currency.',
 			'Your card number never reaches us.',
 			'Everyone gets the same Unisic, with or without support.'
 		]
