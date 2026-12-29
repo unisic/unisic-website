@@ -7,7 +7,7 @@
 
 	let { data }: PageProps = $props();
 
-	const STRIPE = 'https://buy.stripe.com/8x228revfeTdbEDcbx3cc00';
+	const SPONSORS = 'https://github.com/sponsors/D3anDark';
 	const words = $derived(data.chrome.footer);
 	const url = $derived(SITE_URL + support(data.lang));
 </script>
@@ -34,7 +34,7 @@
 		<h1 class="enter">{words.support}</h1>
 		<p class="lede enter" style:--i={1}>{data.t.lede}</p>
 		<div class="actions enter" style:--i={2}>
-			<a class="btn primary" href={STRIPE}>{words.stripe}</a>
+			<a class="btn primary" href={SPONSORS}>{words.sponsor}</a>
 		</div>
 		<ul class="enter" style:--i={3}>
 			{#each data.t.notes as note (note)}

@@ -36,7 +36,7 @@ export default {
 			bug: 'Fehler melden',
 			docs: 'Dokumentation',
 			support: 'Unisic unterstützen',
-			stripe: 'Über Stripe unterstützen',
+			sponsor: 'Auf GitHub Sponsors unterstützen',
 			themes: 'Community-Farbschemata',
 			signing: 'Richtlinie zur Codesignierung',
 			privacy: 'Datenschutzerklärung'
@@ -47,8 +47,8 @@ export default {
 		lede: 'Unisic ist kostenlos, ohne Bezahlversion, ohne Konto und ohne Telemetrie. Wenn es dir Zeit spart, kannst du die Arbeit daran unterstützen.',
 		notes: [
 			'Den Betrag bestimmst du.',
-			'Du zahlst einmal, nichts verlängert sich.',
-			'Stripe wickelt die Zahlung ab, deine Kartennummer erreicht uns nie.',
+			'Du zahlst einmal oder monatlich. Eine monatliche Zahlung kannst du jederzeit beenden.',
+			'GitHub wickelt die Zahlung ab, du brauchst also ein GitHub-Konto. Deine Kartennummer erreicht uns nie.',
 			'Alle bekommen dasselbe Unisic, mit oder ohne Unterstützung.'
 		]
 	},
